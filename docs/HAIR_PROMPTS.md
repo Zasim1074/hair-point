@@ -21,6 +21,17 @@ The end of every prompt:
 | `male 2.png` | `m2-side.png` | Edit this photo. Change ONLY the hair: a classic gentleman's side part: neat short hair combed over with a clean parting line and a low taper at the sides, natural dark brown, slight shine. |
 | `male 2.png` | `m2-slick.png` | Edit this photo. Change ONLY the hair: medium-short hair swept straight back from the forehead with volume, neat tapered sides, natural dark brown, slight shine. |
 
+### Added on 27 December 2026
+
+These four change the hair and the clothes in one edit of `male 2.png`. The rest of the prompt is the same.
+
+| Style | Haircut | Clothes |
+| --- | --- | --- |
+| Quiff | Front about 8 cm, blown up and back off the forehead into a full, textured quiff, short tapered sides | Midnight blue velvet blazer over a fine black crew-neck knit |
+| Wavy flow | Open forehead and temples, combed straight back in long, smooth, parallel S-shaped waves over the tops of the ears, longer at the neck | Dark forest green corduroy shirt, open, over a plain cream T-shirt |
+| Classic | Short scissor cut, about 3 cm on top, combed softly to one side, sides tapering gradually, no skin fade | Light blue formal shirt, navy tie, navy waistcoat |
+| Slick undercut | Top about 10 cm, combed flat straight back with a wet-look shine, very short clipped sides with a clear step | Black tuxedo jacket with satin lapels, white dress shirt, black bow tie |
+
 ## Hair colours
 
 Every shade in the studio and the scroll story is one image edit of the haircut photo, so the dye sits only on the hair and the scalp, forehead and fade keep their own skin colour. Do not tint the photos with a filter or a script: it stains the skin along the hairline.

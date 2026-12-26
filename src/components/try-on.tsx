@@ -21,6 +21,10 @@ const hair: Record<StyleId, readonly [top: number, end: number]> = {
   side: [22, 37],
   slick: [21, 41],
   tousled: [21, 41],
+  quiff: [21, 37],
+  flow: [21, 43],
+  classic: [21, 37],
+  undercut: [22, 36],
 };
 /** Strands that fall: how far down the cut, and on which side. */
 const strands = [[0.12, 1], [0.24, -1], [0.38, 1], [0.52, -1], [0.66, 1], [0.8, -1], [0.92, 1]] as const;

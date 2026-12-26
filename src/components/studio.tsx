@@ -73,7 +73,7 @@ export function Studio() {
       id="studio"
       aria-label="Try a look"
       data-bar="hide"
-      className="ribs relative z-2 grid h-svh min-h-172.5 grid-rows-[auto_minmax(0,1fr)_auto] bg-panel pt-19.5 landscape-stage:min-h-97.5 landscape-stage:grid-cols-2 landscape-stage:grid-rows-[1fr_auto] landscape-stage:pt-0"
+      className="ribs relative z-2 grid h-svh min-h-172.5 grid-rows-[auto_minmax(0,1fr)_auto] bg-panel pt-19.5 landscape-stage:min-h-fit landscape-stage:grid-cols-2 landscape-stage:grid-rows-[1fr_auto] landscape-stage:pt-0"
     >
       <header className="px-gutter pb-4 landscape-stage:self-end landscape-stage:pt-21">
         <h2 className="text-[clamp(26px,8.9vw,76px)] landscape-stage:text-[clamp(28px,min(5.6vw,10vh),88px)]">Try it before you sit.</h2>
@@ -97,7 +97,7 @@ export function Studio() {
           ref={styleRow}
           role="group"
           aria-label="Style"
-          className="no-scrollbar relative -mx-gutter flex gap-2 overflow-x-auto px-gutter py-1 landscape-stage:mx-0 landscape-stage:px-1 min-[900px]:landscape-stage:flex-wrap"
+          className="no-scrollbar relative -mx-gutter flex gap-2 overflow-x-auto px-gutter py-1 landscape-stage:mx-0 landscape-stage:px-1 min-[900px]:landscape-stage:flex-wrap min-[900px]:landscape-stage:gap-1.5"
         >
           {styles.map((style) => (
             <button key={style} type="button" className="chip" aria-pressed={look.style === style} onClick={() => choose({ ...look, style })}>

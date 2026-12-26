@@ -2,7 +2,7 @@ import type { Audience } from "@/lib/audience";
 import { looks } from "./looks";
 import type { ServiceId } from "./services";
 
-const STYLE_IDS = ["long", "lob", "waves", "crop", "bun", "side", "slick", "tousled"] as const;
+const STYLE_IDS = ["long", "lob", "waves", "crop", "bun", "side", "slick", "tousled", "quiff", "flow", "classic", "undercut"] as const;
 export type StyleId = (typeof STYLE_IDS)[number];
 export type ShadeId = "black" | "espresso" | "chocolate" | "chestnut" | "mahogany" | "burgundy" | "copper" | "honey" | "ash";
 export const TONE_IDS = ["fair", "wheatish", "dusky"] as const;
@@ -17,6 +17,10 @@ export const styleNames: Record<StyleId, string> = {
   side: "Side part",
   slick: "Swept back",
   tousled: "Tousled waves",
+  quiff: "Quiff",
+  flow: "Wavy flow",
+  classic: "Classic",
+  undercut: "Slick undercut",
 };
 
 /** What the model is dressed for in the photos. */
@@ -29,6 +33,10 @@ export const occasions: Record<StyleId, string> = {
   side: "For the office",
   slick: "For the wedding",
   tousled: "For festivals",
+  quiff: "For a party",
+  flow: "For an evening out",
+  classic: "For the office",
+  undercut: "For the reception",
 };
 
 /** Button colours are a little brighter than the hair, so the dark shades stay readable. */
@@ -79,10 +87,10 @@ export interface StudioLook {
 }
 export const defaultStudioLook: StudioLook = { style: "waves", shade: "burgundy" };
 
-const menStyles: readonly StyleId[] = ["crop", "side", "slick", "tousled"];
+const menStyles: readonly StyleId[] = ["crop", "flow", "classic", "side", "quiff", "slick", "undercut", "tousled"];
 export const isMenStyle = (style: StyleId) => menStyles.includes(style);
 export const stylesFor = (audience: Audience): readonly StyleId[] =>
-  audience === "Men" ? menStyles : audience === "Women" ? ["long", "lob", "waves", "bun"] : ["long", "lob", "waves", "crop", "bun", "tousled"];
+  audience === "Men" ? menStyles : audience === "Women" ? ["long", "lob", "waves", "bun"] : ["long", "lob", "waves", "flow", "crop", "bun", "quiff", "tousled"];
 
 /** "waves-burgundy", as used in shared links. */
 export const studioLookId = ({ style, shade }: StudioLook) => `${style}-${shade}`;

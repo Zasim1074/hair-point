@@ -221,7 +221,7 @@ test("popup: Men and Women change the whole page, the header changes it back, a 
   await expect(stagePhotos.first()).toHaveAttribute("src", /story-natural-black/);
   await expect(page.locator("#story [data-chapter]")).toHaveCount(4);
   await expect(services.getByRole("heading", { level: 2 })).toHaveText("Cuts, fades and a clean beard");
-  await expect(styles.getByRole("button")).toHaveText(["Crop and fade", "Side part", "Swept back", "Tousled waves"]);
+  await expect(styles.getByRole("button")).toHaveText(["Crop and fade", "Wavy flow", "Classic", "Side part", "Quiff", "Swept back", "Slick undercut", "Tousled waves"]);
   await expect(page.getByTestId("try-on")).toHaveAttribute("data-look", "crop-chestnut");
   await expect(cards).toHaveCount(5);
   // The story still works after it was swapped.

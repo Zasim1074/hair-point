@@ -103,5 +103,11 @@ Laptops: the photos stand side by side like the light tubes on the wall; the one
 ## Change: clothes that match the hairstyle (27 December 2026)
 
 - Story: long hair in a festive anarkali, the lob in a navy blazer, waves in denim, the crop in a bomber jacket, the bun in a red Banarasi saree. Men: charcoal jacket, bomber jacket, groom's sherwani, charcoal jacket.
-- Studio: the same idea, with a short label such as "For the wedding" from `occasions` in `src/content/studio.ts`. A style gets its label once its photos show the outfit.
+- Studio: the same idea, with a short label such as "For the wedding" from `occasions` in `src/content/studio.ts`.
 - Only the clothes and jewellery are new. Faces, hair and hair colours are the earlier photos.
+
+## Change: four new men's cuts (27 December 2026)
+
+- New in the studio: Quiff (velvet blazer, party), Wavy flow (corduroy shirt, evening out), Classic (waistcoat and tie, office) and Slick undercut (tuxedo, reception), in all five men's colours and three skin tones. Quiff and Wavy flow are also in the Unisex list.
+- Each cut is one image edit of `male 2.png`. Its colours are matched to the earlier men's photos, strand by strand. The clipped sides of the undercut keep their natural colour.
+- The order of the styles keeps them on two rows on a small laptop (1190 px wide). The studio grows when its controls need more height.
