@@ -30,6 +30,8 @@ export function BookingProvider({ children }: { children: React.ReactNode }) {
   const show = useCallback(({ service, look }: Prefill) => {
     // A plain "Book" keeps whatever the visitor already chose. Asking for a service clears an older look.
     if (service) updateDraft({ service, look: look ?? "" });
+    // The form is already the whole page there.
+    if (location.pathname === "/book") return scrollTo({ top: 0 });
     setUsed(true);
     setOpen(true);
   }, []);

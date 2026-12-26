@@ -59,7 +59,7 @@ export function startRuntime({ root, canvasHost, still, onMode }: Options) {
   const small = Math.min(screen.width, screen.height) < 700;
   let calm = calmQuery.matches, mode: StageMode = "poster", showing: "story" | "studio" | null = null;
   let wide = true, width = 1, height = 1, frameId = 0, last = 0, dirty = true, stopped = false, attempts = 0;
-  let liveSince = 0, pointer = 0, pointerNow = 0, backdrop = "", quality = 0, spent = 0, counted = 0;
+  let liveSince = 0, pointer = 0, pointerNow = 0, backdrop = "", quality = 0, spent = 0, counted = 0, slowBefore = 0, settled = false;
 
   const setMode = (next: StageMode) => {
     mode = next;
@@ -119,16 +119,28 @@ export function startRuntime({ root, canvasHost, still, onMode }: Options) {
     if (gap < 200 && !calm) measure(gap);
   }
 
-  /** Steps the detail down when the last second and a half ran slowly. It never steps back up. */
+  /**
+   * Steps the detail down while frames are slow. If a step did not help, the device is capping the
+   * frame rate (low power mode does this), so the detail goes back up and stays there.
+   */
   function measure(gap: number) {
     spent += gap;
     if (++counted < 60) return;
-    if (spent / counted > SLOW_FRAME && quality < QUALITY.length - 1) {
-      quality++;
-      live?.detail(QUALITY[quality]!.strands);
-      fit();
-    }
+    const average = spent / counted;
     spent = counted = 0;
+    if (settled) return;
+    if (slowBefore && average > slowBefore * 0.92) {
+      settled = true;
+      quality--;
+    } else if (average > SLOW_FRAME && quality < QUALITY.length - 1) {
+      slowBefore = average;
+      quality++;
+    } else {
+      slowBefore = 0;
+      return;
+    }
+    live?.detail(QUALITY[quality]!.strands);
+    fit();
   }
 
   function tick(now: number) {

@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 import { allStyles, backdrop, countDraws, drawsDuring, live, rgb, toChapter, toSection, watchErrors } from "./helpers";
 
 const chapters = [
@@ -122,10 +122,46 @@ test("no WebGL: stills tell the same story and the studio still works", async ({
   expect(errors).toEqual([]);
 });
 
+test("data saver: stills only, Three.js is never downloaded", async ({ page }) => {
+  let downloaded = 0;
+  page.on("response", async (r) => {
+    if (r.url().endsWith(".js") && (await r.text().catch(() => "")).includes("WebGLRenderer")) downloaded++;
+  });
+  await page.addInitScript(() => Object.defineProperty(navigator, "connection", { value: { saveData: true } }));
+  await page.goto("/");
+  await expect(page.locator("#stage")).toHaveAttribute("data-mode", "stills");
+  await page.waitForLoadState("networkidle");
+  expect(downloaded).toBe(0);
+});
+
 test("a lost WebGL context recovers", async ({ page }) => {
   await page.goto("/");
   await allStyles(page);
   await page.locator("#stage canvas").evaluate((c: HTMLCanvasElement) => c.getContext("webgl2")!.getExtension("WEBGL_lose_context")!.loseContext());
   await expect(page.locator("#stage")).toHaveAttribute("data-mode", "stills");
   await live(page);
+});
+
+/** Replaces the browser's frame timing. `delay` receives the current canvas width. */
+const frameTiming = (page: Page, delay: string) =>
+  page.addInitScript(`window.requestAnimationFrame = (f) => setTimeout(() => f(performance.now()), (${delay})(document.querySelector("#stage canvas")?.width ?? 0));`);
+const canvasWidth = (page: Page) => page.locator("#stage canvas").evaluate((c: HTMLCanvasElement) => c.width);
+
+test("detail drops on a slow device", async ({ page }) => {
+  await frameTiming(page, "(w) => w / 20");
+  await page.goto("/");
+  await live(page);
+  const start = await canvasWidth(page);
+  await expect.poll(() => canvasWidth(page), { timeout: 20_000 }).toBeLessThan(start * 0.9);
+});
+
+test("detail is kept when the device only caps the frame rate", async ({ page }) => {
+  await frameTiming(page, "() => 32");
+  await page.goto("/");
+  await live(page);
+  const start = await canvasWidth(page);
+  await expect.poll(() => canvasWidth(page), { timeout: 10_000 }).toBeLessThan(start);
+  await expect.poll(() => canvasWidth(page), { timeout: 10_000 }).toBe(start);
+  await page.waitForTimeout(2500);
+  expect(await canvasWidth(page)).toBe(start);
 });

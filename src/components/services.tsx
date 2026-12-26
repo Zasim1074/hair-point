@@ -25,13 +25,15 @@ export function Services() {
   return (
     <section id="services" className="on-light relative z-[2] bg-talc px-gutter py-section text-ink">
       <div className="mx-auto max-w-[1360px]">
-        <header className="max-w-[760px]">
+        <header className="grid gap-5 min-[900px]:grid-cols-[7fr_5fr] min-[900px]:items-end min-[900px]:gap-[6vw]">
           <h2 className="headline">One salon for the whole family</h2>
-          <p className="mt-5 max-w-[44ch] text-[18px]">Pick a service and ask for the price on WhatsApp before you come in.</p>
-          {!servicesConfirmed && <p className="mt-2 text-[14px] text-bark">Sample menu. The salon confirms services and prices before launch.</p>}
+          <div>
+            <p className="max-w-[38ch] text-[18px]">Pick a service and ask for the price on WhatsApp before you come in.</p>
+            {!servicesConfirmed && <p className="mt-2 text-[14px] text-bark">Sample menu. The salon confirms services and prices before launch.</p>}
+          </div>
         </header>
 
-        <div className="mt-10 grid gap-[6vw] min-[900px]:mt-16 min-[900px]:grid-cols-[7fr_5fr]">
+        <div className="mt-10 grid gap-[6vw] min-[900px]:mt-12 min-[900px]:grid-cols-[7fr_5fr]">
           <ul className="border-t-[1.5px] border-ink">
             {services.map((s) => {
               const expanded = open === s.id;
@@ -55,7 +57,7 @@ export function Services() {
                   >
                     <div className="min-h-0 overflow-hidden min-[900px]:overflow-visible">
                       <div className="pb-6 min-[900px]:grid min-[900px]:grid-cols-[1fr_auto] min-[900px]:items-center min-[900px]:gap-8 min-[900px]:py-7">
-                        <div className="relative mb-4 aspect-[4/3] overflow-hidden min-[900px]:hidden">
+                        <div className="relative mb-4 aspect-[4/3] overflow-hidden bg-green min-[900px]:hidden">
                           <Image src={s.image} alt={s.alt} fill sizes="(min-width: 900px) 1px, 90vw" quality={70} className="object-cover" />
                         </div>
                         <div>
@@ -77,7 +79,7 @@ export function Services() {
           </ul>
 
           <div className="hidden min-[900px]:block" aria-hidden="true">
-            <div className="sticky top-[104px] aspect-[4/5] max-h-[calc(100vh-130px)] w-full overflow-hidden bg-ink">
+            <div className="sticky top-[104px] aspect-[4/5] max-h-[calc(100vh-130px)] w-full overflow-hidden bg-green">
               {services.map(
                 (s) =>
                   (loadAll || s.id === "haircut") && (

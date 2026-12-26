@@ -25,7 +25,10 @@ export function Craft() {
           />
         </div>
         <div className="relative px-gutter py-section min-[900px]:pr-gutter min-[900px]:pl-[5vw]">
-          <h2 className="headline max-w-[9ch]">First we talk. Then we cut.</h2>
+          <h2 className="text-[clamp(38px,5.2vw,76px)]">
+            <span className="block">First we talk. </span>
+            <span className="block">Then we cut.</span>
+          </h2>
           <p className="mt-6 max-w-[40ch] text-[19px]">
             A good cut starts before the scissors. Sit down, show us the photo and tell us the truth about your mornings.
           </p>

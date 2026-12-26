@@ -1,8 +1,9 @@
 import { describe, expect, it } from "vitest";
 import { parseStudioLook } from "@/content/studio";
+import { createStudioRig } from "@/engine/director";
 import { groom, makeRoots } from "@/engine/groom";
 import { body } from "@/engine/sdf";
-import { CUT_Y, POINTS, STYLE_IDS } from "@/engine/types";
+import { CUT_Y, MAX_TURN, POINTS, STYLE_IDS } from "@/engine/types";
 
 const roots = makeRoots(400);
 const heights = (data: Float32Array, point: number) =>
@@ -36,4 +37,16 @@ describe("hair", () => {
 it("reads shared looks", () => {
   expect(parseStudioLook("waves-burgundy")).toEqual({ style: "waves", shade: "burgundy" });
   for (const bad of [null, "", "waves", "waves-pink", "a-b-c", "long-black-x"]) expect(parseStudioLook(bad)).toBeNull();
+});
+
+it("never turns the studio head past profile, even with pointer parallax", () => {
+  const rig = createStudioRig({ style: "crop", shade: "black" }, { black: "#000000", chocolate: "#000000", burgundy: "#000000", copper: "#000000", honey: "#000000" });
+  const parallax = 0.5 * 0.35;
+  for (const by of [9, -18]) {
+    rig.hold(true);
+    rig.turnBy(by);
+    rig.hold(false);
+    for (let i = 0; i < 60; i++) expect(Math.abs(rig.frame(1 / 60, true, false).rot) + parallax).toBeLessThanOrEqual(MAX_TURN);
+  }
+  expect(MAX_TURN).toBeLessThan(Math.PI / 2);
 });

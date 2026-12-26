@@ -113,4 +113,4 @@ export const SKIN_COLOR = /* glsl */ `#include <color_fragment>
   diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.012,.008,.009),top);`;
 export const SKIN_ROUGHNESS = "#include <roughnessmap_fragment>\nroughnessFactor=mix(roughnessFactor,1.,max(scalp,top*.6));";
 /** Scalp seen between short hairs gives off no shine. */
-export const SKIN_OUTPUT = "outgoingLight*=1.-.72*scalp*uFade;\n#include <opaque_fragment>";
+export const SKIN_OUTPUT = "outgoingLight*=1.-.72*scalp;\n#include <opaque_fragment>";

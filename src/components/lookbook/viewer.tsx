@@ -18,13 +18,20 @@ interface Props {
   frameOf: (id: string) => HTMLElement | null;
 }
 
-/** Room under the photo for its name and buttons, and above it for the close button. */
+/** Upright screens: name and buttons under the photo, close button above it. */
 const FOOT = 148, HEAD = 64;
+/** Wide screens: a panel beside a full-height photo. */
+const PANEL = 0.36, EDGE = 24;
 
+/** Where the photo rests. The class names and `--photo` below lay it out the same way. */
 function fitted() {
   const { innerWidth: vw, innerHeight: vh } = window;
-  const height = Math.min(vh - FOOT - HEAD, (Math.min(vw - 24, 900) * 4) / 3);
-  return { width: height * 0.75, height, left: (vw - height * 0.75) / 2, top: HEAD + (vh - FOOT - HEAD - height) / 2 };
+  if (vw >= vh) {
+    const height = vh - EDGE * 2;
+    return { width: height * 0.75, x: (vw * (1 - PANEL)) / 2, y: vh / 2 };
+  }
+  const height = Math.min(vh - FOOT - HEAD, ((vw - EDGE) * 4) / 3);
+  return { width: height * 0.75, x: vw / 2, y: HEAD + (vh - FOOT - HEAD) / 2 };
 }
 
 /** Transform that makes the fitted photo sit exactly over the one on the page. */
@@ -32,8 +39,8 @@ function overPage(frame: HTMLElement | null) {
   const from = frame?.getBoundingClientRect(), to = fitted();
   if (!from || !from.width || from.right < 0 || from.left > innerWidth || from.bottom < 0 || from.top > innerHeight) return { opacity: 0, scale: 0.96 };
   return {
-    x: from.left + from.width / 2 - (to.left + to.width / 2),
-    y: from.top + from.height / 2 - (to.top + to.height / 2),
+    x: from.left + from.width / 2 - to.x,
+    y: from.top + from.height / 2 - to.y,
     scale: from.width / to.width,
   };
 }
@@ -45,7 +52,6 @@ export function Viewer({ looks, id, onChange, frameOf }: Props) {
     const next = looks[(index + by + looks.length) % looks.length];
     if (next) onChange(next.id);
   };
-  const size = `calc(min(100svh - ${FOOT + HEAD}px, min(100vw - 24px, 900px) * 4 / 3))`;
 
   return (
     <Dialog.Root open={!!look} onOpenChange={(open) => !open && onChange(null)}>
@@ -61,8 +67,7 @@ export function Viewer({ looks, id, onChange, frameOf }: Props) {
                   forceMount
                   aria-describedby={undefined}
                   data-testid="viewer"
-                  className="fixed inset-0 z-50 grid touch-pan-y outline-none"
-                  style={{ gridTemplateRows: `${HEAD}px 1fr ${FOOT}px` }}
+                  className="fixed inset-0 z-50 grid touch-pan-y grid-rows-[64px_1fr_148px] outline-none [--photo:min(100svh-212px,(100vw-24px)*4/3)] landscape-stage:grid-cols-[64%_36%] landscape-stage:grid-rows-[64px_1fr] landscape-stage:[--photo:calc(100svh-48px)]"
                   {...returnFocus}
                   onKeyDown={(e) => {
                     if (e.key === "ArrowRight") step(1);
@@ -80,15 +85,15 @@ export function Viewer({ looks, id, onChange, frameOf }: Props) {
                     if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.4) step(dx < 0 ? 1 : -1);
                   }}
                 >
-                  <m.div className="flex items-center justify-end px-3" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
+                  <m.div className="flex items-center justify-end px-3 landscape-stage:col-start-2 landscape-stage:row-start-1" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
                     <Dialog.Close className="grid size-12 place-items-center" aria-label="Close photo">
                       <CloseIcon />
                     </Dialog.Close>
                   </m.div>
-                  <div className="grid min-h-0 place-items-center">
+                  <div className="grid min-h-0 place-items-center landscape-stage:col-start-1 landscape-stage:row-span-2 landscape-stage:row-start-1">
                     <m.div
                       className="relative aspect-[3/4] overflow-hidden"
-                      style={{ height: size }}
+                      style={{ height: "var(--photo)" }}
                       initial={still ? false : overPage(frameOf(look.id))}
                       animate={{ x: 0, y: 0, scale: 1, opacity: 1 }}
                       exit={still ? { opacity: 0 } : overPage(frameOf(look.id))}
@@ -99,27 +104,27 @@ export function Viewer({ looks, id, onChange, frameOf }: Props) {
                     </m.div>
                   </div>
                   <m.div
-                    className="mx-auto flex w-full max-w-[900px] flex-col justify-center gap-3 px-5 pb-[env(safe-area-inset-bottom)]"
+                    className="mx-auto flex w-full max-w-[900px] flex-col justify-center gap-3 px-5 pb-[env(safe-area-inset-bottom)] landscape-stage:col-start-2 landscape-stage:mx-0 landscape-stage:max-w-[460px] landscape-stage:gap-6 landscape-stage:pr-gutter landscape-stage:pb-16 landscape-stage:pl-0"
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
                     exit={{ opacity: 0 }}
                   >
-                    <div className="flex items-baseline justify-between gap-4">
-                      <Dialog.Title className="text-[26px]" aria-live="polite">
+                    <div className="flex items-baseline justify-between gap-4 landscape-stage:flex-col landscape-stage:gap-2">
+                      <Dialog.Title className="text-[26px] landscape-stage:text-[clamp(26px,4vw,60px)]" aria-live="polite">
                         {look.name}
                       </Dialog.Title>
                       <span className="flex-none text-[14px] opacity-80">
                         {index + 1} of {looks.length}
                       </span>
                     </div>
-                    <div className="flex gap-2.5">
+                    <div className="flex flex-wrap gap-2.5">
                       <button type="button" className="chip !min-h-[52px] !px-3.5" aria-label="Previous look" onClick={() => step(-1)}>
                         <ChevronLeftIcon />
                       </button>
                       <button type="button" className="chip !min-h-[52px] !px-3.5" aria-label="Next look" onClick={() => step(1)}>
                         <ChevronRightIcon />
                       </button>
-                      <BookLink service={look.service} look={look.id} before={() => onChange(null)} className="btn flex-1 !px-3">
+                      <BookLink service={look.service} look={look.id} before={() => onChange(null)} className="btn min-w-[170px] flex-1 !px-3">
                         Ask for this look
                       </BookLink>
                     </div>

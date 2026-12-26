@@ -25,20 +25,32 @@ export function Nav() {
   useEffect(() => {
     // The section has to be under the nav and still reach well below it. Otherwise its last
     // buttons would slide past behind the links.
-    const sections = document.querySelectorAll('[data-nav="clear"]');
-    const lines = [40, 260].map((y) => ({ y, crossing: new Set<Element>() }));
-    const watchers = lines.map(({ y, crossing }) => {
-      const watcher = new IntersectionObserver(
-        (entries) => {
-          for (const e of entries) if (e.isIntersecting) crossing.add(e.target); else crossing.delete(e.target);
-          setSolid(![...lines[0]!.crossing].some((el) => lines[1]!.crossing.has(el)));
-        },
-        { rootMargin: `-${y}px 0px ${y + 1 - innerHeight}px 0px` },
-      );
-      sections.forEach((el) => watcher.observe(el));
-      return watcher;
-    });
-    return () => watchers.forEach((w) => w.disconnect());
+    let watchers: IntersectionObserver[] = [], height = 0;
+    const watch = () => {
+      // The phone address bar changes the height a little. Only a rotation or a real resize matters.
+      if (Math.abs(innerHeight - height) < 140) return;
+      height = innerHeight;
+      watchers.forEach((w) => w.disconnect());
+      const sections = document.querySelectorAll('[data-nav="clear"]');
+      const lines = [40, 260].map((y) => ({ y, crossing: new Set<Element>() }));
+      watchers = lines.map(({ y, crossing }) => {
+        const watcher = new IntersectionObserver(
+          (entries) => {
+            for (const e of entries) if (e.isIntersecting) crossing.add(e.target); else crossing.delete(e.target);
+            setSolid(![...lines[0]!.crossing].some((el) => lines[1]!.crossing.has(el)));
+          },
+          { rootMargin: `-${y}px 0px ${y + 1 - height}px 0px` },
+        );
+        sections.forEach((el) => watcher.observe(el));
+        return watcher;
+      });
+    };
+    watch();
+    addEventListener("resize", watch);
+    return () => {
+      removeEventListener("resize", watch);
+      watchers.forEach((w) => w.disconnect());
+    };
   }, [path]);
 
   return (

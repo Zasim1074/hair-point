@@ -16,6 +16,7 @@ export const metadata: Metadata = {
   title: { default: seo.title, template: `%s | ${salon.name}` },
   description: seo.description,
   applicationName: salon.name,
+  alternates: { canonical: "./" },
   robots: salon.demo ? { index: false, follow: false } : { index: true, follow: true },
   openGraph: {
     type: "website",

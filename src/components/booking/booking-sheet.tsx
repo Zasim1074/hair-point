@@ -52,10 +52,10 @@ export function BookingSheet({ open, onOpenChange }: { open: boolean; onOpenChan
                     animate={{ x: 0, y: 0 }}
                     exit={away}
                   >
-                    <div className="flex items-start justify-between gap-4 px-5 pt-5 pb-4 min-[900px]:px-9 min-[900px]:pt-8">
+                    <div className="flex items-start justify-between gap-4 px-5 pt-4 pb-3 min-[900px]:px-9 min-[900px]:pt-8">
                       <div>
-                        <Dialog.Title className="text-[34px] min-[900px]:text-[46px]">Your chair, your time.</Dialog.Title>
-                        <Dialog.Description className="mt-2 opacity-90">It is a request. The salon replies to confirm.</Dialog.Description>
+                        <Dialog.Title className="text-[clamp(24px,7.4vw,34px)] min-[900px]:text-[46px]">Your chair, your time.</Dialog.Title>
+                        <Dialog.Description className="mt-1.5 text-[15px] opacity-90">It is a request. The salon replies to confirm.</Dialog.Description>
                       </div>
                       <Dialog.Close className="-mt-1 -mr-2 grid size-12 flex-none place-items-center" aria-label="Close booking">
                         <CloseIcon />

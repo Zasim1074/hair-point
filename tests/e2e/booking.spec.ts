@@ -78,6 +78,14 @@ test("/book opens prefilled and survives a refresh", async ({ page }) => {
   await expect(page.getByRole("radio", { name: "Hair colour" })).toBeChecked();
 });
 
+test("Book on /book does not open a second form", async ({ page }) => {
+  await page.goto("/book");
+  await page.getByRole("banner").getByRole("link", { name: "Book", exact: true }).click();
+  await page.waitForTimeout(500);
+  await expect(sheet(page)).toHaveCount(0);
+  await expect(page.getByLabel("Your name")).toHaveCount(1);
+});
+
 test("the studio look goes into the request", async ({ page }) => {
   await page.goto("/?look=bun-black");
   await live(page);
