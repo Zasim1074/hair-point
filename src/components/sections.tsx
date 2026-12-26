@@ -146,12 +146,12 @@ export function Visit() {
               </span>
             ))}
           </h2>
-          <dl className="mt-5 text-[19px] min-[900px]:mt-7 min-[900px]:grid min-[900px]:grid-cols-3 min-[900px]:gap-6">
+          <dl className="mt-5 text-[16px] min-[900px]:mt-7 min-[900px]:grid min-[900px]:grid-cols-3 min-[900px]:gap-6">
             <div className={row}>
               <dt className={label}>Open</dt>
               <dd className="py-1.5">
                 {salon.hours.label}
-                {!salon.hours.confirmed && <span className="block text-[14px] opacity-85">Hours to be confirmed by the salon</span>}
+                {!salon.hours.confirmed && <span className="block text-[13px] opacity-85">Hours to be confirmed by the salon</span>}
               </dd>
             </div>
             <div className={row}>
@@ -175,10 +175,10 @@ export function Visit() {
             </div>
           </dl>
           <div className="mt-5 flex gap-3">
-            <a href={salon.links.directions} target="_blank" rel="noopener" className="btn flex-1 !px-3 min-[480px]:flex-none min-[480px]:!px-[26px]">
+            <a href={salon.links.directions} target="_blank" rel="noopener" className="btn flex-1 !px-3 !text-[15px] min-[480px]:flex-none min-[480px]:!px-[22px]">
               Get directions
             </a>
-            <BookLink className="btn btn-line flex-1 !px-3 min-[480px]:flex-none min-[480px]:!px-[26px]">Book a chair</BookLink>
+            <BookLink className="btn btn-line flex-1 !px-3 !text-[15px] min-[480px]:flex-none min-[480px]:!px-[22px]">Book a chair</BookLink>
           </div>
         </div>
 
