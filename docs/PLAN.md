@@ -1,0 +1,32 @@
+# Hair Point: build plan
+
+**Goal.** A demo the salon owner opens on a phone and wants to own. The drama is one 3D head of hair that changes with scroll. Everything else is calm, sharp and quick.
+
+## Shape
+- Next.js App Router, statically rendered. Pages: `/`, `/book`, `/privacy`, 404.
+- Editable facts in `src/config/salon.ts`, copy and lists in `src/content/`.
+- `src/engine/` holds the 3D. Hair and bust maths have no Three.js import, so they run in a Web Worker. Only `stage.ts` and `props.ts` touch Three.js.
+- One fixed stage sits behind the story and the studio. Opaque sections scroll over it.
+- The stage runtime owns the frame loop, backdrop colour and stills. It works with or without WebGL.
+- GSAP ScrollTrigger owns story progress and chapter text opacity. Motion owns sheets, dialogs and the viewer. They never share a property.
+- Booking draft lives in one small store shared by the page section, the sheet and `/book`.
+
+## Loading order
+1. HTML, CSS, display font, poster still. The first frame is complete here.
+2. Hydration, then ScrollTrigger when idle.
+3. After `load` and idle: Three.js, worker, first hairstyle, crossfade.
+4. Remaining hairstyles, one at a time, in the worker.
+
+## Engine fixes
+| Weak spot | Cause | Fix |
+| --- | --- | --- |
+| Dotted stubble on the fade | Tiny strands seen end-on | Fade painted on the scalp as a gradient, strands laid flat and thinned towards the neck |
+| Shaggy waves to crop | Long and short strands averaged point by point | Strands shorten along their own length first, then settle into the new shape |
+| Spikes at the crown | Strands pulled across the parting by the wrong clump | Hair fans out from a parting line, clumps stay on their own side, strands are smoothed |
+| Flat steel | Flat extruded blades reflect one colour | Lofted, curved blades with a ground edge |
+| Pop when the cut ends | The lob was a separate groom | The lob is the long groom trimmed on the cut line |
+| Torso ends in mid-air | Body modelled too short | Body extended below every camera |
+| Head turns past profile | Limit was 1.72 rad | Clamped inside the engine, below 1.57 |
+
+## Order
+Scaffold, engine, story, studio, services, lookbook, booking, remaining sections, SEO, tests, three review passes.

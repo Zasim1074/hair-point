@@ -1,0 +1,14 @@
+node_modules/
+.next/
+.env*
+.playwright-mcp/
+.claude/
+*.log
+.DS_Store
+next-env.d.ts
+*.tsbuildinfo
+test-results/
+playwright-report/
+.lighthouse/
+# 119 MB of image masters. Kept on disk and backed up separately, not in git history.
+assets-src/

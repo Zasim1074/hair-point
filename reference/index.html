@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<title>Hair Point salon concept</title>
+<meta name="claude:search" content="Website design concept for Hair Point, a unisex salon in Kamla Nagar, Delhi. A real-time 3D head of hair is cut, coloured, waved, faded and tied into a bridal bun as you scroll. Includes a 3D look studio you can drag, a lookbook, a service list and a WhatsApp booking request form. Bold studio-backdrop colours, mobile first.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="Unisex hair salon at D-30, Bhatia Chowk, Kamla Nagar, Delhi. Haircuts, fades, colour and occasion styling. Request an appointment on WhatsApp.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wght@400;500;600&family=Rozha+One&display=swap">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js">
+<style>
+/* Studio-backdrop palette: lac red, hair black, talc, jasmine, brass. One fixed look in both themes. */
+:root{color-scheme:light;--lac:#a3172a;--lac-deep:#6f0c1a;--ink:#190c0d;--talc:#f2eded;--jas:#fff8f1;--brass:#e7b877;--rule:rgba(25,12,13,.18);--g:max(20px,5vw);--disp:"Rozha One","Bodoni 72",Didot,serif}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:64px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--lac);color:var(--jas);font:400 17px/1.5 "Anek Latin",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font:400 1em/1.02 var(--disp);margin:0;text-wrap:balance;letter-spacing:-.012em}
+h2{font-size:clamp(38px,6.4vw,76px)}p{margin:0;text-wrap:pretty}a{color:inherit}img{max-width:100%;display:block}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0;padding:0}
+:focus-visible{outline:3px solid var(--brass);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:4px 26px 0;border-radius:3px;background:var(--jas);color:var(--ink);font-weight:600;text-decoration:none;transition:background .2s,transform .2s}
+.btn:active{transform:scale(.97)}.btn.line{background:none;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}.btn.red{background:var(--lac);color:var(--jas)}
+@media(hover:hover){.btn:hover{background:var(--brass);color:var(--ink)}}
+.txt{font-weight:600;min-height:44px;display:inline-flex;align-items:center;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1.5px}
+.pad{padding:clamp(72px,10vw,140px) var(--g)}.wrap{max-width:1280px;margin:auto}.talc{background:var(--talc);color:var(--ink)}.ink{background:var(--ink)}
+.solid{position:relative;z-index:2}.note{font-size:14px;opacity:.72}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+#stage{position:fixed;inset:0;height:100vh;height:100lvh;z-index:0;background:var(--lac);overflow:hidden}
+#stage::before{content:"";position:absolute;inset:0;background:radial-gradient(90% 62% at 50% 26%,rgba(255,235,215,.30),rgba(255,235,215,0) 70%),radial-gradient(120% 90% at 50% 40%,transparent 55%,rgba(0,0,0,.42))}
+#stage canvas,#poster{position:absolute;inset:0;width:100%;height:100%}
+#stage canvas{opacity:0;transition:opacity .5s}#stage.on canvas{opacity:1}
+#poster{object-fit:contain;object-position:50% 50%;transition:opacity .5s}#stage.on #poster{opacity:0}
+#stage.flat #poster{object-fit:cover}
+#scrim{position:absolute;inset:0;background:linear-gradient(to top,rgba(14,4,6,.86) 0,rgba(14,4,6,.66) 26%,rgba(14,4,6,.0) 56%)}
+nav.top{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;gap:28px;padding:0 var(--g);height:64px;transition:background .3s,color .3s,transform .35s}
+nav.top.set{background:var(--ink);color:var(--jas)}
+.logo{font:400 25px/1 var(--disp);text-decoration:none;margin-right:auto;padding:12px 0;white-space:nowrap}
+nav.top .l{display:none;text-decoration:none;font-weight:500;padding:12px 0}nav.top .btn{min-height:44px;padding:3px 18px 0}
+#mb{width:44px;height:44px;margin-right:-10px;display:grid;place-content:center;gap:7px}#mb i{width:24px;height:2px;background:currentColor}
+#menu{border:0;margin:0;padding:20px var(--g) 28px;width:100%;max-width:none;height:100%;max-height:none;background:var(--lac);color:var(--jas)}
+#menu[open]{display:flex;flex-direction:column}#menu .x{align-self:flex-end;min-height:44px;font-weight:600}
+#menu a.big{font:400 clamp(42px,13vw,72px)/1.18 var(--disp);text-decoration:none}#menu div{margin:auto 0}#menu div a{display:block}
+@media(min-width:900px){nav.top{height:76px}nav.top .l{display:block}#mb{display:none}.logo{font-size:30px}
+}
+@media(min-aspect-ratio:1/1){#scrim{background:linear-gradient(to right,rgba(14,4,6,.66) 0,rgba(14,4,6,.36) 34%,transparent 60%)}}
+</style>
+<div id="stage" aria-hidden="true"><picture><source media="(min-aspect-ratio:1/1)" srcset="img/hero-wide.webp"><img id="poster" src="img/hero-tall.webp" alt="" fetchpriority="high"></picture>
+<canvas id="c"></canvas><div id="scrim"></div></div>
+
+<nav class="top" aria-label="Main"><a class="logo" href="#top">Hair Point</a>
+<a class="l" href="#services">Services</a><a class="l" href="#studio">Try a look</a><a class="l" href="#looks">Lookbook</a><a class="l" href="#visit">Visit</a>
+<a class="btn" href="#book">Book</a><button id="mb" aria-label="Open menu" aria-haspopup="dialog"><i></i><i></i></button></nav>
+<dialog id="menu" aria-label="Menu"><button class="x">Close</button><div>
+<a class="big" href="#services">Services</a><a class="big" href="#studio">Try a look</a><a class="big" href="#looks">Lookbook</a><a class="big" href="#book">Book</a><a class="big" href="#visit">Visit</a></div>
+<a class="txt" href="tel:+919811332955">Call +91 98113 32955</a></dialog>
+
+<main id="top">
+<style>
+#story{position:relative;z-index:1}#story article{position:relative}
+#story .in{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;justify-content:flex-end;gap:16px;padding:90px var(--g) 34px;max-width:680px}
+#story h1{font-size:clamp(50px,14.2vw,104px);line-height:.95}#story h2{font-size:clamp(42px,11.6vw,84px)}
+#story p{max-width:33ch;font-size:18px}#story .row{display:flex;gap:12px;flex-wrap:wrap;padding-top:6px}
+#a0{height:115svh}#a1{height:195svh}#a2{height:155svh}#a3,#a4{height:125svh}#a5{height:130svh}
+.hint{font-size:14px;opacity:.8}
+@media(max-width:400px){#story .row .btn{flex:1;padding-inline:12px}}
+@media(max-height:640px) and (max-width:899px){#story h1{font-size:44px}#story h2{font-size:38px}#story .in{padding-bottom:22px;gap:10px}}
+@media(min-aspect-ratio:1/1){#story .in{justify-content:center;padding:70px 0 20px var(--g);max-width:min(52vw,820px);gap:clamp(8px,2.6vh,24px)}#story h1{font-size:clamp(36px,min(7.4vw,15vh),108px)}#story h2{font-size:clamp(32px,min(6vw,13vh),88px)}#story p{font-size:clamp(16px,1.6vw,21px)}}
+</style>
+<section id="story" aria-label="What Hair Point does">
+<article id="a0"><div class="in"><h1>Good hair has an address.</h1><p>D-30, Bhatia Chowk, Kamla Nagar. Cuts, colour and styling for men and women.</p>
+<div class="row"><a class="btn" href="#book">Book a chair</a><a class="btn line" href="#services">See services</a></div><span class="hint">Scroll to watch one head of hair change five times</span></div></article>
+<article id="a1"><div class="in"><h2>It starts with one clean line.</h2><p>Blunt lob, long layers, a fringe or just the ends. Bring a photo, or describe it from the chair.</p><a class="txt" href="#book" data-look="lob,black">Ask for this cut</a></div></article>
+<article id="a2"><div class="in"><h2>Then colour that catches the sun.</h2><p>Copper, burgundy, chocolate, honey. Pick your shade here and ask in the salon what your hair can take.</p><a class="txt" href="#book" data-look="lob,copper">Ask for this colour</a></div></article>
+<article id="a3"><div class="in"><h2>Waves for the fest and the farewell.</h2><p>Soft, brushed-out waves that move when you do. Made for North Campus evenings.</p><a class="txt" href="#book" data-look="waves,chocolate">Ask for these waves</a></div></article>
+<article id="a4"><div class="in"><h2>A crop with a proper fade.</h2><p>Texture on top, tight at the neck. Get the beard shaped in the same sitting.</p><a class="txt" href="#book" data-look="crop,black">Ask for this fade</a></div></article>
+<article id="a5"><div class="in"><h2>Shaadi season, sorted.</h2><p>A low bun wrapped in fresh gajra, for the bride, her sisters and the whole baraat side.</p><a class="txt" href="#book" data-look="bun,black">Ask for this bun</a></div></article>
+</section>
+
+<style>
+#services .wrap{display:grid;gap:40px}#services ul{list-style:none;margin:0;padding:0;border-top:1.5px solid var(--ink)}
+#services li{display:grid;grid-template-columns:76px 1fr;gap:4px 18px;padding:20px 0;border-bottom:1px solid var(--rule);align-items:center}
+#services li img{width:76px;height:100px;object-fit:cover;grid-row:1/4}#services h3{font-size:clamp(25px,3.4vw,40px)}#services li p{color:#5b4546;max-width:46ch}
+#services li button{justify-self:start;color:var(--lac)}#services header p{margin-top:18px;max-width:38ch}
+@media(min-width:900px){#services .wrap{grid-template-columns:5fr 7fr;gap:6vw}#services header{position:sticky;top:110px;align-self:start}#services li{grid-template-columns:104px 1fr auto;gap:4px 28px;padding:24px 0}#services li img{width:104px;height:124px;grid-row:1/3}#services h3{align-self:end}#services li p{align-self:start;grid-column:2}#services li button{grid-column:3;grid-row:1/3}}
+</style>
+<section id="services" class="solid talc pad"><div class="wrap"><header><h2>One salon for the whole family</h2><p>Pick a service and ask for the price on WhatsApp before you come in.</p><p class="note">Sample menu. The salon confirms services and prices before launch.</p></header><ul id="svc"></ul></div></section>
+
+<style>
+#studio{position:relative;z-index:1;height:100vh;height:100svh;min-height:540px;display:flex;flex-direction:column;justify-content:space-between;padding:84px var(--g) 24px;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab}
+#studio:active{cursor:grabbing}#studio h2{font-size:clamp(32px,8.9vw,76px)}@media(min-aspect-ratio:1/1){#studio h2{max-width:9ch}}#studio header p{margin-top:8px}
+.ctl{display:grid;gap:14px;cursor:default}.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 calc(var(--g)*-1);padding:3px var(--g)}.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;min-height:46px;padding:3px 18px 0;border-radius:3px;box-shadow:inset 0 0 0 1.5px rgba(255,248,241,.55);font-weight:500;white-space:nowrap}.chip[aria-pressed=true]{background:var(--jas);color:var(--ink);box-shadow:none}
+.sw{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.sw button{width:44px;height:44px;border-radius:50%;box-shadow:inset 0 0 0 2px rgba(255,248,241,.75)}.sw button[aria-pressed=true]{box-shadow:inset 0 0 0 2px rgba(255,248,241,.75),0 0 0 3px var(--jas)}
+.sw span{font-weight:500;margin-left:6px}
+@media(min-width:900px){.chips{flex-wrap:wrap;margin:0;padding:3px 0}}
+@media(min-aspect-ratio:1/1){#studio{padding:110px var(--g) 50px}#studio h2{font-size:clamp(36px,5.6vw,76px)}.ctl{max-width:min(470px,44vw);gap:22px}.ctl .chips{flex-wrap:wrap;margin:0;padding:3px 0}}
+</style>
+<section id="studio" aria-label="Try a look in 3D"><header><h2>Try it before you sit.</h2><p>Drag to turn the head.</p></header>
+<div class="ctl"><div class="chips" id="sty" role="group" aria-label="Style"></div><div class="sw" id="shade" role="group" aria-label="Colour"></div><a class="btn" id="want" href="#book">Ask for this look</a></div></section>
+
+<style>
+#looks{overflow:hidden}#looks .hd{display:flex;flex-wrap:wrap;gap:22px 40px;align-items:end;justify-content:space-between}
+#looks .chips{margin:0;padding:3px 0;flex-wrap:wrap}#rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin:36px calc(var(--g)*-1) 0;padding:0 var(--g) 14px;scroll-padding:0 var(--g);scrollbar-width:thin;scrollbar-color:rgba(255,248,241,.4) transparent}
+#rail button{flex:none;width:min(74vw,370px);scroll-snap-align:start;text-align:left}#rail button:nth-child(even){padding-top:44px}
+#rail img{width:100%;aspect-ratio:3/4;object-fit:cover}#rail b{display:block;font:400 24px/1.1 var(--disp);padding-top:14px}#rail button[hidden]{display:none}
+#lb{border:0;padding:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;background:#0e0506;color:var(--jas)}#lb[open]{display:grid;grid-template-rows:1fr auto}
+#lb .im{position:relative;overflow:hidden;min-height:0;touch-action:pan-y}#lb img{width:100%;height:100%;object-fit:contain}#lb .bar{padding:16px var(--g) 22px;display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center}
+#lb .bar b{font:400 26px/1.1 var(--disp);flex:1 1 100%}#lb .chip{min-width:48px}#lb .cl{position:absolute;right:14px;top:14px;background:var(--ink)}
+@media(min-width:900px){#lb .bar b{flex:1}}
+</style>
+<section id="looks" class="solid ink pad"><div class="wrap"><div class="hd"><h2>Point at one. We’ll take it from there.</h2><div class="chips" id="flt" role="group" aria-label="Filter looks"></div></div>
+<div id="rail" tabindex="0" aria-label="Lookbook"></div><p class="note" style="margin-top:14px">3D illustrations for this concept. The salon’s own photos replace them at launch.</p></div></section>
+<dialog id="lb" aria-label="Look"><div class="im"><img alt=""><button class="chip cl">Close</button></div><div class="bar"><b></b><button class="chip" data-d="-1">Previous</button><button class="chip" data-d="1">Next</button><a class="btn" href="#book">Ask for this look</a></div></dialog>
+
+<style>
+#word .wrap{display:grid;gap:28px;align-items:end}#word .n{font:400 clamp(150px,44vw,400px)/.74 var(--disp);color:var(--lac);letter-spacing:-.05em;padding-bottom:.04em}
+#word .t{display:grid;gap:16px;justify-items:start}#word h2{font-size:clamp(32px,4.6vw,56px)}
+@media(min-width:900px){#word .wrap{grid-template-columns:auto 1fr;gap:6vw}}
+</style>
+<section id="word" class="solid talc pad"><div class="wrap"><div class="n">4.3</div><div class="t"><h2>out of 5 on Google, from 311 reviews</h2><p>Read what customers say, in their own words.</p><p class="note">Figures from our research. We re-check them before launch.</p><a class="btn red" href="https://www.google.com/search?q=hair+point+kamla+nagar+reviews" target="_blank" rel="noopener">Read the Google reviews</a></div></div></section>
+
+<style>
+#book{background:var(--lac)}#book .wrap{display:grid;gap:44px}#book form{display:grid;gap:28px}#book fieldset{border:0;margin:0;padding:0}#book legend,#book label{font-weight:600;padding:0 0 10px;display:block}
+#book .chips.w{flex-wrap:wrap;margin:0;padding:3px 0}#book input,#book textarea{width:100%;min-height:54px;padding:14px 16px 11px;background:var(--lac-deep);border:1.5px solid rgba(255,248,241,.4);border-radius:3px;font-size:17px;resize:vertical}
+#book input::placeholder,#book textarea::placeholder{color:rgba(255,248,241,.62)}.two{display:grid;gap:22px}.err{color:#ffd9a8;font-size:15px;min-height:0;display:block}
+#day .chip{display:grid;text-align:center;line-height:1.15;padding:10px 16px 7px;min-width:74px}#day small{font-size:14px;font-weight:400}
+.wa{background:#e9dfd6;color:#1c1412;border-radius:6px;overflow:hidden;align-self:start}.wa .h{background:#17473d;color:#fff;padding:14px 18px 11px;font-weight:600}.wa .h small{display:block;font-weight:400;font-size:14px;opacity:.85}
+.wa .m{margin:22px 16px 10px 34px;background:#dcf5c8;border-radius:10px 2px 10px 10px;padding:14px 16px 10px;white-space:pre-line;overflow-wrap:anywhere;font-size:16px}.wa .f{padding:6px 16px 20px;display:grid;gap:10px}.wa .btn{background:#17473d;color:#fff}.wa .txt{justify-self:center}
+#sent{font-size:15px}
+@media(min-width:900px){#book .wrap{grid-template-columns:7fr 5fr;gap:6vw}#book header{grid-column:1/-1}.wa{position:sticky;top:110px}.two{grid-template-columns:1fr 1fr}}
+</style>
+<section id="book" class="solid pad"><div class="wrap"><header><h2>Your chair, your time.</h2><p style="margin-top:16px;max-width:44ch;font-size:18px">Pick a service and a slot. Your request goes to the salon on WhatsApp and they reply to confirm.</p></header>
+<form id="f" novalidate><fieldset><legend>What are you coming in for?</legend><div class="chips w" id="fs"></div></fieldset>
+<fieldset><legend>Which day?</legend><div class="chips" id="day"></div></fieldset><fieldset><legend>What time?</legend><div class="chips" id="time"></div><span class="err" id="e-time" role="alert"></span></fieldset>
+<div class="two"><div><label for="name">Your name</label><input id="name" autocomplete="name" placeholder="Name"><span class="err" id="e-name" role="alert"></span></div>
+<div><label for="phone">Mobile number</label><input id="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="10-digit mobile"><span class="err" id="e-phone" role="alert"></span></div></div>
+<div><label for="note">Anything we should know? (optional)</label><textarea id="note" rows="2" placeholder="Preferred stylist, hair length, a photo you will bring"></textarea></div></form>
+<div class="wa" aria-label="Message preview"><div class="h">Hair Point, Kamla Nagar<small>Your message, ready to send</small></div><div class="m" id="msg"></div>
+<div class="f"><button class="btn" id="send">Send on WhatsApp</button><button class="txt" id="copy">Copy message</button><p id="sent" role="status"></p></div></div></div></section>
+
+<style>
+#visit .wrap{display:grid;gap:56px}#visit address{font:400 clamp(32px,9.6vw,136px)/1 var(--disp);letter-spacing:-.02em}#visit address span{display:block}
+#visit .g{display:grid;gap:30px}#visit .g h3{font:600 17px/1.4 "Anek Latin",sans-serif;letter-spacing:0;color:var(--brass)}#visit .g p,#visit .g a:not(.btn){font-size:21px;line-height:1.45}#visit .g a:not(.btn){display:flex;align-items:center;min-height:44px;text-underline-offset:5px;text-decoration-thickness:1px}
+#visit .row{display:flex;gap:12px;flex-wrap:wrap}details{border-top:1px solid rgba(255,248,241,.25)}details:last-of-type{border-bottom:1px solid rgba(255,248,241,.25)}
+summary{list-style:none;cursor:pointer;min-height:64px;display:flex;align-items:center;justify-content:space-between;gap:20px;font-size:20px;font-weight:500}summary::-webkit-details-marker{display:none}summary::after{content:"";flex:none;width:14px;height:14px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-3px,-3px);transition:transform .25s}details[open] summary::after{transform:rotate(225deg) translate(-3px,-3px)}details p{padding:0 34px 22px 0;max-width:60ch;opacity:.88}
+@media(min-width:760px){#visit .g{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:900px){#visit .q{display:grid;grid-template-columns:4fr 8fr;gap:5vw}}#visit .q h2{font-size:clamp(34px,4.4vw,56px);margin-bottom:24px}
+footer{background:var(--lac);overflow:hidden;padding:clamp(56px,8vw,110px) var(--g) 26px}footer .big{font:400 20.2vw/.86 var(--disp);letter-spacing:-.045em;white-space:nowrap;margin:0 0 0 -.02em}footer .hi{font:400 clamp(30px,7vw,84px)/1.3 var(--disp);color:var(--brass)}
+footer .b{display:flex;flex-wrap:wrap;gap:6px 28px;margin-top:40px;align-items:center}footer .b a{min-height:44px;display:inline-flex;align-items:center}footer .b .note{flex:1 1 260px;opacity:.9}
+#bar{position:fixed;z-index:15;inset:auto 0 0;display:grid;grid-template-columns:1fr 2fr;background:var(--ink);padding-bottom:env(safe-area-inset-bottom,0);transform:translateY(110%);transition:transform .3s}#bar.up{transform:none}#bar a{min-height:58px;display:grid;place-items:center;font-weight:600;text-decoration:none;padding-top:3px}#bar a+a{background:var(--jas);color:var(--ink)}
+@media(min-width:900px){#bar{display:none}}@media(max-width:899px){footer{padding-bottom:84px}}
+</style>
+<section id="visit" class="solid ink pad"><div class="wrap"><address><span>D-30, Bhatia Chowk,</span> <span>Kamla Nagar</span></address>
+<div class="g"><div><h3>Open</h3><p>9 AM to 11 PM</p><p class="note" style="font-size:14px">Hours to be confirmed by the salon</p></div><div><h3>Call</h3><a href="tel:+919811332955">+91 98113 32955</a><a href="tel:+919873216878">+91 98732 16878</a></div><div><h3>Find us</h3><p>New Delhi 110007</p><a href="https://www.instagram.com/hair_point_kamla_nagar/" target="_blank" rel="noopener">Instagram</a></div></div>
+<div class="row"><a class="btn" href="https://www.google.com/maps/search/?api=1&query=Hair+Point+D-30+Bhatia+Chowk+Kamla+Nagar+Delhi+110007" target="_blank" rel="noopener">Get directions</a><a class="btn line" href="#book">Book a chair</a></div>
+<div class="q"><h2>Before you come</h2><div>
+<details><summary>How do I book?</summary><p>Pick a service, day and time above and send the request on WhatsApp. It is a request until the salon replies to confirm. You can also call.</p></details>
+<details><summary>Can I walk in without booking?</summary><p>Call before you leave and ask how long the wait is. Booking a slot saves you the guesswork.</p></details>
+<details><summary>Can I choose my stylist?</summary><p>Write the name in the note on the booking form and the salon will tell you if they are free.</p></details>
+<details><summary>How much will it cost?</summary><p>It depends on your hair length and the service. Send a request or call, and ask for the price before you start.</p></details>
+<details><summary>How do I show you the style I want?</summary><p>Choose one from the lookbook or the 3D studio and it goes into your request. You can add your own photos in the WhatsApp chat.</p></details></div></div></div></section>
+</main>
+<footer class="solid"><div class="hi" lang="hi">हेयर पॉइंट</div><div class="big" aria-hidden="true">Hair Point</div><div class="b"><p class="note">Design concept for HP Hair Point, not the salon’s live website yet.</p><a href="#services">Services</a><a href="#looks">Lookbook</a><a href="#book">Book</a><a href="#top">Back to top</a></div></footer>
+<div id="bar"><a href="tel:+919811332955">Call</a><a href="#book">Book a chair</a></div>
+
+<script type="module">
+/* ---------- salon details: change these, nothing else ---------- */
+const SALON = { whatsapp: '919811332955', phone: '+91 98113 32955', open: 9, close: 23, demo: true };
+const SERVICES = [
+  { id: 'Haircut and styling', d: 'Women’s and men’s cuts, layers, fringes, blow-dry.', img: 'long' },
+  { id: 'Fade and beard', d: 'Skin fades, tapers, textured crops, beard shaping.', img: 'crop' },
+  { id: 'Hair colour', d: 'Global colour, highlights, grey coverage, fashion shades.', img: 'copper' },
+  { id: 'Smoothening and treatments', d: 'Hair spa, keratin-style smoothening, repair care.', img: 'honey' },
+  { id: 'Skin and beauty', d: 'Clean-ups, facials, threading and party makeup.', img: 'burgundy' },
+  { id: 'Bridal and occasion', d: 'Buns, gajra, open curls, bridal and groom styling.', img: 'bun' }];
+const LOOKS = [
+  { img: 'bun', n: 'Low bun with gajra', k: 'Long Occasion', s: 'bun', c: 'black' },
+  { img: 'crop', n: 'Textured crop, mid fade', k: 'Short', s: 'crop', c: 'black' },
+  { img: 'copper', n: 'Copper lob', k: 'Colour', s: 'lob', c: 'copper' },
+  { img: 'burgundy', n: 'Burgundy waves', k: 'Long Colour Occasion', s: 'waves', c: 'burgundy' },
+  { img: 'long', n: 'Long and glassy', k: 'Long', s: 'long', c: 'black' },
+  { img: 'side', n: 'Side-swept crop', k: 'Short Colour', s: 'crop', c: 'chocolate' },
+  { img: 'honey', n: 'Honey lengths', k: 'Long Colour', s: 'long', c: 'honey' },
+  { img: 'waves', n: 'Chocolate waves', k: 'Long Occasion', s: 'waves', c: 'chocolate' }];
+const STY = { long: 'Long and sleek', lob: 'Blunt lob', waves: 'Soft waves', crop: 'Crop and fade', bun: 'Bun and gajra' };
+const SVC_OF = { long: 0, lob: 0, waves: 0, crop: 1, bun: 5 };
+const SHADE = { black: ['Black', '#0e0807'], chocolate: ['Chocolate', '#4a2415'], burgundy: ['Burgundy', '#6d0e22'], copper: ['Copper', '#a8431a'], honey: ['Honey', '#a86c30'] };
+
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const press = (box, el) => box.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b === el));
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), ss = (a, b, x) => (x = clamp((x - a) / (b - a)), x * x * (3 - 2 * x)), mix = (a, b, t) => a + (b - a) * t;
+const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* ---------- services, lookbook ---------- */
+$('#svc').innerHTML = SERVICES.map((s, i) => `<li><img src="img/${s.img}.webp" alt="" loading="lazy" width="300" height="400"><h3>${s.id}</h3><p>${s.d}</p><button class="txt" data-svc="${i}">Ask the price</button></li>`).join('');
+$('#rail').innerHTML = LOOKS.map((l, i) => `<button data-i="${i}"><img src="img/${l.img}.webp" alt="${l.n}, 3D illustration" loading="lazy" width="600" height="800"><b>${l.n}</b></button>`).join('');
+$('#flt').innerHTML = ['All', 'Short', 'Long', 'Colour', 'Occasion'].map((k, i) => `<button class="chip" aria-pressed="${!i}">${k}</button>`).join('');
+$('#flt').onclick = e => { const b = e.target.closest('button'); if (!b) return; press($('#flt'), b); $$('#rail button').forEach((x, i) => x.hidden = b.textContent !== 'All' && !LOOKS[i].k.includes(b.textContent)); $('#rail').scrollLeft = 0; };
+$('#rail').onkeydown = e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); $('#rail').scrollBy({ left: d * 320, behavior: calm ? 'auto' : 'smooth' }); } };
+const lb = $('#lb'); let li = 0;
+const show = i => { const vis = LOOKS.map((_, k) => k).filter(k => !$$('#rail button')[k].hidden); if (!vis.includes(i)) i = vis[0]; li = i; const l = LOOKS[i]; lb.querySelector('img').src = `img/${l.img}.webp`; lb.querySelector('img').alt = l.n; lb.querySelector('b').textContent = l.n; };
+const step = d => { const v = LOOKS.map((_, k) => k).filter(k => !$$('#rail button')[k].hidden); show(v[(v.indexOf(li) + d + v.length) % v.length]); };
+$('#rail').onclick = e => { const b = e.target.closest('button'); if (b) { show(+b.dataset.i); lb.showModal(); } };
+lb.onclick = e => { const b = e.target.closest('button,a'); if (!b) return; if (b.dataset.d) step(+b.dataset.d); else { lb.close(); if (b.tagName === 'A') { e.preventDefault(); ask(LOOKS[li].s, LOOKS[li].c, LOOKS[li].n); } } };
+lb.onkeydown = e => { if (e.key === 'ArrowRight') step(1); if (e.key === 'ArrowLeft') step(-1); };
+{ let x0 = null; const im = lb.querySelector('.im'); im.addEventListener('touchstart', e => x0 = e.touches[0].clientX, { passive: true }); im.addEventListener('touchend', e => { const d = e.changedTouches[0].clientX - x0; if (Math.abs(d) > 45) step(d < 0 ? 1 : -1); }); }
+
+/* ---------- booking request ---------- */
+const B = { svc: 0, day: 0, time: null, name: '', phone: '', note: '', look: '' };
+const now = new Date(), days = [...Array(10)].map((_, i) => new Date(now.getFullYear(), now.getMonth(), now.getDate() + i));
+const hr = h => `${h % 12 || 12} ${h < 12 ? 'AM' : 'PM'}`;
+const slots = () => { const o = []; for (let h = SALON.open; h < SALON.close; h++) if (B.day || h > new Date().getHours()) o.push(h); return o; };
+const dstr = d => d.toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long' });
+if (!slots().length) B.day = 1;
+const text = () => `Hello Hair Point, I would like to request an appointment.\n\nService: ${SERVICES[B.svc].id}${B.look ? `\nLook: ${B.look}` : ''}\nDay: ${dstr(days[B.day])}\nTime: ${B.time === null ? 'choose a time' : hr(B.time)}\nName: ${B.name.trim() || 'your name'}${B.phone ? `\nPhone: ${B.phone.trim()}` : ''}${B.note.trim() ? `\nNote: ${B.note.trim()}` : ''}\n\nPlease confirm if this slot is free.`;
+function paint() {
+  $('#fs').innerHTML = SERVICES.map((s, i) => `<button type="button" class="chip" aria-pressed="${i === B.svc}" data-v="${i}">${s.id}</button>`).join('');
+  const dl = $('#day').scrollLeft, tl = $('#time').scrollLeft;
+  $('#day').innerHTML = days.map((d, i) => i === 0 && now.getHours() >= SALON.close - 1 ? '' : `<button type="button" class="chip" aria-pressed="${i === B.day}" data-v="${i}"><small>${i === 0 ? 'Today' : i === 1 ? 'Tomorrow' : d.toLocaleDateString('en-IN', { weekday: 'short' })}</small>${d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })}</button>`).join('');
+  $('#time').innerHTML = slots().map(h => `<button type="button" class="chip" aria-pressed="${h === B.time}" data-v="${h}">${hr(h)}</button>`).join('');
+  $('#day').scrollLeft = dl; $('#time').scrollLeft = tl; $('#msg').textContent = text();
+}
+for (const [id, k] of [['fs', 'svc'], ['day', 'day'], ['time', 'time']]) $('#' + id).onclick = e => { const b = e.target.closest('button'); if (!b) return; const v = +b.dataset.v; B[k] = v; if (k === 'day' && !slots().includes(B.time)) B.time = null; if (k === 'time') $('#e-time').textContent = ''; paint(); $(`#${id} [data-v="${v}"]`).focus({ preventScroll: true }); };
+for (const k of ['name', 'phone', 'note']) $('#' + k).oninput = e => { B[k] = e.target.value; const x = $('#e-' + k); if (x) x.textContent = ''; $('#msg').textContent = text(); };
+$('#f').onsubmit = e => e.preventDefault();
+$('#send').onclick = () => {
+  const bad = []; const set = (k, m) => { $('#e-' + k).textContent = m; if (m) bad.push(k); };
+  set('time', B.time === null ? 'Choose a time for your visit.' : ''); set('name', B.name.trim().length < 2 ? 'Enter your name so the salon knows who is coming.' : '');
+  set('phone', /^(\+?91|0)?[6-9]\d{9}$/.test(B.phone.replace(/[\s-]/g, '')) ? '' : 'Enter a 10-digit Indian mobile number.');
+  if (bad.length) { $('#sent').textContent = 'Fill in the highlighted details first.'; const t = $(bad[0] === 'time' ? '#time' : '#' + bad[0]); t.scrollIntoView({ block: 'center', behavior: calm ? 'auto' : 'smooth' }); if (t.focus) t.focus({ preventScroll: true }); return; }
+  const url = `https://wa.me/${SALON.whatsapp}?text=${encodeURIComponent(text())}`; $('#send').dataset.url = url;
+  if (SALON.demo) $('#sent').textContent = 'This is a preview, so nothing was sent. On the live site this opens WhatsApp with the message above, and the salon replies to confirm.'; else location.href = url;
+};
+$('#copy').onclick = async () => { try { await navigator.clipboard.writeText(text()); $('#sent').textContent = 'Message copied.'; } catch { $('#sent').textContent = 'Copying is blocked here. Select the message and copy it.'; } };
+const go = () => $('#book').scrollIntoView({ behavior: calm ? 'auto' : 'smooth' });
+function ask(s, c, n) { B.svc = SVC_OF[s]; if (c !== 'black' && s === 'lob') B.svc = 2; B.look = n || `${STY[s]}, ${SHADE[c][0].toLowerCase()}`; paint(); go(); }
+document.addEventListener('click', e => { const a = e.target.closest('[data-look]'), s = e.target.closest('[data-svc]'); if (a) { e.preventDefault(); ask(...a.dataset.look.split(',')); } else if (s) { B.svc = +s.dataset.svc; B.look = ''; paint(); go(); } });
+const boot = d => { if (d?.B) Object.assign(B, d.B); for (const k of ['name', 'phone', 'note']) $('#' + k).value = B[k]; if (B.time !== null && !slots().includes(B.time)) B.time = null; paint(); };
+window.claude?.hot?.snapshot(() => ({ B })); window.claude?.hot?.ready ? window.claude.hot.ready(boot) : boot(window.claude?.hot?.data);
+
+/* ---------- menu and bars ---------- */
+const menu = $('#menu'); $('#mb').onclick = () => menu.showModal(); menu.onclick = e => { if (e.target.closest('a,.x')) menu.close(); };
+
+/* ---------- studio controls ---------- */
+const L = { s: 'waves', c: 'burgundy', ps: 'waves', pc: 'burgundy', m: 1, cm: 1, rot: -.7, v: 0, drag: false };
+$('#sty').innerHTML = Object.entries(STY).map(([k, n]) => `<button class="chip" data-k="${k}" aria-pressed="${k === L.s}">${n}</button>`).join('');
+$('#shade').innerHTML = Object.entries(SHADE).map(([k, [n, h]]) => `<button data-k="${k}" aria-label="${n}" aria-pressed="${k === L.c}" style="background:${h}"></button>`).join('') + '<span></span>';
+$('#sty').scrollLeft = 120;
+const label = () => $('#shade span').textContent = SHADE[L.c][0]; label();
+$('#sty').onclick = e => { const b = e.target.closest('button'); if (!b || b.dataset.k === L.s) return; press($('#sty'), b); b.scrollIntoView({ block: 'nearest', inline: 'center', behavior: calm ? 'auto' : 'smooth' }); L.ps = L.s; L.s = b.dataset.k; L.m = 0; if (L.s === 'crop' || L.s === 'bun') L.v = .02; };
+$('#shade').onclick = e => { const b = e.target.closest('button'); if (!b || b.dataset.k === L.c) return; press($('#shade'), b); L.pc = L.c; L.c = b.dataset.k; L.cm = 0; label(); };
+$('#want').onclick = e => { e.preventDefault(); ask(L.s, L.c); };
+{ const st = $('#studio'); let x = 0;
+  st.onpointerdown = e => { if (e.target.closest('.ctl')) return; L.drag = true; x = e.clientX; st.setPointerCapture(e.pointerId); };
+  st.onpointermove = e => { if (!L.drag) return; const d = (e.clientX - x) * .009; x = e.clientX; L.rot += d; L.v = d; };
+  st.onpointerup = st.onpointercancel = () => L.drag = false; }
+
+/* ---------- the 3D stage: one canvas for the story and the studio ---------- */
+const K = [ // rot, backdrop, rim light, [portrait x,y,h], [landscape x,y,h]
+  { r: .38, bg: '#a3172a', rim: '#ffb3a6', m: [0, -1.24, 5.9], w: [1.4, -.72, 4.7] },
+  { r: .06, bg: '#a3172a', rim: '#ffb3a6', m: [0, -1.05, 5.4], w: [1.35, -.52, 4.2] },
+  { r: -.42, bg: '#0f4f43', rim: '#b9f0dc', m: [0, -.86, 4.9], w: [1.4, -.38, 3.8] },
+  { r: -.62, bg: '#57204f', rim: '#ffb9ea', m: [.05, -1.3, 6.0], w: [1.4, -.56, 4.3] },
+  { r: -1.05, bg: '#3b6184', rim: '#c6e4ff', m: [-.12, -.82, 5.1], w: [1.25, -.16, 3.6] },
+  { r: .52, bg: '#b8690c', rim: '#ffe0a0', m: [-.2, -.98, 5.2], w: [1.2, -.24, 3.6] }];
+const SK = { long: 0, lob: 1, waves: 3, crop: 4, bun: 5 }, SBG = { black: '#a3172a', chocolate: '#57204f', burgundy: '#1c5560', copper: '#0f4f43', honey: '#27466b' };
+const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)), mixc = (a, b, t) => { a = rgb(a); b = rgb(b); return '#' + a.map((v, i) => Math.round(mix(v, b[i], t)).toString(16).padStart(2, '0')).join(''); };
+const stage = $('#stage'), arts = $$('#story article'), ins = arts.map(a => a.firstElementChild), bar = $('#bar'), nav = $('nav.top');
+let vh = innerHeight, wide = innerWidth / innerHeight >= 1, E = null, mode = 'story', ptr = 0, pt = 0, fbg = '';
+function storyState() {
+  const e = [1], st = [0]; arts.forEach((a, i) => { const r = a.getBoundingClientRect(); e[i] = i ? clamp(1 - r.top / vh) : 1; st[i] = clamp(-r.top / Math.max(1, r.height - vh)); });
+  if (calm) for (let i = 1; i < 6; i++) e[i] = e[i] > .5 ? 1 : 0;
+  ins.forEach((n, i) => { const o = (i ? ss(.5, .92, e[i]) : 1) * (i < 5 ? 1 - ss(.12, .5, e[i + 1]) : 1); n.style.opacity = o; n.style.pointerEvents = o < .4 ? 'none' : ''; });
+  const s = { a: 'long', b: 'long', mix: 0, c0: 'black', c1: 'black', sweep: 0, cut: 0, fall: 0, snip: 0, sc: 0, wind: 1 }, k = wide ? 'w' : 'm';
+  let [x, y, h] = K[0][k], r = K[0].r, bg = K[0].bg, rim = K[0].rim;
+  for (let i = 1; i < 6; i++) { const t = ss(.08, 1, e[i]); if (!t) break; const q = K[i]; x = mix(x, q[k][0], t); y = mix(y, q[k][1], t); h = mix(h, q[k][2], t); r = mix(r, q.r, t); bg = mixc(bg, q.bg, ss(.2, .8, e[i])); rim = mixc(rim, q.rim, t); }
+  if (e[2] < .02) { s.cut = clamp(st[1] / .68); s.fall = ss(.62, 1, st[1]); s.snip = s.cut * 7; s.scs = wide ? .9 : .62; s.sc = ss(.35, .98, e[1]) * (1 - ss(.7, .95, st[1])); if (st[1] >= .995) { s.a = s.b = 'lob'; s.cut = 0; } }
+  else if (e[3] < .02) { s.a = s.b = 'lob'; s.c1 = 'copper'; s.sweep = ss(.45, 1, e[2]) * .4 + st[2] * .6; }
+  else if (e[4] < .02) { s.a = 'lob'; s.b = 'waves'; s.mix = ss(.12, .95, e[3]); s.c0 = 'copper'; s.c1 = 'chocolate'; s.sweep = ss(.2, 1, e[3]); }
+  else if (e[5] < .02) { s.a = 'waves'; s.b = 'crop'; s.mix = ss(.12, .95, e[4]); s.c0 = 'chocolate'; s.sweep = ss(.1, .9, e[4]); }
+  else { s.a = 'crop'; s.b = 'bun'; s.mix = ss(.12, .98, e[5]); }
+  return Object.assign(s, { x, y, h, rot: r + st[5] * .25, bg, rim });
+}
+const cur = { x: 0, y: -1, h: 5, bg: '#57204f' };
+function studioState(dt) {
+  L.m = calm ? 1 : Math.min(1, L.m + dt / 1.5); L.cm = calm ? 1 : Math.min(1, L.cm + dt / 1.3);
+  if (!L.drag) { L.rot += L.v; L.v *= .94; }
+  const lim = 1.72, over = L.rot - clamp(L.rot, -lim, lim); if (over) { L.rot -= over * (L.drag ? .6 : .2); L.v *= .5; } // stop at profile, never the blank face
+  const q = K[SK[L.s]][wide ? 'w' : 'm'], g = 1 - Math.exp(-dt * 3.5), kh = wide ? 1.04 : 1.12;
+  cur.x = mix(cur.x, q[0], g); cur.y = mix(cur.y, wide ? q[1] : 1 - .29 * q[2] * kh, g); cur.h = mix(cur.h, q[2] * kh, g);
+  return { a: L.ps, b: L.s, mix: ss(0, 1, L.m), c0: L.pc, c1: L.c, sweep: L.cm, cut: 0, sc: 0, snip: 0, wind: 1, x: cur.x, y: cur.y, h: cur.h, rot: L.rot, bg: mixc(SBG[L.pc], SBG[L.c], L.cm), rim: '#ffe3d6' };
+}
+let last = 0, acc = 0, cnt = 0, q = 1, dirty = true, pdpr = 1;
+const small = Math.min(innerWidth, innerHeight) < 700;
+function fit() { vh = innerHeight; wide = innerWidth / innerHeight >= 1; const r = stage.getBoundingClientRect(); pdpr = Math.min(devicePixelRatio || 1, small ? 2 : 1.75) * (q < .7 ? .75 : 1); E?.size(Math.round(r.width), Math.round(r.height), pdpr); dirty = true; }
+let fw = innerWidth; addEventListener('resize', () => { if (E && innerWidth === fw && Math.abs(innerHeight - vh) < 140) { vh = innerHeight; return; } fw = innerWidth; fit(); });
+addEventListener('scroll', () => dirty = true, { passive: true });
+if (matchMedia('(hover:hover)').matches) addEventListener('pointermove', e => ptr = e.clientX / innerWidth - .5);
+function chrome() {
+  const sb = $('#story').getBoundingClientRect(), t = $('#studio').getBoundingClientRect(), b = $('#book').getBoundingClientRect();
+  mode = sb.bottom > 0 ? 'story' : t.top < vh && t.bottom > 0 ? 'studio' : '';
+  nav.classList.toggle('set', sb.bottom < 60 && !(t.top < 40 && t.bottom > 60));
+  bar.classList.toggle('up', sb.top < -vh * .7 && sb.bottom < vh && !(t.top < vh * .6 && t.bottom > vh * .4) && !(b.top < vh * .8 && b.bottom > vh * .4));
+}
+function frame(ts, force) {
+  const raw = ts - last, dt = Math.min(.05, raw / 1000 || .016); last = ts; chrome();
+  if (!mode) return;
+  const s = mode === 'story' ? storyState() : studioState(dt);
+  if (s.bg !== fbg) stage.style.background = fbg = s.bg;
+  if (!E || calm && !dirty && mode === 'story' && !force) return;
+  dirty = false; pt = mix(pt, ptr, .06); s.rot += pt * .35; s.ptr = calm ? 0 : pt; s.time = calm ? 2 : ts / 1000; s.wind = calm ? .2 : 1;
+  E.draw(s); stage.classList.add('on');
+  if (raw < 200) { acc += raw; if (++cnt === 45) { if (acc / cnt > 26 && q > .5) { q = q > .8 ? .68 : .48; E.quality(q); fit(); } acc = cnt = 0; } }
+}
+const loop = t => { frame(t); requestAnimationFrame(loop); };
+const flat = () => { // no WebGL: the same story told with stills
+  stage.classList.add('flat'); const im = ['long', 'long', 'copper', 'waves', 'crop', 'bun'], src = $('#stage source'); src?.remove();
+  addEventListener('scroll', () => { const i = mode === 'studio' ? ({ long: 0, lob: 2, waves: 3, crop: 4, bun: 5 })[L.s] : Math.max(0, arts.findLastIndex(a => a.getBoundingClientRect().top < vh * .5)); const u = `img/${im[i]}.webp`; if ($('#poster').getAttribute('src') !== u) $('#poster').src = u; }, { passive: true }); };
+requestAnimationFrame(loop);
+try {
+  const { createStage } = await import('./engine.js');
+  E = await createStage($('#c'), { small, strands: window.__strands }); fit();
+  $('#c').addEventListener('webglcontextlost', e => { e.preventDefault(); E = null; stage.classList.remove('on'); flat(); });
+  await E.load(['lob', 'waves', 'crop', 'bun']); dirty = true; window.__ready = true;
+} catch (err) { console.warn('3D unavailable, using stills', err); flat(); window.__ready = true; }
+</script>
+</body>
+</html>
