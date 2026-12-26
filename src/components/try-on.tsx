@@ -60,8 +60,9 @@ export function TryOn({ look, children }: { look: StudioLook; children?: React.R
   const [at, setAt] = useState(6), [shown, setShown] = useState([id, id] as const);
   const [loaded, setLoaded] = useState(id), started = useRef(0);
   const [last, current] = shown, name = `${styleNames[look.style]}, ${shades[look.shade].name.toLowerCase()}`;
+  // Going from the woman to the man, or back, is another person and not a haircut: no tools.
   // The look on show until the light has brought in the new one.
-  const before = current === id ? last : current, [beforeStyle, beforeShade] = before.split("-") as [StyleId, ShadeId], newCut = beforeStyle !== look.style;
+  const before = current === id ? last : current, [beforeStyle, beforeShade] = before.split("-") as [StyleId, ShadeId], newCut = beforeStyle !== look.style && isMenStyle(beforeStyle) === man;
   const src = (file: string) => photo(`models/studio-${file}`);
 
   useEffect(() => {

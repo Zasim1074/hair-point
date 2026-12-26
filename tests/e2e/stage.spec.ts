@@ -108,6 +108,13 @@ test("studio: the tools work on a new cut, not on a new colour, and then leave",
   await expect(photo(page)).toHaveAttribute("data-look", "lob-mahogany");
   await expect(tools).toHaveAttribute("data-tools", "idle");
   await expect(tools).toBeHidden();
+  // From the woman to the man and back is not a haircut: the tools never come.
+  await tools.evaluate((el) => new MutationObserver(() => (el.dataset.came = "yes")).observe(el, { attributeFilter: ["data-tools"] }));
+  for (const [name, look] of [["Crop and fade", /^crop-/], ["Soft waves", /^waves-/]] as const) {
+    await pick(name);
+    await expect(photo(page)).toHaveAttribute("data-look", look);
+  }
+  await expect(tools).not.toHaveAttribute("data-came");
 });
 
 test("studio: the light compares with the hair before, by drag and by keyboard", async ({ page }) => {
