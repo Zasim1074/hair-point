@@ -17,6 +17,28 @@ test("menu opens, traps focus, closes and navigates", async ({ page, isMobile })
   await expect(page.getByRole("heading", { name: /D-30, Bhatia Chowk/ })).toBeInViewport();
 });
 
+test("header: hides on the way down, returns on the way up, stays for the Tab key", async ({ page }) => {
+  await open(page);
+  const header = page.getByRole("banner"), book = header.getByRole("link", { name: "Book", exact: true });
+  const by = (px: number) => page.evaluate((px) => scrollBy({ top: px, behavior: "instant" }), px);
+  await expect(header).toBeInViewport({ ratio: 1 });
+  await by(900);
+  await expect(header).not.toBeInViewport();
+  await by(-3);
+  await expect(header).toHaveAttribute("data-hidden", "true");
+  await by(-60);
+  await expect(header).toBeInViewport({ ratio: 1 });
+  await by(400);
+  await expect(header).not.toBeInViewport();
+  await page.keyboard.press("Tab");
+  await book.focus();
+  await expect(header).toBeInViewport({ ratio: 1 });
+  await book.blur();
+  await expect(header).not.toBeInViewport();
+  await page.evaluate(() => scrollTo({ top: 0, behavior: "instant" }));
+  await expect(header).toBeInViewport({ ratio: 1 });
+});
+
 test("lookbook: filters, viewer, keys and asking", async ({ page }) => {
   await open(page);
   await toSection(page, "looks");
@@ -87,6 +109,19 @@ test("lookbook on phones: scrolling moves the cards sideways, then the page goes
   await page.locator("#looks").getByRole("button", { name: "Men", exact: true }).click();
   await expect.poll(left).toBe(0);
   await expect(cards.first()).toBeInViewport({ ratio: 0.85 });
+});
+
+test("lookbook on a phone held sideways: every swipe over the photos moves the page", async ({ page, isMobile }) => {
+  test.skip(!isMobile);
+  await page.setViewportSize({ width: 844, height: 390 });
+  await open(page);
+  await page.locator("#looks ul").evaluate((el) => scrollTo({ top: el.getBoundingClientRect().top + scrollY - 80, behavior: "instant" }));
+  const cdp = await page.context().newCDPSession(page), y = () => page.evaluate(() => scrollY);
+  for (const yDistance of [-120, 120]) {
+    const before = await y();
+    await cdp.send("Input.synthesizeScrollGesture", { x: 420, y: 200, yDistance, gestureSourceType: "touch", speed: 1600, preventFling: true });
+    expect(Math.abs((await y()) - before)).toBeGreaterThan(60);
+  }
 });
 
 test("children: one card, no photos, and it goes into the request", async ({ page }) => {
@@ -192,6 +227,8 @@ test("popup: Men and Women change the whole page, the header changes it back, a 
   await expect(page.locator("#stage")).toHaveAttribute("data-shown", "3");
   await expect(stagePhotos.nth(3)).toHaveAttribute("src", /story-slick-chestnut/);
 
+  // The header comes back on the way up.
+  await page.evaluate(() => scrollBy({ top: -60, behavior: "instant" }));
   await page.getByRole("banner").getByRole("button", { name: /^Showing: Men/ }).click();
   await popup(page).getByRole("button", { name: "Women", exact: true }).click();
   await expect.poll(() => page.evaluate(() => scrollY)).toBe(0);

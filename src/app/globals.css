@@ -725,8 +725,6 @@
     margin-top: 14px;
     gap: var(--gap);
     scroll-snap-type: none;
-    /* Never a vertical scroller of its own: that would swallow scrolling over the photos. */
-    overflow-y: hidden;
   }
   .pin .pin-rail li {
     width: var(--card);

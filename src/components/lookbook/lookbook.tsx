@@ -68,7 +68,7 @@ function Looks({ audience }: { audience: Audience }) {
 
             <ul
               ref={rail}
-              className="pin-rail no-scrollbar -mx-gutter mt-9 flex snap-x snap-mandatory scroll-px-gutter gap-3.5 overflow-x-auto px-gutter min-[900px]:mx-0 min-[900px]:mt-16 min-[900px]:w-full min-[900px]:grid min-[900px]:grid-cols-12 min-[900px]:gap-x-6 min-[900px]:gap-y-14 min-[900px]:overflow-visible min-[900px]:px-0"
+              className="pin-rail no-scrollbar -mx-gutter mt-9 flex snap-x snap-mandatory scroll-px-gutter gap-3.5 overflow-x-auto overflow-y-hidden px-gutter min-[900px]:mx-0 min-[900px]:mt-16 min-[900px]:w-full min-[900px]:grid min-[900px]:grid-cols-12 min-[900px]:gap-x-6 min-[900px]:gap-y-14 min-[900px]:overflow-visible min-[900px]:px-0"
             >
               {filter === "Children" && (
                 <li className="w-[76vw] max-w-[370px] flex-none min-[900px]:col-span-5 min-[900px]:w-auto min-[900px]:max-w-none">

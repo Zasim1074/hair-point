@@ -20,10 +20,23 @@ export const navLinks = [
   { href: "/#visit", label: "Visit" },
 ] as const;
 
-/** Clear while a section marked data-nav="clear" is under it, solid everywhere else. */
+/** Slides away on the way down and back on the way up. Clear over a section marked data-nav="clear", solid elsewhere. */
 export function Nav() {
   const path = usePathname();
-  const [solid, setSolid] = useState(path !== "/"), [menu, setMenu] = useState(false), [used, setUsed] = useState(false);
+  const [solid, setSolid] = useState(path !== "/"), [menu, setMenu] = useState(false), [used, setUsed] = useState(false), [hidden, setHidden] = useState(false);
+
+  useEffect(() => {
+    let last = scrollY;
+    const onScroll = () => {
+      // iPhones bounce past the top, and a resting thumb trembles by a few pixels.
+      const y = Math.max(0, scrollY);
+      if (y && Math.abs(y - last) < 6) return;
+      setHidden(y > last && y > 76);
+      last = y;
+    };
+    addEventListener("scroll", onScroll, { passive: true });
+    return () => removeEventListener("scroll", onScroll);
+  }, []);
 
   useEffect(() => {
     // The section has to be under the nav and still reach well below it. Otherwise its last
@@ -59,7 +72,9 @@ export function Nav() {
   return (
     <header
       data-solid={solid || path !== "/"}
-      className="fixed inset-x-0 top-0 z-20 text-jasmine transition-colors duration-300 data-[solid=true]:bg-ink"
+      data-hidden={hidden}
+      // It stays for anyone using the Tab key inside it.
+      className="fixed inset-x-0 top-0 z-20 text-jasmine transition-[background-color,translate] duration-300 data-[hidden=true]:not-has-focus-visible:-translate-y-full data-[solid=true]:bg-ink"
     >
       <nav aria-label="Main" className="flex h-16 items-center gap-2.5 px-gutter min-[430px]:gap-4 min-[900px]:gap-7 min-[900px]:h-[76px]">
         <Link href="/" className="mr-auto flex items-center gap-2.5 py-3 font-display text-[21px] leading-none whitespace-nowrap min-[430px]:text-[25px] min-[900px]:text-[30px]">
