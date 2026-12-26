@@ -99,3 +99,9 @@ Laptops: the photos stand side by side like the light tubes on the wall; the one
 - Pictures, icon files and old screenshots that no page used are gone from `public/` and `docs/`. Git history still has them, and `assets-src/` has the originals of the pictures.
 - The image list moved from `public/images/manifest.json` to `docs/image-list.json`, so it is no longer served to visitors.
 - Tailwind classes use their short form.
+
+## Change: clothes that match the hairstyle (27 December 2026)
+
+- Story: long hair in a festive anarkali, the lob in a navy blazer, waves in denim, the crop in a bomber jacket, the bun in a red Banarasi saree. Men: charcoal jacket, bomber jacket, groom's sherwani, charcoal jacket.
+- Studio: the same idea, with a short label such as "For the wedding" from `occasions` in `src/content/studio.ts`. A style gets its label once its photos show the outfit.
+- Only the clothes and jewellery are new. Faces, hair and hair colours are the earlier photos.
