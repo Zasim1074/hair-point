@@ -364,33 +364,42 @@
       aspect-ratio: 3 / 4;
     }
   }
+  /* A point on the hair, starting at the crown. The tool hangs on it by its working end. */
   .tool {
+    --m: 1;
     position: absolute;
+    top: var(--top);
+    left: 48%;
     opacity: 0;
+    > div {
+      position: absolute;
+      width: var(--size);
+    }
     img {
       display: block;
       width: 100%;
+      max-width: none;
       height: auto;
     }
     [data-tools="work"] & {
-      animation: tool-in 0.45s var(--ease-soft) both;
+      animation: tool-in 0.35s var(--ease-soft) both;
     }
     [data-tools="done"] & {
       animation: tool-out 0.5s ease-in both;
     }
-    :is([data-tools="work"], [data-tools="done"]) & > * {
-      animation: var(--work) ease-in-out infinite alternate;
+    :is([data-tools="work"], [data-tools="done"]) & > div {
+      animation: cut 1.75s 0.15s cubic-bezier(0.4, 0.1, 0.6, 1) infinite alternate both;
     }
   }
   .tool.scissors {
-    --away: 60% 30%;
-    --work: travel 0.65s;
-    top: 13.5%;
-    left: 58%;
-    width: 23%;
-    rotate: -62deg;
+    --away: calc(var(--w) * 0.25) calc(var(--w) * 0.08);
+    --size: calc(var(--w) * 0.23);
+    --tilt-from: -112deg;
+    --tilt: -78deg;
     > div {
-      position: relative;
+      top: calc(var(--size) * -0.15);
+      left: calc(var(--size) * -0.5);
+      transform-origin: 50% 10%;
     }
     img {
       transform-origin: 48.3% 41.9%;
@@ -405,28 +414,52 @@
     }
     :is([data-tools="work"], [data-tools="done"]) & img {
       --shut: 10deg;
-      animation: snip 0.17s ease-in-out infinite alternate;
+      animation: snip 0.16s ease-in-out infinite alternate;
     }
     :is([data-tools="work"], [data-tools="done"]) & img:first-child {
       --shut: -10deg;
     }
   }
   .tool.comb {
-    --away: -90% 20%;
-    --work: comb 0.55s;
-    top: 13%;
-    left: 30%;
-    width: 13%;
-    scale: -1 1;
-    rotate: 14deg;
+    --m: -1;
+    --away: calc(var(--w) * -0.25) calc(var(--w) * -0.05);
+    --size: calc(var(--w) * 0.13);
+    --tilt-from: 72deg;
+    --tilt: 8deg;
+    > div {
+      top: calc(var(--size) * -0.66);
+      left: calc(var(--size) * -0.8);
+      transform-origin: 80% 22%;
+    }
+    img {
+      scale: -1 1;
+    }
   }
   .tool.clipper {
-    --away: -80% 60%;
-    --work: comb 0.5s;
-    top: 27%;
-    left: 24%;
-    width: 11%;
-    rotate: 24deg;
+    --m: -1;
+    --away: calc(var(--w) * -0.25) calc(var(--w) * 0.08);
+    --size: calc(var(--w) * 0.11);
+    --tilt-from: 80deg;
+    --tilt: 42deg;
+    > div {
+      top: 0;
+      left: calc(var(--size) * -0.5);
+      transform-origin: 50% 0;
+    }
+  }
+  /* A cut strand: it falls when the tools pass. */
+  .tools i {
+    position: absolute;
+    top: calc(var(--top) + var(--f) * var(--drop) * 75%);
+    left: calc(48% + var(--s) * var(--side) * 100%);
+    width: 2px;
+    height: calc(var(--w) * 0.045);
+    border-radius: 50%;
+    background: var(--hair);
+    opacity: 0;
+    [data-tools="work"] & {
+      animation: fall 0.75s calc(0.2s + var(--f) * 1.5s) ease-in;
+    }
   }
   @keyframes tool-in {
     from {
@@ -447,25 +480,41 @@
       translate: var(--away);
     }
   }
-  @keyframes travel {
+  /* From the crown, round the head, then straight down to the ends. */
+  @keyframes cut {
     from {
-      translate: 0 10%;
+      translate: 0 0;
+      rotate: var(--tilt-from);
+    }
+    22% {
+      translate: calc(var(--m) * var(--side) * 0.7 * var(--w)) calc(var(--side) * 0.3 * var(--w));
+    }
+    45% {
+      translate: calc(var(--m) * var(--side) * var(--w)) calc(var(--side) * var(--w));
+      rotate: var(--tilt);
     }
     to {
-      translate: 0 -12%;
-    }
-  }
-  @keyframes comb {
-    from {
-      translate: 0 -8%;
-    }
-    to {
-      translate: 0 10%;
+      translate: calc(var(--m) * var(--side) * var(--w)) calc(var(--drop) * var(--w));
+      rotate: var(--tilt);
     }
   }
   @keyframes snip {
     to {
       rotate: var(--shut);
+    }
+  }
+  @keyframes fall {
+    from {
+      opacity: 1;
+      rotate: 20deg;
+    }
+    70% {
+      opacity: 1;
+    }
+    to {
+      opacity: 0;
+      rotate: 160deg;
+      translate: calc(var(--s) * var(--w) * 0.05) calc(var(--w) * 0.4);
     }
   }
   .try-on input {

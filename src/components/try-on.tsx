@@ -3,31 +3,56 @@
 import Image from "next/image";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { photo } from "@/config/photos";
-import { isMenStyle, shades, studioLookId, styleNames, type StudioLook } from "@/content/studio";
+import { isMenStyle, shades, studioLookId, styleNames, type ShadeId, type StudioLook, type StyleId } from "@/content/studio";
 
 const fit = { fill: true, quality: 80, sizes: "(min-aspect-ratio: 1/1) 50vw, 100vw", className: "object-cover object-[50%_22%]" } as const;
 
 /** How long the tools work on a new cut before the light brings it in. */
-const WORK = 1300;
+const WORK = 1900;
 const tool = { quality: 80, sizes: "240px" } as const;
 
-/** Scissors with a comb, or with a clipper for the men's cuts. They work until the new photo is ready. */
-const Tools = ({ state, man }: { state: "idle" | "work" | "done"; man: boolean }) => (
-  <div className="tools" data-tools={state} aria-hidden="true">
-    <div>
-      <div className={`tool ${man ? "clipper" : "comb"}`}>
-        <Image {...tool} alt="" src={`/images/cutouts/cutout-${man ? "clipper" : "comb"}.webp`} width={man ? 683 : 667} height={2000} />
-      </div>
-      {/* One photo twice, each showing one blade, so the scissors can close. */}
-      <div className="tool scissors">
-        <div>
-          <Image {...tool} alt="" src="/images/cutouts/cutout-scissors.webp" width={1333} height={2000} />
-          <Image {...tool} alt="" src="/images/cutouts/cutout-scissors.webp" width={1333} height={2000} />
+/** Where the hair starts and ends in the photos, in percent of their height. Long hair runs on under the caption, so its cut stops above it. */
+const hair: Record<StyleId, readonly [top: number, end: number]> = {
+  long: [15, 74],
+  waves: [14, 72],
+  lob: [15, 56],
+  bun: [14, 45],
+  crop: [22, 36],
+  side: [22, 37],
+  slick: [21, 41],
+  tousled: [21, 41],
+};
+/** Strands that fall: how far down the cut, and on which side. */
+const strands = [[0.12, 1], [0.24, -1], [0.38, 1], [0.52, -1], [0.66, 1], [0.8, -1], [0.92, 1]] as const;
+
+/**
+ * Scissors with a comb, or with a clipper for the men's cuts. They start at the crown and follow the hair that
+ * is on show down to its ends, one on each side of the face, and go on until the new photo is ready.
+ */
+function Tools({ state, man, style, colour }: { state: "idle" | "work" | "done"; man: boolean; style: StyleId; colour: string }) {
+  const [top, end] = hair[style], other = man ? "clipper" : "comb";
+  return (
+    <div className="tools" data-tools={state} aria-hidden="true">
+      <div style={{ "--top": `${top}%`, "--drop": (end - top) / 75, "--side": isMenStyle(style) ? 0.12 : 0.155, "--hair": colour } as CSSProperties}>
+        {strands.map(([at, side]) => (
+          <i key={at} style={{ "--f": at, "--s": side } as CSSProperties} />
+        ))}
+        <div className={`tool ${other}`}>
+          <div>
+            <Image {...tool} alt="" src={`/images/cutouts/cutout-${other}.webp`} width={man ? 683 : 667} height={2000} />
+          </div>
+        </div>
+        {/* One photo twice, each showing one blade, so the scissors can close. */}
+        <div className="tool scissors">
+          <div>
+            <Image {...tool} alt="" src="/images/cutouts/cutout-scissors.webp" width={1333} height={2000} />
+            <Image {...tool} alt="" src="/images/cutouts/cutout-scissors.webp" width={1333} height={2000} />
+          </div>
         </div>
       </div>
     </div>
-  </div>
-);
+  );
+}
 
 /** The model with the chosen hair. Dragging the light across shows the hair before. */
 export function TryOn({ look, children }: { look: StudioLook; children?: React.ReactNode }) {
@@ -36,7 +61,7 @@ export function TryOn({ look, children }: { look: StudioLook; children?: React.R
   const [loaded, setLoaded] = useState(id), started = useRef(0);
   const [last, current] = shown, name = `${styleNames[look.style]}, ${shades[look.shade].name.toLowerCase()}`;
   // The look on show until the light has brought in the new one.
-  const before = current === id ? last : current, newCut = before.split("-")[0] !== look.style;
+  const before = current === id ? last : current, [beforeStyle, beforeShade] = before.split("-") as [StyleId, ShadeId], newCut = beforeStyle !== look.style;
   const src = (file: string) => photo(`models/studio-${file}`);
 
   useEffect(() => {
@@ -68,7 +93,7 @@ export function TryOn({ look, children }: { look: StudioLook; children?: React.R
       <div className="sweep">
         <i className="tube" />
       </div>
-      <Tools state={!newCut ? "idle" : current === id ? "done" : "work"} man={man} />
+      <Tools state={!newCut ? "idle" : current === id ? "done" : "work"} man={man} style={beforeStyle} colour={shades[beforeShade].swatch} />
       {children}
       <input
         type="range"
