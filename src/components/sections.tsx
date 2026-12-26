@@ -10,13 +10,13 @@ import { HpSign } from "./ui/hp-mark";
 import { ChevronDownIcon } from "./ui/icons";
 import { GiantWordmark } from "./ui/wordmark";
 
-const wrap = "mx-auto max-w-[1360px]";
+const wrap = "mx-auto max-w-340";
 
 export function Craft() {
   return (
-    <section id="craft" className="relative z-[2] on-light overflow-clip bg-gold text-ink">
+    <section id="craft" className="relative z-2 on-light overflow-clip bg-gold text-ink">
       <div className="grid min-[900px]:grid-cols-2">
-        <div className="relative aspect-[4/3] min-[900px]:aspect-auto min-[900px]:min-h-[760px]">
+        <div className="relative aspect-4/3 min-[900px]:aspect-auto min-[900px]:min-h-190">
           <Image
             src="/images/craft/craft-consultation.webp"
             alt="A stylist lifts a lock of hair beside a mirror."
@@ -55,7 +55,7 @@ export function Craft() {
         height={2000}
         quality={70}
         sizes="(min-width: 900px) 240px, 1px"
-        className="drift pointer-events-none absolute top-[7%] -right-[70px] hidden h-[88%] w-auto rotate-[10deg] drop-shadow-[0_30px_40px_rgb(0_0_0/0.45)] min-[900px]:block"
+        className="drift pointer-events-none absolute top-[7%] -right-17.5 hidden h-[88%] w-auto rotate-10 drop-shadow-[0_30px_40px_rgb(0_0_0/0.45)] min-[900px]:block"
       />
     </section>
   );
@@ -65,13 +65,13 @@ export function Craft() {
 export function Stylists() {
   if (!stylists.length) return null;
   return (
-    <section id="stylists" className="on-light relative z-[2] bg-jasmine px-gutter py-section text-ink">
+    <section id="stylists" className="on-light relative z-2 bg-jasmine px-gutter py-section text-ink">
       <div className={wrap}>
         <h2 className="headline">Ask for them by name</h2>
         <ul className="mt-12 grid grid-cols-2 gap-x-4 gap-y-10 min-[900px]:grid-cols-4">
           {stylists.map((s) => (
             <li key={s.name}>
-              <Image src={s.photo} alt={`Portrait of ${s.name}`} width={600} height={800} quality={70} sizes="(min-width: 900px) 22vw, 45vw" className="aspect-[3/4] w-full object-cover" />
+              <Image src={s.photo} alt={`Portrait of ${s.name}`} width={600} height={800} quality={70} sizes="(min-width: 900px) 22vw, 45vw" className="aspect-3/4 w-full object-cover" />
               <h3 className="mt-3 text-[26px]">{s.name}</h3>
               <p className="text-bark">{s.speciality}</p>
             </li>
@@ -85,9 +85,9 @@ export function Stylists() {
 export function Rating() {
   const { rating, reviews, confirmed } = salon.google;
   return (
-    <section id="reviews" className="on-light relative z-[2] overflow-hidden bg-talc px-gutter py-section text-ink">
+    <section id="reviews" className="on-light relative z-2 overflow-hidden bg-talc px-gutter py-section text-ink">
       <div className={`${wrap} grid items-end gap-7 min-[900px]:grid-cols-[auto_1fr] min-[900px]:gap-[6vw]`}>
-        <p aria-hidden="true" className="-ml-[0.03em] font-display text-[clamp(150px,44vw,400px)] leading-[0.74] tracking-[-0.05em]">
+        <p aria-hidden="true" className="ml-[-0.03em] font-display text-[clamp(150px,44vw,400px)] leading-[0.74] tracking-tighter">
           {rating}
         </p>
         <div className="grid justify-items-start gap-4">
@@ -107,7 +107,7 @@ export function Rating() {
 
 export function Booking() {
   return (
-    <section id="book" data-bar="hide" className="relative z-[2] bg-panel px-gutter pt-section pb-16 min-[900px]:pb-22">
+    <section id="book" data-bar="hide" className="relative z-2 bg-panel px-gutter pt-section pb-16 min-[900px]:pb-22">
       <div className={wrap}>
         <h2 className="headline">Your chair, your time.</h2>
         <p className="mt-4 mb-11 max-w-[46ch] text-[18px]">
@@ -122,12 +122,12 @@ export function Booking() {
 /** The last screen: the sign on the wall, how to reach the salon, and the usual questions. It closes the home page and fits one laptop screen. */
 export function Visit() {
   const row = "grid grid-cols-[88px_1fr] border-t border-jasmine/25 py-2 min-[900px]:block min-[900px]:border-0 min-[900px]:py-0";
-  const label = "pt-[3px] font-semibold text-gold", link = "flex min-h-11 w-fit items-center underline decoration-1 underline-offset-[5px]";
+  const label = "pt-0.75 font-semibold text-gold", link = "flex min-h-11 w-fit items-center underline decoration-1 underline-offset-[5px]";
   return (
-    <section id="visit" className="wall ribs relative z-[2] overflow-hidden px-gutter pt-[68px] pb-[calc(76px+env(safe-area-inset-bottom))] min-[900px]:pt-[76px] min-[900px]:pb-16">
+    <section id="visit" className="wall ribs relative z-2 overflow-hidden px-gutter pt-17 pb-[calc(76px+env(safe-area-inset-bottom))] min-[900px]:pt-19 min-[900px]:pb-16">
       <div className="absolute inset-0 bg-ink/75 min-[900px]:bg-transparent min-[900px]:bg-linear-to-r min-[900px]:from-ink/90 min-[900px]:via-ink/70 min-[900px]:to-ink/10" />
-      <i className="tube !left-[88%] min-[900px]:!left-[56%] min-[900px]:!h-(--wide-drop)" style={{ "--drop": "112px", "--wide-drop": "200px" } as CSSProperties} />
-      <i className="tube !left-[97%] min-[900px]:!left-[97.5%] min-[900px]:!h-(--wide-drop)" style={{ "--drop": "76px", "--wide-drop": "104px" } as CSSProperties} />
+      <i className="tube left-[88%]! min-[900px]:left-[56%]! min-[900px]:h-(--wide-drop)!" style={{ "--drop": "112px", "--wide-drop": "200px" } as CSSProperties} />
+      <i className="tube left-[97%]! min-[900px]:left-[97.5%]! min-[900px]:h-(--wide-drop)!" style={{ "--drop": "76px", "--wide-drop": "104px" } as CSSProperties} />
       <div className={`relative ${wrap} grid w-full gap-12 min-[900px]:grid-cols-[7fr_5fr] min-[900px]:items-center min-[900px]:gap-[5vw]`}>
         <div>
           <div className="flex items-center gap-5">
@@ -175,10 +175,10 @@ export function Visit() {
             </div>
           </dl>
           <div className="mt-5 flex gap-3">
-            <a href={salon.links.directions} target="_blank" rel="noopener" className="btn flex-1 !px-3 !text-[15px] min-[480px]:flex-none min-[480px]:!px-[22px]">
+            <a href={salon.links.directions} target="_blank" rel="noopener" className="btn flex-1 px-3! text-[15px]! min-[480px]:flex-none min-[480px]:px-5.5!">
               Get directions
             </a>
-            <BookLink className="btn btn-line flex-1 !px-3 !text-[15px] min-[480px]:flex-none min-[480px]:!px-[22px]">Book a chair</BookLink>
+            <BookLink className="btn btn-line flex-1 px-3! text-[15px]! min-[480px]:flex-none min-[480px]:px-5.5!">Book a chair</BookLink>
           </div>
         </div>
 
@@ -189,7 +189,7 @@ export function Visit() {
               {faq.map(({ q, a }, i) => (
                 // One name, so opening a question closes the last one and the card keeps its size.
                 <details key={q} name="faq" open={i === 0} className="group border-t border-ink/20">
-                  <summary className="flex min-h-[54px] list-none items-center justify-between gap-5 pt-0.5 text-[18px] leading-snug font-medium [&::-webkit-details-marker]:hidden">
+                  <summary className="flex min-h-13.5 list-none items-center justify-between gap-5 pt-0.5 text-[18px] leading-snug font-medium [&::-webkit-details-marker]:hidden">
                     {q}
                     <ChevronDownIcon className="flex-none transition-transform duration-300 group-open:rotate-180" />
                   </summary>
@@ -234,9 +234,9 @@ function FooterLinks() {
 /** For the other pages. The home page ends with Visit. */
 export function Footer() {
   return (
-    <footer className="ribs relative z-[2] overflow-hidden bg-panel px-gutter pt-[clamp(56px,8vw,110px)] pb-[calc(84px+env(safe-area-inset-bottom))] min-[900px]:pb-7">
-      <i className="tube right-[7%] !left-auto" style={{ "--drop": "38%" } as CSSProperties} />
-      <i className="tube right-[12%] !left-auto" style={{ "--drop": "22%" } as CSSProperties} />
+    <footer className="ribs relative z-2 overflow-hidden bg-panel px-gutter pt-[clamp(56px,8vw,110px)] pb-[calc(84px+env(safe-area-inset-bottom))] min-[900px]:pb-7">
+      <i className="tube right-[7%] left-auto!" style={{ "--drop": "38%" } as CSSProperties} />
+      <i className="tube right-[12%] left-auto!" style={{ "--drop": "22%" } as CSSProperties} />
       <HpSign className="mb-9 w-[clamp(150px,24vw,330px)]" />
       <p lang="hi" className="font-display text-[clamp(26px,5vw,60px)] leading-[1.3] text-gold">
         {salon.nameHindi}

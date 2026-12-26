@@ -86,7 +86,7 @@ export function Viewer({ looks, id, onChange, frameOf }: Props) {
           </m.div>
           <div className="grid min-h-0 place-items-center landscape-stage:col-start-1 landscape-stage:row-span-2 landscape-stage:row-start-1">
             <m.div
-              className="relative aspect-[3/4] overflow-hidden"
+              className="relative aspect-3/4 overflow-hidden"
               style={{ height: "var(--photo)" }}
               initial={still ? false : overPage(frameOf(look.id))}
               animate={{ x: 0, y: 0, scale: 1, opacity: 1 }}
@@ -98,7 +98,7 @@ export function Viewer({ looks, id, onChange, frameOf }: Props) {
             </m.div>
           </div>
           <m.div
-            className="mx-auto flex w-full max-w-[900px] flex-col justify-center gap-3 px-5 pb-[env(safe-area-inset-bottom)] landscape-stage:col-start-2 landscape-stage:mx-0 landscape-stage:max-w-[460px] landscape-stage:gap-6 landscape-stage:pr-gutter landscape-stage:pb-16 landscape-stage:pl-0"
+            className="mx-auto flex w-full max-w-225 flex-col justify-center gap-3 px-5 pb-[env(safe-area-inset-bottom)] landscape-stage:col-start-2 landscape-stage:mx-0 landscape-stage:max-w-115 landscape-stage:gap-6 landscape-stage:pr-gutter landscape-stage:pb-16 landscape-stage:pl-0"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -112,13 +112,13 @@ export function Viewer({ looks, id, onChange, frameOf }: Props) {
               </span>
             </div>
             <div className="flex flex-wrap gap-2.5">
-              <button type="button" className="chip !min-h-[52px] !px-3.5" aria-label="Previous look" onClick={() => step(-1)}>
+              <button type="button" className="chip min-h-13! px-3.5!" aria-label="Previous look" onClick={() => step(-1)}>
                 <ChevronLeftIcon />
               </button>
-              <button type="button" className="chip !min-h-[52px] !px-3.5" aria-label="Next look" onClick={() => step(1)}>
+              <button type="button" className="chip min-h-13! px-3.5!" aria-label="Next look" onClick={() => step(1)}>
                 <ChevronRightIcon />
               </button>
-              <BookLink service={look.service} look={look.id} before={() => onChange(null)} className="btn min-w-[170px] flex-1 !px-3">
+              <BookLink service={look.service} look={look.id} before={() => onChange(null)} className="btn min-w-42.5 flex-1 px-3!">
                 Ask for this look
               </BookLink>
             </div>

@@ -72,9 +72,9 @@ export function Studio() {
       id="studio"
       aria-label="Try a look"
       data-bar="hide"
-      className="ribs relative z-[2] grid h-svh min-h-[690px] grid-rows-[auto_minmax(0,1fr)_auto] bg-panel pt-[78px] landscape-stage:min-h-[390px] landscape-stage:grid-cols-2 landscape-stage:grid-rows-[1fr_auto] landscape-stage:pt-0"
+      className="ribs relative z-2 grid h-svh min-h-172.5 grid-rows-[auto_minmax(0,1fr)_auto] bg-panel pt-19.5 landscape-stage:min-h-97.5 landscape-stage:grid-cols-2 landscape-stage:grid-rows-[1fr_auto] landscape-stage:pt-0"
     >
-      <header className="px-gutter pb-4 landscape-stage:self-end landscape-stage:pt-[84px]">
+      <header className="px-gutter pb-4 landscape-stage:self-end landscape-stage:pt-21">
         <h2 className="text-[clamp(26px,8.9vw,76px)] landscape-stage:text-[clamp(28px,min(5.6vw,10vh),88px)]">Try it before you sit.</h2>
         <p className="mt-1.5">Pick a look, then drag the light to compare.</p>
       </header>
@@ -90,7 +90,7 @@ export function Studio() {
         </p>
       </TryOn>
 
-      <div className="grid grid-cols-[minmax(0,1fr)] gap-3 px-gutter pt-3 pb-[max(18px,env(safe-area-inset-bottom))] landscape-stage:max-w-[600px] landscape-stage:gap-[clamp(8px,2.2vh,20px)] landscape-stage:pr-6 landscape-stage:pb-[clamp(16px,9vh,90px)]">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-3 px-gutter pt-3 pb-[max(18px,env(safe-area-inset-bottom))] landscape-stage:max-w-150 landscape-stage:gap-[clamp(8px,2.2vh,20px)] landscape-stage:pr-6 landscape-stage:pb-[clamp(16px,9vh,90px)]">
         <div
           ref={styleRow}
           role="group"
@@ -138,10 +138,10 @@ export function Studio() {
           ))}
         </div>
         <div className="flex gap-2.5">
-          <BookLink service={serviceForStudioLook(look)} look={studioLookId(look)} className="btn flex-1 !px-3">
+          <BookLink service={serviceForStudioLook(look)} look={studioLookId(look)} className="btn flex-1 px-3!">
             Ask for this look
           </BookLink>
-          <button type="button" onClick={share} className="btn btn-line flex-none !px-4" aria-label="Share this look">
+          <button type="button" onClick={share} className="btn btn-line flex-none px-4!" aria-label="Share this look">
             <CopyIcon width={20} height={20} />
             <span className="max-[359px]:hidden">Share</span>
           </button>

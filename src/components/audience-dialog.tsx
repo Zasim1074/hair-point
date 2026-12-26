@@ -74,14 +74,14 @@ export function AudienceDialog() {
             <button key={t.audience} type="button" aria-pressed={answered && audience === t.audience} onClick={() => choose(t.audience)} className={`tile group ${t.colour}`}>
               {/* The same files as the first screen, so the choice shows at once. */}
               <Image {...modelPhoto} src={photo(`models/${t.image}`)} alt="" fill className="object-cover object-top transition-[scale] duration-500 ease-soft group-hover:scale-105" />
-              <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink to-transparent px-4 pt-12 pb-3 text-left font-display text-[26px] leading-none text-jasmine">{t.audience}</span>
+              <span className="absolute inset-x-0 bottom-0 bg-linear-to-t from-ink to-transparent px-4 pt-12 pb-3 text-left font-display text-[26px] leading-none text-jasmine">{t.audience}</span>
             </button>
           ))}
         </div>
         <button type="button" onClick={() => choose(null)} className="btn btn-line mt-3 w-full">
           Unisex (show both)
         </button>
-        <button type="button" onClick={skipAudience} className="text-link mx-auto mt-1.5 !flex">
+        <button type="button" onClick={skipAudience} className="text-link mx-auto mt-1.5 flex!">
           {answered ? "Close" : "Skip"}
         </button>
       </div>

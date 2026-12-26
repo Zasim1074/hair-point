@@ -27,12 +27,12 @@ export function ActionBar() {
     <div
       data-testid="action-bar"
       data-hidden={covered}
-      className="action-bar fixed inset-x-0 bottom-0 z-[15] grid grid-cols-[1fr_2fr] bg-ink pb-[env(safe-area-inset-bottom)] transition-[translate,visibility] duration-300 data-[hidden=true]:invisible data-[hidden=true]:translate-y-[110%] min-[900px]:hidden"
+      className="action-bar fixed inset-x-0 bottom-0 z-15 grid grid-cols-[1fr_2fr] bg-ink pb-[env(safe-area-inset-bottom)] transition-[translate,visibility] duration-300 data-[hidden=true]:invisible data-[hidden=true]:translate-y-[110%] min-[900px]:hidden"
     >
-      <a href={`tel:${salon.phones[0].tel}`} className="grid min-h-[58px] place-items-center pt-[3px] font-semibold">
+      <a href={`tel:${salon.phones[0].tel}`} className="grid min-h-14.5 place-items-center pt-0.75 font-semibold">
         Call
       </a>
-      <BookLink className="grid min-h-[58px] place-items-center bg-gold pt-[3px] font-semibold text-ink">Book a chair</BookLink>
+      <BookLink className="grid min-h-14.5 place-items-center bg-gold pt-0.75 font-semibold text-ink">Book a chair</BookLink>
     </div>
   );
 }

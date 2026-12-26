@@ -11,8 +11,8 @@ export const metadata: Metadata = {
 export default function BookPage() {
   return (
     <>
-      <main id="main" data-bar="hide" className="relative bg-panel px-gutter pt-[120px] pb-section min-[900px]:pt-[150px]">
-        <div className="mx-auto max-w-[1360px]">
+      <main id="main" data-bar="hide" className="relative bg-panel px-gutter pt-30 pb-section min-[900px]:pt-37.5">
+        <div className="mx-auto max-w-340">
           <h1 className="headline">Your chair, your time.</h1>
           <p className="mt-4 mb-11 max-w-[46ch] text-[18px]">
             Pick a service and a slot. Your request goes to the salon on WhatsApp and they reply to confirm.

@@ -34,8 +34,8 @@ function Looks({ audience }: { audience: Audience }) {
   }, []);
 
   return (
-    <section id="looks" className="looks relative z-[2] overflow-clip bg-ink px-gutter text-jasmine">
-      <div className="mx-auto max-w-[1360px]">
+    <section id="looks" className="looks relative z-2 overflow-clip bg-ink px-gutter text-jasmine">
+      <div className="mx-auto max-w-340">
         <div ref={pin} className="pin" style={{ "--cards": shown.length || 1 } as CSSProperties}>
           <div className="pin-panel">
             <div className="grid gap-4 min-[900px]:flex min-[900px]:items-end min-[900px]:justify-between min-[900px]:gap-10">
@@ -45,7 +45,7 @@ function Looks({ audience }: { audience: Audience }) {
                   <button
                     key={f}
                     type="button"
-                    className="chip max-[389px]:!px-3.5"
+                    className="chip max-[389px]:px-3.5!"
                     aria-pressed={filter === f}
                     onClick={() => {
                       setFilter(f);
@@ -68,7 +68,7 @@ function Looks({ audience }: { audience: Audience }) {
                   <i className="tube" style={{ "--left": "93%", "--drop": "34%" } as CSSProperties} />
                   <h3 className="text-[clamp(28px,3.2vw,46px)]">{childrenCard.title}</h3>
                   <p className="max-w-[32ch]">{childrenCard.text}</p>
-                  <BookLink service="children" className="btn w-fit !px-5">
+                  <BookLink service="children" className="btn w-fit px-5!">
                     {childrenCard.ask}
                   </BookLink>
                 </li>

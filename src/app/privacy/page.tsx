@@ -28,8 +28,8 @@ const sections = [
 export default function PrivacyPage() {
   return (
     <>
-      <main id="main" className="on-light bg-talc px-gutter pt-[120px] pb-section text-ink min-[900px]:pt-[150px]">
-        <div className="mx-auto max-w-[1360px]">
+      <main id="main" className="on-light bg-talc px-gutter pt-30 pb-section text-ink min-[900px]:pt-37.5">
+        <div className="mx-auto max-w-340">
           <h1 className="headline">Your details stay yours.</h1>
           <div className="mt-12 grid max-w-[64ch] gap-9">
             {sections.map(([title, text]) => (

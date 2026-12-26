@@ -76,9 +76,9 @@ export function Nav() {
       // It stays for anyone using the Tab key inside it.
       className="fixed inset-x-0 top-0 z-20 text-jasmine transition-[background-color,translate] duration-300 data-[hidden=true]:not-has-focus-visible:-translate-y-full data-[solid=true]:bg-ink"
     >
-      <nav aria-label="Main" className="flex h-16 items-center gap-2.5 px-gutter min-[430px]:gap-4 min-[900px]:gap-7 min-[900px]:h-[76px]">
+      <nav aria-label="Main" className="flex h-16 items-center gap-2.5 px-gutter min-[430px]:gap-4 min-[900px]:gap-7 min-[900px]:h-19">
         <Link href="/" className="mr-auto flex items-center gap-2.5 py-3 font-display text-[21px] leading-none whitespace-nowrap min-[430px]:text-[25px] min-[900px]:text-[30px]">
-          <HpMark className="h-6 text-gold min-[430px]:h-7 min-[900px]:h-[34px]" />
+          <HpMark className="h-6 text-gold min-[430px]:h-7 min-[900px]:h-8.5" />
           {salon.name}
         </Link>
         {navLinks.map((l) => (
@@ -91,13 +91,13 @@ export function Nav() {
             <ChevronDownIcon width={18} height={18} className="hidden min-[430px]:block" />
           </AudienceButton>
         )}
-        <BookLink className="btn !min-h-11 !px-3.5 min-[430px]:!px-[18px]">Book</BookLink>
+        <BookLink className="btn min-h-11! px-3.5! min-[430px]:px-4.5!">Book</BookLink>
         <button
           type="button"
           aria-label="Open menu"
           aria-haspopup="dialog"
           aria-expanded={menu}
-          className="-mr-2.5 grid size-11 place-content-center gap-[7px] min-[900px]:hidden"
+          className="-mr-2.5 grid size-11 place-content-center gap-1.75 min-[900px]:hidden"
           onTouchStart={() => void loadMenu()}
           onFocus={() => void loadMenu()}
           onClick={() => {

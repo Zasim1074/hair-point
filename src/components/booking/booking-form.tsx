@@ -12,7 +12,7 @@ import { updateDraft, useDraft, useNow } from "@/lib/booking/store";
 import { bookableDates, dayLabel, hourLabel, mostlyFree, openHours, shortDate } from "@/lib/booking/time";
 import { PhonePreview } from "./phone-preview";
 
-const field = "w-full min-h-[54px] rounded-sm border-[1.5px] border-jasmine/45 bg-well px-4 pt-[14px] pb-[11px] text-[17px] placeholder:text-jasmine/70 aria-[invalid=true]:border-gold";
+const field = "w-full min-h-13.5 rounded-sm border-[1.5px] border-jasmine/45 bg-well px-4 pt-3.5 pb-2.75 text-[17px] placeholder:text-jasmine/70 aria-invalid:border-gold";
 const legend = "mb-2.5 block font-semibold";
 
 function Problem({ id, children }: { id: string; children?: string }) {
@@ -143,10 +143,10 @@ export function BookingForm({ stacked = false }: { stacked?: boolean }) {
           <div
             ref={days}
             onScroll={(e) => setLater(e.currentTarget.scrollLeft > 8)}
-            className={`${row} min-h-[62px] motion-safe:scroll-smooth min-[900px]:-mx-2 min-[900px]:-my-1 min-[900px]:px-2 min-[900px]:py-2`}
+            className={`${row} min-h-15.5 motion-safe:scroll-smooth min-[900px]:-mx-2 min-[900px]:-my-1 min-[900px]:px-2 min-[900px]:py-2`}
           >
             {dates.map((d, i) => (
-              <label key={d} className="chip relative min-w-[78px] flex-col !px-4 pt-2 pb-1 leading-tight min-[900px]:min-w-[86px] min-[900px]:basis-[calc((100%-48px)/7)] min-[900px]:!px-1">
+              <label key={d} className="chip relative min-w-19.5 flex-col px-4! pt-2 pb-1 leading-tight min-[900px]:min-w-21.5 min-[900px]:basis-[calc((100%-48px)/7)] min-[900px]:px-1!">
                 <input
                   type="radio"
                   name={`${id}-date`}
@@ -177,7 +177,7 @@ export function BookingForm({ stacked = false }: { stacked?: boolean }) {
 
         <fieldset className="min-w-0" aria-describedby={`${id}-hour-problem`}>
           <legend className={legend}>What time?</legend>
-          <div className={`${row} min-h-[54px] min-[900px]:mx-0 min-[900px]:flex-wrap min-[900px]:px-0`}>
+          <div className={`${row} min-h-13.5 min-[900px]:mx-0 min-[900px]:flex-wrap min-[900px]:px-0`}>
             {hours.map((h, i) => (
               <label key={h} className="chip relative">
                 <input
@@ -264,7 +264,7 @@ export function BookingForm({ stacked = false }: { stacked?: boolean }) {
         </div>
       </div>
 
-      <div className={stacked ? "" : "min-[900px]:sticky min-[900px]:top-[92px] min-[900px]:col-start-2 min-[900px]:row-span-2 min-[900px]:row-start-1 min-[900px]:self-start"}>
+      <div className={stacked ? "" : "min-[900px]:sticky min-[900px]:top-23 min-[900px]:col-start-2 min-[900px]:row-span-2 min-[900px]:row-start-1 min-[900px]:self-start"}>
         <PhonePreview message={message} now={now} />
       </div>
 

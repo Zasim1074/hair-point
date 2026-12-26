@@ -30,8 +30,8 @@ function Menu({ audience }: { audience: Audience }) {
   const loaded = (id: ServiceId) => setReady((r) => [...r, id]);
 
   return (
-    <section id="services" className="on-light relative z-[2] bg-talc px-gutter py-section text-ink">
-      <div className="mx-auto max-w-[1360px]">
+    <section id="services" className="on-light relative z-2 bg-talc px-gutter py-section text-ink">
+      <div className="mx-auto max-w-340">
         <header className="grid gap-5 min-[900px]:grid-cols-[7fr_5fr] min-[900px]:items-end min-[900px]:gap-[6vw]">
           <h2 className="headline">{audience ? headline[audience] : "One salon for the whole family"}</h2>
           <div>
@@ -52,7 +52,7 @@ function Menu({ audience }: { audience: Audience }) {
                       aria-expanded={expanded}
                       aria-controls={`service-${s.id}`}
                       onClick={() => setOpen(expanded ? null : s.id)}
-                      className="flex min-h-[72px] w-full items-center justify-between gap-4 pt-1 text-left"
+                      className="flex min-h-18 w-full items-center justify-between gap-4 pt-1 text-left"
                     >
                       {s.name}
                       <ChevronDownIcon className={`flex-none transition-transform duration-300 ${expanded ? "rotate-180" : ""}`} />
@@ -64,7 +64,7 @@ function Menu({ audience }: { audience: Audience }) {
                   >
                     <div className="min-h-0 overflow-hidden min-[900px]:overflow-visible">
                       <div className="pb-6 min-[900px]:grid min-[900px]:grid-cols-[1fr_auto] min-[900px]:items-center min-[900px]:gap-8 min-[900px]:py-7">
-                        <div className="relative mb-4 aspect-[4/3] overflow-hidden bg-panel min-[900px]:hidden">
+                        <div className="relative mb-4 aspect-4/3 overflow-hidden bg-panel min-[900px]:hidden">
                           <Image src={s.image} alt={s.alt} fill sizes="(min-width: 900px) 1px, 90vw" quality={70} className="object-cover" />
                         </div>
                         <div>
@@ -95,7 +95,7 @@ function Menu({ audience }: { audience: Audience }) {
           </ul>
 
           <div className="hidden min-[900px]:block" aria-hidden="true">
-            <div className="sticky top-[104px] aspect-[4/5] max-h-[calc(100vh-130px)] w-full overflow-hidden bg-panel">
+            <div className="sticky top-26 aspect-4/5 max-h-[calc(100vh-130px)] w-full overflow-hidden bg-panel">
               {main.map(
                 (s) =>
                   (loadAll || s.id === first) && (
@@ -108,7 +108,7 @@ function Menu({ audience }: { audience: Audience }) {
                       quality={80}
                       onLoad={() => loaded(s.id)}
                       data-visible={visible === s.id}
-                      className={`object-cover transition-[opacity,scale] duration-500 ease-soft ${visible === s.id ? "z-[1] scale-100 opacity-100" : "scale-[1.04] opacity-0"}`}
+                      className={`object-cover transition-[opacity,scale] duration-500 ease-soft ${visible === s.id ? "z-1 scale-100 opacity-100" : "scale-[1.04] opacity-0"}`}
                     />
                   ),
               )}

@@ -16,7 +16,7 @@ export default function NotFound() {
         quality={70}
         preload
         sizes="(min-width: 900px) 50vw, 80vw"
-        className="pointer-events-none absolute -top-[4%] -right-[16%] h-[62%] w-auto rotate-[24deg] drop-shadow-[0_30px_50px_rgb(0_0_0/0.5)] min-[900px]:top-[4%] min-[900px]:right-[4%] min-[900px]:h-[92%]"
+        className="pointer-events-none absolute top-[-4%] right-[-16%] h-[62%] w-auto rotate-24 drop-shadow-[0_30px_50px_rgb(0_0_0/0.5)] min-[900px]:top-[4%] min-[900px]:right-[4%] min-[900px]:h-[92%]"
       />
       <div className="relative">
         <h1 className="max-w-[9ch] text-[clamp(52px,12vw,150px)] leading-[0.95]">We cut this page.</h1>
