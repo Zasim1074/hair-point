@@ -1,8 +1,13 @@
 import type { NextConfig } from "next";
+import { photoVersion } from "./src/config/photos";
 
 const config: NextConfig = {
   poweredByHeader: false,
-  images: { qualities: [70, 80], formats: ["image/webp"] },
+  images: {
+    qualities: [70, 80],
+    formats: ["image/webp"],
+    localPatterns: ["", photoVersion].map((search) => ({ pathname: "/images/**", search })),
+  },
   async headers() {
     return [
       {

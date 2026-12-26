@@ -2,7 +2,11 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
-import { chapters } from "@/content/story";
+import { photo } from "@/config/photos";
+import type { Chapter } from "@/content/story";
+
+/** Shared with the popup, so both ask for the same file. The photo is mostly empty at the sides, hence less than its real width. */
+export const modelPhoto = { quality: 70, sizes: "(min-aspect-ratio: 1/1) 90vh, 71vh" } as const;
 
 /** The light tubes on the salon's wall: left edge and length on upright screens, then on wide ones. */
 const tubes = [
@@ -26,13 +30,13 @@ const textOpacity = (enter: readonly number[], i: number) =>
  * The models in front of the salon's wall. A light tube crosses with the scroll and the hair behind
  * it has changed. The first photo is complete before any script runs.
  */
-export function Stage() {
+export function Stage({ chapters }: { chapters: readonly Chapter[] }) {
   const root = useRef<HTMLDivElement>(null);
-  const [rest, setRest] = useState(false);
+  // Photos load one chapter ahead: the first with the page, the second once the page has finished loading.
+  const [loaded, setLoaded] = useState(1);
 
-  // The other photos wait until the first screen has finished loading.
   useEffect(() => {
-    const go = () => setRest(true);
+    const go = () => setLoaded((n) => Math.max(n, 2));
     if (document.readyState === "complete") go();
     else addEventListener("load", go, { once: true });
     return () => removeEventListener("load", go);
@@ -55,6 +59,7 @@ export function Stage() {
           if (!i) return;
           const update = ({ progress }: { progress: number }) => {
             enter[i] = progress;
+            if (progress > 0) setLoaded((n) => Math.max(n, i + 2));
             root.current!.style.setProperty(`--p${i}`, String(calm.matches ? Math.round(progress) : sweep(progress)));
             root.current!.dataset.shown = String(enter.findLastIndex((v) => v > 0.6));
             paintText(i - 1);
@@ -88,9 +93,9 @@ export function Stage() {
         <i key={left} className="tube" style={{ "--left": left, "--drop": drop, "--wide": wide, "--wide-drop": wideDrop } as CSSProperties} />
       ))}
       {chapters.map(({ image }, i) =>
-        i && !rest ? null : (
+        i >= loaded ? null : (
           <div key={image} className="layer" style={{ "--in": i ? `var(--p${i}, 0)` : 1, "--out": `var(--p${i + 1}, 0)` } as CSSProperties}>
-            <Image src={`/images/models/${image}.webp`} alt="" width={1050} height={1400} sizes="(min-aspect-ratio: 1/1) 75vh, 48vh" quality={70} preload={!i} fetchPriority={i ? "low" : "high"} />
+            <Image src={photo(`models/${image}`)} alt="" width={1554} height={1281} {...modelPhoto} preload={!i} fetchPriority={i ? "low" : "high"} />
           </div>
         ),
       )}

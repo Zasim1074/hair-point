@@ -5,14 +5,15 @@ import {
   defaultStudioLook,
   parseStudioLook,
   SHADE_IDS,
-  STYLE_IDS,
   serviceForStudioLook,
   shades,
   studioLookId,
   styleNames,
+  stylesFor,
   type StudioLook,
 } from "@/content/studio";
 import { looksIllustrative } from "@/content/looks";
+import { useAudience } from "@/lib/audience";
 import { BookLink } from "./booking/book-link";
 import { TryOn } from "./try-on";
 import { CopyIcon } from "./ui/icons";
@@ -20,7 +21,11 @@ import { CopyIcon } from "./ui/icons";
 /** Pick a cut and a colour and see it on the model. */
 export function Studio() {
   const section = useRef<HTMLElement>(null), styleRow = useRef<HTMLDivElement>(null);
-  const [look, setLook] = useState<StudioLook>(defaultStudioLook), [notice, setNotice] = useState("");
+  const { audience } = useAudience(), styles = stylesFor(audience);
+  const [picked, setLook] = useState<StudioLook>(() => defaultStudioLook(null)), [notice, setNotice] = useState("");
+
+  // A look that does not suit the chosen audience gives way to one that does.
+  const look = styles.includes(picked.style) ? picked : defaultStudioLook(audience);
 
   const choose = (next: StudioLook) => {
     setLook(next);
@@ -67,7 +72,8 @@ export function Studio() {
         {looksIllustrative && <p className="text-[14px] opacity-80">AI-made models. Your result may differ.</p>}
       </header>
 
-      <TryOn look={look} />
+      {/* A new audience starts fresh, instead of sweeping from a woman to a man. */}
+      <TryOn key={audience ?? "all"} look={look} />
 
       <div className="grid grid-cols-[minmax(0,1fr)] gap-3 px-gutter pt-3 pb-[max(18px,env(safe-area-inset-bottom))] landscape-stage:max-w-[600px] landscape-stage:gap-[clamp(8px,2.2vh,20px)] landscape-stage:pr-6 landscape-stage:pb-[clamp(16px,9vh,90px)]">
         <div
@@ -76,7 +82,7 @@ export function Studio() {
           aria-label="Style"
           className="no-scrollbar relative -mx-gutter flex gap-2 overflow-x-auto px-gutter py-1 landscape-stage:mx-0 landscape-stage:px-1 min-[900px]:landscape-stage:flex-wrap"
         >
-          {STYLE_IDS.map((style) => (
+          {styles.map((style) => (
             <button key={style} type="button" className="chip" aria-pressed={look.style === style} onClick={() => choose({ ...look, style })}>
               {styleNames[style]}
             </button>

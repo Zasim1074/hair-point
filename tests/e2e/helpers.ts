@@ -1,4 +1,4 @@
-import { type Page } from "@playwright/test";
+import { expect, type Page } from "@playwright/test";
 
 /** Scrolls so that a chapter has just taken over the screen. */
 export const toChapter = (page: Page, i: number) =>
@@ -14,4 +14,12 @@ export function watchErrors(page: Page) {
   page.on("pageerror", (e) => errors.push(e.message));
   page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
   return errors;
+}
+
+/** Opens the home page and skips the "Who is the haircut for?" popup, or answers it. */
+export async function open(page: Page, path = "/", answer = "Skip") {
+  await page.goto(path);
+  const popup = page.getByRole("dialog", { name: "Who is the haircut for?" });
+  await popup.getByRole("button", { name: answer, exact: true }).click();
+  await expect(popup).toBeHidden();
 }

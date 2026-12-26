@@ -1,3 +1,4 @@
+import type { Audience } from "@/lib/audience";
 import type { ServiceId } from "./services";
 
 export interface Chapter {
@@ -11,7 +12,7 @@ export interface Chapter {
   length: number;
 }
 
-export const chapters: readonly Chapter[] = [
+const chapters: readonly Chapter[] = [
   {
     title: "Good hair has an address.",
     image: "story-long-black",
@@ -54,3 +55,30 @@ export const chapters: readonly Chapter[] = [
     length: 130,
   },
 ];
+const [hero, , , , crop] = chapters as readonly [Chapter, Chapter, Chapter, Chapter, Chapter];
+
+const women: readonly Chapter[] = [
+  { ...hero, text: "D-30, Bhatia Chowk, Kamla Nagar. Cuts, colour and styling for women." },
+  ...chapters.slice(1).filter((c) => c !== crop),
+];
+
+const men: readonly Chapter[] = [
+  { ...hero, image: "story-natural-black", text: "D-30, Bhatia Chowk, Kamla Nagar. Cuts, fades, beards and colour for men." },
+  { ...crop, length: 135 },
+  {
+    title: "Swept back, neat at the sides.",
+    image: "story-slick-black",
+    text: "Keep the length on top and taper the rest. Good for the office, better for the wedding after it.",
+    ask: { label: "Ask for this style", service: "haircut", look: "slick-black" },
+    length: 135,
+  },
+  {
+    title: "Colour, but keep it quiet.",
+    image: "story-slick-chocolate",
+    text: "A soft chocolate that only shows when the light hits it. Ask in the salon what suits your hair.",
+    ask: { label: "Ask for this colour", service: "colour", look: "slick-chocolate" },
+    length: 130,
+  },
+];
+
+export const chaptersFor = (audience: Audience) => (audience === "Men" ? men : audience === "Women" ? women : chapters);

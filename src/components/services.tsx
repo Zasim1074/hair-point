@@ -2,34 +2,38 @@
 
 import Image from "next/image";
 import { useState } from "react";
-import { services, servicesConfirmed, type ServiceId } from "@/content/services";
+import { servicesConfirmed, servicesFor, type ServiceId } from "@/content/services";
+import { useAudience, type Audience } from "@/lib/audience";
 import { BookLink } from "./booking/book-link";
 import { ChevronDownIcon } from "./ui/icons";
 
-const main = services.flatMap((s) => (s.image ? [{ ...s, image: s.image, alt: s.alt ?? "" }] : []));
-const small = services.filter((s) => !s.image);
+const headline = { Women: "Everything your hair asks for", Men: "Cuts, fades and a clean beard" };
 
 export function Services() {
+  const { audience } = useAudience();
+  return <Menu key={audience ?? "all"} audience={audience} />;
+}
+
+function Menu({ audience }: { audience: Audience }) {
+  const services = servicesFor(audience), first = services[0]!.id;
+  const main = services.flatMap((s) => (s.image ? [{ ...s, image: s.image, alt: s.alt ?? "" }] : [])), small = services.filter((s) => !s.image);
   // `shown` drives the large image on desktop, `open` the expanded row on phones.
-  const [shown, setShown] = useState<ServiceId>("haircut"), [open, setOpen] = useState<ServiceId | null>("haircut");
+  const [shown, setShown] = useState<ServiceId>(first), [open, setOpen] = useState<ServiceId | null>(first);
   // The other photos load on the first hover. Until one is ready, the previous photo stays up.
   const [loadAll, setLoadAll] = useState(false), [ready, setReady] = useState<readonly ServiceId[]>([]);
-  const [visible, setVisible] = useState<ServiceId>("haircut");
+  const [visible, setVisible] = useState<ServiceId>(first);
+  if (visible !== shown && ready.includes(shown)) setVisible(shown);
   const show = (id: ServiceId) => {
     setLoadAll(true);
     setShown(id);
-    if (ready.includes(id)) setVisible(id);
   };
-  const loaded = (id: ServiceId) => {
-    setReady((r) => [...r, id]);
-    if (id === shown) setVisible(id);
-  };
+  const loaded = (id: ServiceId) => setReady((r) => [...r, id]);
 
   return (
     <section id="services" className="on-light relative z-[2] bg-talc px-gutter py-section text-ink">
       <div className="mx-auto max-w-[1360px]">
         <header className="grid gap-5 min-[900px]:grid-cols-[7fr_5fr] min-[900px]:items-end min-[900px]:gap-[6vw]">
-          <h2 className="headline">One salon for the whole family</h2>
+          <h2 className="headline">{audience ? headline[audience] : "One salon for the whole family"}</h2>
           <div>
             <p className="max-w-[38ch] text-[18px]">Pick a service and ask for the price on WhatsApp before you come in.</p>
             {!servicesConfirmed && <p className="mt-2 text-[14px] text-bark">Sample menu. The salon confirms services and prices before launch.</p>}
@@ -94,7 +98,7 @@ export function Services() {
             <div className="sticky top-[104px] aspect-[4/5] max-h-[calc(100vh-130px)] w-full overflow-hidden bg-panel">
               {main.map(
                 (s) =>
-                  (loadAll || s.id === "haircut") && (
+                  (loadAll || s.id === first) && (
                     <Image
                       key={s.id}
                       src={s.image}

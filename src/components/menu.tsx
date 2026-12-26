@@ -3,8 +3,10 @@
 import { AnimatePresence, domAnimation, LazyMotion, MotionConfig } from "motion/react";
 import * as m from "motion/react-m";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Dialog } from "radix-ui";
 import { salon } from "@/config/salon";
+import { AudienceButton } from "./audience-dialog";
 import { BookLink } from "./booking/book-link";
 import { navLinks } from "./nav";
 import { HpMark } from "./ui/hp-mark";
@@ -15,7 +17,7 @@ const big = "block py-1 font-display text-[clamp(38px,12.5vw,72px)] leading-[1.1
 
 /** Full-screen menu for phones. */
 export function Menu({ open, onOpenChange }: { open: boolean; onOpenChange: (open: boolean) => void }) {
-  const close = () => onOpenChange(false);
+  const close = () => onOpenChange(false), path = usePathname();
   return (
     <Dialog.Root open={open} onOpenChange={onOpenChange}>
       <LazyMotion features={domAnimation} strict>
@@ -50,6 +52,7 @@ export function Menu({ open, onOpenChange }: { open: boolean; onOpenChange: (ope
                       </BookLink>
                     </nav>
                     <div className="flex flex-wrap gap-x-7">
+                      {path === "/" && <AudienceButton before={close} className="text-link" />}
                       <a href={`tel:${salon.phones[0].tel}`} className="text-link">
                         Call {salon.phones[0].label}
                       </a>

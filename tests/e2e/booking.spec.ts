@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { toSection, watchErrors } from "./helpers";
+import { open, toSection, watchErrors } from "./helpers";
 
 // 26 December 2026, 2:10 PM in Delhi.
 const NOW = new Date("2026-12-26T08:40:00Z");
@@ -10,7 +10,7 @@ test.beforeEach(({ page }) => page.clock.setFixedTime(NOW));
 test("validation, message and demo mode", async ({ page, context }) => {
   const errors = watchErrors(page), outside: string[] = [];
   page.on("request", (r) => !r.url().startsWith("http://localhost") && outside.push(r.url()));
-  await page.goto("/");
+  await open(page);
   await toSection(page, "services");
   await page.locator("#services").getByRole("link", { name: "Ask the price of haircut" }).click();
   const form = sheet(page), message = form.getByTestId("booking-message");
@@ -46,7 +46,7 @@ test("validation, message and demo mode", async ({ page, context }) => {
 });
 
 test("closing the sheet keeps the draft and returns focus", async ({ page }) => {
-  await page.goto("/");
+  await open(page);
   await toSection(page, "visit");
   const opener = page.locator("#visit").getByRole("link", { name: "Book a chair" });
   await opener.click();
@@ -87,8 +87,8 @@ test("Book on /book does not open a second form", async ({ page }) => {
 });
 
 test("the studio look goes into the request", async ({ page }) => {
-  await page.goto("/?look=bun-black");
+  await open(page, "/?look=bun-black");
   await page.locator("#studio").getByRole("link", { name: "Ask for this look" }).click();
-  await expect(sheet(page).getByRole("radio", { name: "Bridal and occasion" })).toBeChecked();
+  await expect(sheet(page).getByRole("radio", { name: "Wedding and occasion" })).toBeChecked();
   await expect(sheet(page).getByTestId("booking-message")).toContainText("Look: Bun and gajra, black");
 });

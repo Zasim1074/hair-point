@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { toChapter, toSection, watchErrors } from "./helpers";
+import { open, toChapter, toSection, watchErrors } from "./helpers";
 
 const chapters = [
   ["Good hair has an address.", "story-long-black"],
@@ -15,7 +15,7 @@ const photo = (page: Page) => page.getByTestId("try-on");
 
 test("story: every chapter shows its own text and photo", async ({ page }) => {
   const errors = watchErrors(page);
-  await page.goto("/");
+  await open(page);
   for (const [i, [title, image]] of chapters.entries()) {
     await toChapter(page, i);
     const text = page.locator(`[data-chapter="${i}"] > div`), img = stage(page).locator(".layer img").nth(i);
@@ -42,7 +42,7 @@ test("the first screen is complete without JavaScript", async ({ browser, baseUR
 });
 
 test("studio: every style and colour has its own photo", async ({ page, request }) => {
-  await page.goto("/");
+  await open(page);
   await toSection(page, "studio");
   const studio = page.locator("#studio");
   for (const [button, id] of [["Crop and fade", "crop-burgundy"], ["Copper", "crop-copper"], ["Bun and gajra", "bun-copper"], ["Black", "bun-black"]] as const) {
@@ -51,13 +51,13 @@ test("studio: every style and colour has its own photo", async ({ page, request 
     await expect(photo(page)).toHaveAttribute("data-look", id);
   }
   await expect(studio.getByRole("link", { name: "Ask for this look" })).toHaveAttribute("href", /look=bun-black/);
-  for (const style of ["long", "lob", "waves", "crop", "bun"])
+  for (const style of ["long", "lob", "waves", "crop", "bun", "side", "slick"])
     for (const shade of ["black", "chocolate", "burgundy", "copper", "honey"])
       expect((await request.head(`/images/models/studio-${style}-${shade}.webp`)).status()).toBe(200);
 });
 
 test("studio: tapping quickly ends on the last look", async ({ page }) => {
-  await page.goto("/");
+  await open(page);
   await toSection(page, "studio");
   for (const name of ["Copper", "Honey", "Black", "Chocolate"]) await page.locator("#studio").getByRole("button", { name }).click();
   await expect(photo(page)).toHaveAttribute("data-look", "waves-chocolate");
@@ -65,7 +65,7 @@ test("studio: tapping quickly ends on the last look", async ({ page }) => {
 });
 
 test("studio: the light compares with the hair before, by drag and by keyboard", async ({ page }) => {
-  await page.goto("/");
+  await open(page);
   await toSection(page, "studio");
   const light = page.getByRole("slider", { name: "Compare with the hair before" }), box = (await light.boundingBox())!, y = box.y + box.height / 2;
   await page.mouse.move(box.x + box.width * 0.2, y);
@@ -81,7 +81,7 @@ test("studio: the light compares with the hair before, by drag and by keyboard",
 
 test("studio: a shared link restores the look", async ({ page, context }) => {
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
-  await page.goto("/?look=lob-honey");
+  await open(page, "/?look=lob-honey");
   const studio = page.locator("#studio");
   await expect(studio.getByRole("heading")).toBeInViewport();
   await expect(studio.getByRole("button", { name: "Blunt lob" })).toHaveAttribute("aria-pressed", "true");
@@ -96,7 +96,7 @@ test("studio: a shared link restores the look", async ({ page, context }) => {
 
 test("studio: a vertical swipe on the photo scrolls the page", async ({ page, isMobile }) => {
   test.skip(!isMobile, "touch only");
-  await page.goto("/");
+  await open(page);
   await toSection(page, "studio");
   const before = await page.evaluate(() => scrollY), cdp = await page.context().newCDPSession(page);
   await cdp.send("Input.synthesizeScrollGesture", { x: 195, y: 420, yDistance: -260, gestureSourceType: "touch", speed: 900 });
@@ -105,7 +105,7 @@ test("studio: a vertical swipe on the photo scrolls the page", async ({ page, is
 
 test("reduced motion: photos switch without the light crossing", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto("/");
+  await open(page);
   await toChapter(page, 5);
   await expect(stage(page)).toHaveAttribute("data-shown", "5");
   await expect(stage(page).locator(".sweep").first()).toBeHidden();

@@ -38,3 +38,13 @@ The red theme was replaced with the salon's own interior, at the client's reques
 ## Change: photos instead of the 3D head (26 December 2026)
 
 At the client's request the 3D engine was removed. The story and the studio now use the client's four models, with only the hair changed. The engine is in git history before this change (`src/engine/`).
+
+## Change: women, men or both, one wall, and an iPhone (26 December 2026)
+
+At the client's request:
+
+- A popup asks who the haircut is for each time the site opens. Women and Men change the story, services, studio and lookbook. Unisex and Skip show everything. The header opens it again.
+- The 12 lookbook photos stand in front of the same wall as the first screen. The versions with coloured backdrops are in `assets-src/` and in git history.
+- The models' jackets are shown in full on wide screens. The shoulder that the photo cut off was extended.
+- The booking message is shown in WhatsApp on a drawn iPhone.
+- Story photos load one chapter ahead. All other photos load when they come near the screen.

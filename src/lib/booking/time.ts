@@ -33,4 +33,9 @@ export function dayLabel(date: string, now: number) {
 }
 export const shortDate = (date: string) => format(date, { day: "numeric", month: "short" });
 export const longDate = (date: string) => format(date, { weekday: "long", day: "numeric", month: "long" });
+/** "2:10 PM" */
+export const clock = (now: number) => {
+  const d = india(now);
+  return `${d.getUTCHours() % 12 || 12}:${String(d.getUTCMinutes()).padStart(2, "0")} ${d.getUTCHours() < 12 ? "AM" : "PM"}`;
+};
 export const hourLabel = (h: number) => `${h % 12 || 12} ${h < 12 ? "AM" : "PM"}`;

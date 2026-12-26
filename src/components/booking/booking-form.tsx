@@ -10,6 +10,7 @@ import { bookingProvider, type BookingResult } from "@/lib/booking/provider";
 import { bookingMessage, LIMITS, validate, type BookingDraft, type BookingErrors } from "@/lib/booking/request";
 import { updateDraft, useDraft, useNow } from "@/lib/booking/store";
 import { bookableDates, dayLabel, hourLabel, openHours, shortDate } from "@/lib/booking/time";
+import { PhonePreview } from "./phone-preview";
 
 const field = "w-full min-h-[54px] rounded-sm border-[1.5px] border-jasmine/45 bg-well px-4 pt-[14px] pb-[11px] text-[17px] placeholder:text-jasmine/70 aria-[invalid=true]:border-gold";
 const legend = "mb-2.5 block font-semibold";
@@ -79,7 +80,7 @@ export function BookingForm({ stacked = false }: { stacked?: boolean }) {
   const rail = "no-scrollbar -mx-5 flex gap-2 overflow-x-auto px-5 py-1 min-[900px]:mx-0 min-[900px]:flex-wrap min-[900px]:px-0";
 
   return (
-    <form ref={form} onSubmit={submit} noValidate className={stacked ? "grid gap-9" : "grid gap-11 min-[900px]:grid-cols-[7fr_5fr] min-[900px]:gap-[6vw]"}>
+    <form ref={form} onSubmit={submit} noValidate className={stacked ? "grid gap-9" : "grid gap-11 min-[900px]:grid-cols-[7fr_5fr] min-[900px]:grid-rows-[auto_1fr] min-[900px]:gap-x-[6vw] min-[900px]:gap-y-9"}>
       <div className="grid min-w-0 content-start gap-7">
         <fieldset className="min-w-0">
           <legend className={legend}>What are you coming in for?</legend>
@@ -229,31 +230,24 @@ export function BookingForm({ stacked = false }: { stacked?: boolean }) {
         </div>
       </div>
 
-      <div className={stacked ? "" : "min-[900px]:sticky min-[900px]:top-[110px] min-[900px]:self-start"}>
-        <section aria-label="Message preview" className="on-light overflow-hidden rounded-sm bg-[#e9dfd6] text-[#1c1412]">
-          <div className="bg-whatsapp px-[18px] pt-3.5 pb-2.5 text-white">
-            <p className="font-semibold">Hair Point, Kamla Nagar</p>
-            <p className="text-[14px] opacity-90">Your message, ready to send</p>
-          </div>
-          <p data-testid="booking-message" className="mt-5 mr-4 mb-3 ml-8 rounded-[10px_2px_10px_10px] bg-[#dcf5c8] px-4 pt-3.5 pb-2.5 text-[16px] [overflow-wrap:anywhere] whitespace-pre-line">
-            {message}
-          </p>
-          <div className="grid gap-2 px-4 pt-1.5 pb-4">
-            <button type="submit" className="btn btn-green">
-              Send on WhatsApp
-            </button>
-            <button type="button" onClick={copy} className="text-link justify-self-center">
-              Copy message
-            </button>
-            <p role="status" data-result={result ?? undefined} className="text-[15px] font-medium">
-              {notice}
-            </p>
-            <p className="text-[14px] text-bark">
-              This asks for a slot. It is not a confirmed booking until the salon replies.
-              {salon.demo && " Demo: nothing is sent."}
-            </p>
-          </div>
-        </section>
+      <div className={stacked ? "" : "min-[900px]:sticky min-[900px]:top-[92px] min-[900px]:col-start-2 min-[900px]:row-span-2 min-[900px]:row-start-1 min-[900px]:self-start"}>
+        <PhonePreview message={message} now={now} />
+      </div>
+
+      <div className="grid content-start gap-2">
+        <button type="submit" className="btn btn-green">
+          Send on WhatsApp
+        </button>
+        <button type="button" onClick={copy} className="text-link justify-self-center">
+          Copy message
+        </button>
+        <p role="status" data-result={result ?? undefined} className="font-medium empty:hidden">
+          {notice}
+        </p>
+        <p className="text-[15px] opacity-90">
+          This asks for a slot. It is not a confirmed booking until the salon replies.
+          {salon.demo && " Demo: nothing is sent."}
+        </p>
       </div>
     </form>
   );

@@ -1,7 +1,8 @@
+import type { Audience } from "@/lib/audience";
 import { looks } from "./looks";
 import type { ServiceId } from "./services";
 
-export const STYLE_IDS = ["long", "lob", "waves", "crop", "bun"] as const;
+export const STYLE_IDS = ["long", "lob", "waves", "crop", "bun", "side", "slick"] as const;
 export type StyleId = (typeof STYLE_IDS)[number];
 export const SHADE_IDS = ["black", "chocolate", "burgundy", "copper", "honey"] as const;
 export type ShadeId = (typeof SHADE_IDS)[number];
@@ -12,6 +13,8 @@ export const styleNames: Record<StyleId, string> = {
   waves: "Soft waves",
   crop: "Crop and fade",
   bun: "Bun and gajra",
+  side: "Side part",
+  slick: "Swept back",
 };
 
 /** Button colours are a little brighter than the hair, so the dark shades stay readable. */
@@ -27,7 +30,12 @@ export interface StudioLook {
   style: StyleId;
   shade: ShadeId;
 }
-export const defaultStudioLook: StudioLook = { style: "waves", shade: "burgundy" };
+export const defaultStudioLook = (audience: Audience): StudioLook => (audience === "Men" ? { style: "crop", shade: "chocolate" } : { style: "waves", shade: "burgundy" });
+
+const menStyles: readonly StyleId[] = ["crop", "side", "slick"];
+export const isMenStyle = (style: StyleId) => menStyles.includes(style);
+export const stylesFor = (audience: Audience): readonly StyleId[] =>
+  audience === "Men" ? menStyles : audience === "Women" ? ["long", "lob", "waves", "bun"] : ["long", "lob", "waves", "crop", "bun"];
 
 /** "waves-burgundy", as used in shared links. */
 export const studioLookId = ({ style, shade }: StudioLook) => `${style}-${shade}`;

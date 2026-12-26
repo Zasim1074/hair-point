@@ -4,6 +4,7 @@ import dynamic from "next/dynamic";
 import Image from "next/image";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { childrenCard, LOOK_FILTERS, looks, looksIllustrative, type LookFilter } from "@/content/looks";
+import { useAudience, type Audience } from "@/lib/audience";
 import { BookLink } from "../booking/book-link";
 import { pinRail } from "./pinned-rail";
 
@@ -21,9 +22,17 @@ const placement = [
 ];
 
 export function Lookbook() {
+  const { audience } = useAudience();
+  return <Looks key={audience ?? "all"} audience={audience} />;
+}
+
+function Looks({ audience }: { audience: Audience }) {
+  const pool = audience ? looks.filter((l) => l.tags.includes(audience)) : looks;
+  // Only filters that still find something. "Women" is pointless once the page shows women's looks.
+  const filters = LOOK_FILTERS.filter((f) => f === "All" || f === "Children" || (f !== audience && pool.some((l) => l.tags.includes(f))));
   const [filter, setFilter] = useState<LookFilter>("All"), [viewing, setViewing] = useState<string | null>(null), [used, setUsed] = useState(false);
   const pin = useRef<HTMLDivElement>(null), rail = useRef<HTMLUListElement>(null), pinned = useRef<ReturnType<typeof pinRail> | null>(null);
-  const shown = filter === "All" ? looks : looks.filter((l) => l.tags.includes(filter));
+  const shown = filter === "All" ? pool : pool.filter((l) => l.tags.includes(filter));
   const frameOf = (id: string) => rail.current?.querySelector<HTMLElement>(`[data-look="${id}"]`) ?? null;
 
   useEffect(() => {
@@ -38,7 +47,7 @@ export function Lookbook() {
         <div ref={pin} className="pin min-[900px]:contents" style={{ "--cards": shown.length || 1 } as CSSProperties}>
           <div className="pin-panel min-[900px]:contents">
             <div role="group" aria-label="Filter looks" className="pin-filters flex flex-wrap gap-2 max-[899px]:mt-6">
-              {LOOK_FILTERS.map((f) => (
+              {filters.map((f) => (
                 <button
                   key={f}
                   type="button"

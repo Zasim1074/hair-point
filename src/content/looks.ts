@@ -1,3 +1,4 @@
+import { photo } from "@/config/photos";
 import type { ServiceId } from "./services";
 
 export const LOOK_FILTERS = ["All", "Women", "Men", "Children", "Colour", "Occasion"] as const;
@@ -16,7 +17,7 @@ export interface Look {
 const look = (id: string, name: string, alt: string, service: ServiceId, ...tags: Look["tags"]): Look => ({
   id,
   name,
-  image: `/images/looks/look-${id}.webp`,
+  image: photo(`looks/look-${id}`),
   alt,
   tags,
   service,

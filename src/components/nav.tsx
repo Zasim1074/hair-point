@@ -5,7 +5,9 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { salon } from "@/config/salon";
+import { AudienceButton } from "./audience-dialog";
 import { BookLink } from "./booking/book-link";
+import { ChevronDownIcon } from "./ui/icons";
 import { HpMark } from "./ui/hp-mark";
 
 const loadMenu = () => import("./menu");
@@ -59,9 +61,9 @@ export function Nav() {
       data-solid={solid || path !== "/"}
       className="fixed inset-x-0 top-0 z-20 text-jasmine transition-colors duration-300 data-[solid=true]:bg-ink"
     >
-      <nav aria-label="Main" className="flex h-16 items-center gap-3 px-gutter min-[360px]:gap-4 min-[900px]:gap-7 min-[900px]:h-[76px]">
-        <Link href="/" className="mr-auto flex items-center gap-2.5 py-3 font-display text-[21px] leading-none whitespace-nowrap min-[360px]:text-[25px] min-[900px]:text-[30px]">
-          <HpMark className="h-6 text-gold min-[360px]:h-7 min-[900px]:h-[34px]" />
+      <nav aria-label="Main" className="flex h-16 items-center gap-2.5 px-gutter min-[430px]:gap-4 min-[900px]:gap-7 min-[900px]:h-[76px]">
+        <Link href="/" className="mr-auto flex items-center gap-2.5 py-3 font-display text-[21px] leading-none whitespace-nowrap min-[430px]:text-[25px] min-[900px]:text-[30px]">
+          <HpMark className="h-6 text-gold min-[430px]:h-7 min-[900px]:h-[34px]" />
           {salon.name}
         </Link>
         {navLinks.map((l) => (
@@ -69,7 +71,12 @@ export function Nav() {
             {l.label}
           </Link>
         ))}
-        <BookLink className="btn !min-h-11 !px-[18px]">Book</BookLink>
+        {path === "/" && (
+          <AudienceButton className="hidden min-h-11 items-center gap-1 pt-0.5 font-medium underline decoration-gold decoration-2 underline-offset-[6px] min-[360px]:flex">
+            <ChevronDownIcon width={18} height={18} className="hidden min-[430px]:block" />
+          </AudienceButton>
+        )}
+        <BookLink className="btn !min-h-11 !px-3.5 min-[430px]:!px-[18px]">Book</BookLink>
         <button
           type="button"
           aria-label="Open menu"

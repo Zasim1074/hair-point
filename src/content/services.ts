@@ -1,3 +1,6 @@
+import { photo } from "@/config/photos";
+import type { Audience } from "@/lib/audience";
+
 export const SERVICE_IDS = ["haircut", "fade-beard", "colour", "treatment", "beauty", "bridal", "children"] as const;
 export type ServiceId = (typeof SERVICE_IDS)[number];
 
@@ -58,7 +61,7 @@ export const services: readonly Service[] = [
   },
   {
     id: "bridal",
-    name: "Bridal and occasion",
+    name: "Wedding and occasion",
     detail: "Buns, gajra, open curls, bridal and groom styling.",
     price: null,
     image: "/images/services/service-bridal.webp",
@@ -71,6 +74,39 @@ export const services: readonly Service[] = [
     price: null,
   },
 ];
+
+/** The same menu in the order, words and photos that suit the visitor. */
+const dressed: Record<"Women" | "Men", readonly (Partial<Service> & { id: ServiceId })[]> = {
+  Women: [
+    { id: "haircut", detail: "Cuts, layers, fringes, blow-dry." },
+    { id: "colour" },
+    { id: "treatment" },
+    { id: "beauty" },
+    { id: "bridal", detail: "Buns, gajra, open curls and bridal styling." },
+    { id: "children" },
+  ],
+  Men: [
+    { id: "fade-beard" },
+    {
+      id: "haircut",
+      detail: "Short and long cuts, side parts, blow-dry.",
+      image: photo("looks/look-side-part"),
+      alt: "A low taper complements a classic side part.",
+    },
+    { id: "colour" },
+    { id: "treatment" },
+    { id: "beauty", detail: "Clean-ups, facials and threading." },
+    {
+      id: "bridal",
+      detail: "Groom styling, with the beard shaped to match.",
+      image: photo("looks/look-groom"),
+      alt: "A groom wears swept-back hair and a trimmed beard above an ivory sherwani.",
+    },
+    { id: "children" },
+  ],
+};
+export const servicesFor = (audience: Audience): readonly Service[] =>
+  audience ? dressed[audience].map((change) => ({ ...services.find((s) => s.id === change.id)!, ...change })) : services;
 
 export const serviceName = (id: ServiceId) => services.find((s) => s.id === id)!.name;
 export const isServiceId = (value: unknown): value is ServiceId => SERVICE_IDS.includes(value as ServiceId);
