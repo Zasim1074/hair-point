@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "Page not found" };
 
 export default function NotFound() {
   return (
-    <main id="main" className="relative grid min-h-svh items-end overflow-hidden bg-plum px-gutter pt-28 pb-[calc(90px+env(safe-area-inset-bottom))] min-[900px]:items-center min-[900px]:pb-16">
+    <main id="main" className="relative grid min-h-svh items-end overflow-hidden ribs bg-panel px-gutter pt-28 pb-[calc(90px+env(safe-area-inset-bottom))] min-[900px]:items-center min-[900px]:pb-16">
       <Image
         src="/images/cutouts/cutout-scissors.webp"
         alt=""

@@ -61,7 +61,7 @@ export function Viewer({ looks, id, onChange, frameOf }: Props) {
             {look && (
               <Dialog.Portal forceMount>
                 <Dialog.Overlay forceMount asChild>
-                  <m.div className="fixed inset-0 z-40 bg-[#0e0506]" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} />
+                  <m.div className="fixed inset-0 z-40 bg-[#0d0f10]" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} />
                 </Dialog.Overlay>
                 <Dialog.Content
                   forceMount

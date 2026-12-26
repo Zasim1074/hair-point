@@ -57,16 +57,16 @@ export function Services() {
                   >
                     <div className="min-h-0 overflow-hidden min-[900px]:overflow-visible">
                       <div className="pb-6 min-[900px]:grid min-[900px]:grid-cols-[1fr_auto] min-[900px]:items-center min-[900px]:gap-8 min-[900px]:py-7">
-                        <div className="relative mb-4 aspect-[4/3] overflow-hidden bg-green min-[900px]:hidden">
+                        <div className="relative mb-4 aspect-[4/3] overflow-hidden bg-panel min-[900px]:hidden">
                           <Image src={s.image} alt={s.alt} fill sizes="(min-width: 900px) 1px, 90vw" quality={70} className="object-cover" />
                         </div>
                         <div>
-                          <h3 className="hidden text-[clamp(34px,3.7vw,54px)] transition-colors duration-200 group-data-[active=true]:text-lac min-[900px]:block">{s.name}</h3>
+                          <h3 className="hidden text-[clamp(34px,3.7vw,54px)] transition-colors duration-200 group-data-[active=true]:text-gold-deep min-[900px]:block">{s.name}</h3>
                           <p className="max-w-[46ch] text-bark min-[900px]:mt-2">{s.detail}</p>
                         </div>
                         <div className="flex flex-wrap items-center gap-x-5 min-[900px]:flex-col min-[900px]:items-end">
                           {s.price && <span className="font-semibold">{s.price}</span>}
-                          <BookLink service={s.id} className="text-link text-lac">
+                          <BookLink service={s.id} className="text-link text-gold-deep">
                             Ask the price<span className="sr-only"> of {s.name.toLowerCase()}</span>
                           </BookLink>
                         </div>
@@ -79,7 +79,7 @@ export function Services() {
           </ul>
 
           <div className="hidden min-[900px]:block" aria-hidden="true">
-            <div className="sticky top-[104px] aspect-[4/5] max-h-[calc(100vh-130px)] w-full overflow-hidden bg-green">
+            <div className="sticky top-[104px] aspect-[4/5] max-h-[calc(100vh-130px)] w-full overflow-hidden bg-panel">
               {services.map(
                 (s) =>
                   (loadAll || s.id === "haircut") && (

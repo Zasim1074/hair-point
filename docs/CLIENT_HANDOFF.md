@@ -8,6 +8,8 @@ Everything here goes into two places: `src/config/salon.ts` and the files in `sr
 | --- | --- | --- |
 | WhatsApp number that receives bookings | +91 98113 32955, assumed | `whatsapp` in `salon.ts`: digits only, starting 91 |
 | Both phone numbers confirmed | +91 98113 32955, +91 98732 16878 | `phones` in `salon.ts` |
+| Original HP logo file (SVG, AI or PDF) | Redrawn by us from the Google cover photo | Paths in `src/components/ui/hp-mark.tsx`, and the icons in `public/brand/` |
+| Is the charcoal wall with the gold HP sign the current interior? | Assumed from the Google cover photo | Colours at the top of `src/app/globals.css` |
 | Opening hours, and any weekly off | 9 AM to 11 PM every day, assumed | `hours` in `salon.ts`, then `confirmed: true` to remove the note |
 | Service list | Sample of six | `content/services.ts`, then `servicesConfirmed = true` |
 | Prices | "Ask the price" on every row | `price` in `content/services.ts`, for example `"From ₹500"` |

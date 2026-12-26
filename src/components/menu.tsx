@@ -7,6 +7,7 @@ import { Dialog } from "radix-ui";
 import { salon } from "@/config/salon";
 import { BookLink } from "./booking/book-link";
 import { navLinks } from "./nav";
+import { HpMark } from "./ui/hp-mark";
 import { CloseIcon } from "./ui/icons";
 import { returnFocus } from "./ui/return-focus";
 
@@ -24,13 +25,16 @@ export function Menu({ open, onOpenChange }: { open: boolean; onOpenChange: (ope
               <Dialog.Portal forceMount>
                 <Dialog.Content forceMount asChild aria-describedby={undefined} {...returnFocus}>
                   <m.div
-                    className="fixed inset-0 z-50 flex flex-col overflow-y-auto bg-lac px-gutter pb-[max(24px,env(safe-area-inset-bottom))] text-jasmine"
+                    className="fixed inset-0 z-50 flex flex-col ribs overflow-y-auto bg-panel px-gutter pb-[max(24px,env(safe-area-inset-bottom))] text-jasmine"
                     initial={{ y: "-100%" }}
                     animate={{ y: 0 }}
                     exit={{ y: "-100%" }}
                   >
                     <div className="flex h-16 flex-none items-center justify-between">
-                      <Dialog.Title className="text-[25px] leading-none">{salon.name}</Dialog.Title>
+                      <Dialog.Title className="flex items-center gap-2.5 text-[25px] leading-none">
+                        <HpMark className="h-7 text-gold" />
+                        {salon.name}
+                      </Dialog.Title>
                       <Dialog.Close className="-mr-2.5 grid size-11 place-items-center" aria-label="Close menu">
                         <CloseIcon />
                       </Dialog.Close>

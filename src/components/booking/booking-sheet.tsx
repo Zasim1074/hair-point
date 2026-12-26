@@ -47,7 +47,7 @@ export function BookingSheet({ open, onOpenChange }: { open: boolean; onOpenChan
                   <m.div
                     tabIndex={-1}
                     data-testid="booking-sheet"
-                    className="fixed inset-x-0 bottom-0 z-50 flex max-h-[92svh] flex-col bg-lac outline-none min-[900px]:inset-y-0 min-[900px]:left-auto min-[900px]:max-h-none min-[900px]:w-[min(600px,60vw)]"
+                    className="fixed inset-x-0 bottom-0 z-50 flex max-h-[92svh] flex-col bg-panel outline-none min-[900px]:inset-y-0 min-[900px]:left-auto min-[900px]:max-h-none min-[900px]:w-[min(600px,60vw)]"
                     initial={away}
                     animate={{ x: 0, y: 0 }}
                     exit={away}

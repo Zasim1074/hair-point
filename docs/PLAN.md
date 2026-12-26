@@ -30,3 +30,7 @@
 
 ## Order
 Scaffold, engine, story, studio, services, lookbook, booking, remaining sections, SEO, tests, three review passes.
+
+## Change: theme from the real salon (26 December 2026)
+
+The red theme was replaced with the salon's own interior, at the client's request. See "The theme" in `README.md`.

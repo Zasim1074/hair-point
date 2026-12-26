@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { salon } from "@/config/salon";
@@ -5,6 +6,7 @@ import { faq } from "@/content/faq";
 import { stylists } from "@/content/stylists";
 import { BookLink } from "./booking/book-link";
 import { BookingForm } from "./booking/booking-form";
+import { HpSign } from "./ui/hp-mark";
 import { ChevronDownIcon } from "./ui/icons";
 import { GiantWordmark } from "./ui/wordmark";
 
@@ -12,7 +14,7 @@ const wrap = "mx-auto max-w-[1360px]";
 
 export function Craft() {
   return (
-    <section id="craft" className="relative z-[2] overflow-clip bg-green">
+    <section id="craft" className="relative z-[2] on-light overflow-clip bg-gold text-ink">
       <div className="grid min-[900px]:grid-cols-2">
         <div className="relative aspect-[4/3] min-[900px]:aspect-auto min-[900px]:min-h-[760px]">
           <Image
@@ -32,14 +34,14 @@ export function Craft() {
           <p className="mt-6 max-w-[40ch] text-[19px]">
             A good cut starts before the scissors. Sit down, show us the photo and tell us the truth about your mornings.
           </p>
-          <dl className="mt-10 grid max-w-[42ch] gap-6 border-t border-jasmine/30 pt-8">
+          <dl className="mt-10 grid max-w-[42ch] gap-6 border-t border-ink/30 pt-8">
             {[
               ["Your last colour", "Box dye, henna or a salon shade. It changes what the next colour can do."],
               ["Your daily time", "Two minutes or twenty. The cut should suit the one you really have."],
               ["What went wrong before", "Too short, too thin, too orange. Say it, so it does not happen again."],
             ].map(([title, text]) => (
               <div key={title}>
-                <dt className="font-display text-[24px] leading-tight text-brass">{title}</dt>
+                <dt className="font-display text-[24px] leading-tight">{title}</dt>
                 <dd className="mt-1">{text}</dd>
               </div>
             ))}
@@ -85,7 +87,7 @@ export function Rating() {
   return (
     <section id="reviews" className="on-light relative z-[2] overflow-hidden bg-talc px-gutter py-section text-ink">
       <div className={`${wrap} grid items-end gap-7 min-[900px]:grid-cols-[auto_1fr] min-[900px]:gap-[6vw]`}>
-        <p aria-hidden="true" className="-ml-[0.03em] font-display text-[clamp(150px,44vw,400px)] leading-[0.74] tracking-[-0.05em] text-lac">
+        <p aria-hidden="true" className="-ml-[0.03em] font-display text-[clamp(150px,44vw,400px)] leading-[0.74] tracking-[-0.05em]">
           {rating}
         </p>
         <div className="grid justify-items-start gap-4">
@@ -94,7 +96,7 @@ export function Rating() {
           </h2>
           <p className="text-[18px]">Read what customers say, in their own words.</p>
           {!confirmed && <p className="text-[14px] text-bark">Figures to be re-checked before launch.</p>}
-          <a href={salon.links.reviews} target="_blank" rel="noopener" className="btn btn-red mt-1">
+          <a href={salon.links.reviews} target="_blank" rel="noopener" className="btn btn-dark mt-1">
             Read the Google reviews
           </a>
         </div>
@@ -105,7 +107,7 @@ export function Rating() {
 
 export function Booking() {
   return (
-    <section id="book" data-bar="hide" className="relative z-[2] bg-lac px-gutter py-section">
+    <section id="book" data-bar="hide" className="relative z-[2] bg-panel px-gutter py-section">
       <div className={wrap}>
         <h2 className="headline">Your chair, your time.</h2>
         <p className="mt-4 mb-11 max-w-[46ch] text-[18px]">
@@ -118,7 +120,7 @@ export function Booking() {
 }
 
 export function Visit() {
-  const label = "text-[17px] font-semibold text-brass", link = "flex min-h-11 w-fit items-center text-[21px] underline decoration-1 underline-offset-[5px]";
+  const label = "text-[17px] font-semibold text-gold", link = "flex min-h-11 w-fit items-center text-[21px] underline decoration-1 underline-offset-[5px]";
   return (
     <section id="visit" className="relative z-[2] bg-ink px-gutter pt-section">
       <div className={`${wrap} grid gap-14`}>
@@ -195,8 +197,11 @@ export function Footer() {
     ["/privacy", "Privacy"],
   ] as const;
   return (
-    <footer className="relative z-[2] overflow-hidden bg-lac px-gutter pt-[clamp(56px,8vw,110px)] pb-[calc(84px+env(safe-area-inset-bottom))] min-[900px]:pb-7">
-      <p lang="hi" className="font-display text-[clamp(30px,7vw,84px)] leading-[1.3] text-brass">
+    <footer className="ribs relative z-[2] overflow-hidden bg-panel px-gutter pt-[clamp(56px,8vw,110px)] pb-[calc(84px+env(safe-area-inset-bottom))] min-[900px]:pb-7">
+      <i className="tube right-[7%] !left-auto" style={{ "--drop": "38%" } as CSSProperties} />
+      <i className="tube right-[12%] !left-auto" style={{ "--drop": "22%" } as CSSProperties} />
+      <HpSign className="mb-9 w-[clamp(150px,24vw,330px)]" />
+      <p lang="hi" className="font-display text-[clamp(26px,5vw,60px)] leading-[1.3] text-gold">
         {salon.nameHindi}
       </p>
       <GiantWordmark />

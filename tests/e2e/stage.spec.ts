@@ -2,12 +2,12 @@ import { expect, test, type Page } from "@playwright/test";
 import { allStyles, backdrop, countDraws, drawsDuring, live, rgb, toChapter, toSection, watchErrors } from "./helpers";
 
 const chapters = [
-  ["Good hair has an address.", "#a3172a"],
-  ["It starts with one clean line.", "#a3172a"],
-  ["Then colour that catches the sun.", "#0f4f43"],
-  ["Waves for the fest and the farewell.", "#57204f"],
-  ["A crop with a proper fade.", "#3b6184"],
-  ["Shaadi season, sorted.", "#b8690c"],
+  ["Good hair has an address.", "#454c4f"],
+  ["It starts with one clean line.", "#454c4f"],
+  ["Then colour that catches the sun.", "#23292b"],
+  ["Waves for the fest and the farewell.", "#4d463c"],
+  ["A crop with a proper fade.", "#48535a"],
+  ["Shaadi season, sorted.", "#6b5c38"],
 ] as const;
 
 test("story: every chapter shows its own text and backdrop", async ({ page }) => {
@@ -43,7 +43,7 @@ test("studio: looks change and the head turns, but never past profile", async ({
   await studio.getByRole("button", { name: "Crop and fade" }).click();
   await studio.getByRole("button", { name: "Copper" }).click();
   await expect(studio.getByRole("button", { name: "Crop and fade" })).toHaveAttribute("aria-pressed", "true");
-  await expect.poll(() => backdrop(page)).toBe(rgb("#0f4f43"));
+  await expect.poll(() => backdrop(page)).toBe(rgb("#23292b"));
   const box = (await page.getByTestId("turntable").boundingBox())!, y = box.y + box.height * 0.45;
   await page.mouse.move(box.x + 20, y);
   await page.mouse.down();
@@ -94,10 +94,10 @@ test("reduced motion: no continuous rendering, chapters switch", async ({ page }
   await page.waitForTimeout(300);
   expect(await drawsDuring(page, 700)).toBe(0);
   await toChapter(page, 5);
-  await expect.poll(() => backdrop(page)).toBe(rgb("#b8690c"));
+  await expect.poll(() => backdrop(page)).toBe(rgb("#6b5c38"));
   await toSection(page, "studio");
   await page.locator("#studio").getByRole("button", { name: "Copper" }).click();
-  await expect.poll(() => backdrop(page)).toBe(rgb("#0f4f43"));
+  await expect.poll(() => backdrop(page)).toBe(rgb("#23292b"));
 });
 
 test("no WebGL: stills tell the same story and the studio still works", async ({ page }) => {

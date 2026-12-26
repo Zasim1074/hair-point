@@ -11,7 +11,7 @@ import { bookingMessage, LIMITS, validate, type BookingDraft, type BookingErrors
 import { updateDraft, useDraft, useNow } from "@/lib/booking/store";
 import { bookableDates, dayLabel, hourLabel, openHours, shortDate } from "@/lib/booking/time";
 
-const field = "w-full min-h-[54px] rounded-sm border-[1.5px] border-jasmine/45 bg-lac-deep px-4 pt-[14px] pb-[11px] text-[17px] placeholder:text-jasmine/70 aria-[invalid=true]:border-brass";
+const field = "w-full min-h-[54px] rounded-sm border-[1.5px] border-jasmine/45 bg-well px-4 pt-[14px] pb-[11px] text-[17px] placeholder:text-jasmine/70 aria-[invalid=true]:border-gold";
 const legend = "mb-2.5 block font-semibold";
 
 function Problem({ id, children }: { id: string; children?: string }) {

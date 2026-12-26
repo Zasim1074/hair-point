@@ -68,7 +68,7 @@ export function Lookbook() {
                   setViewing(l.id);
                 }}
               >
-                <span data-look={l.id} className="relative block aspect-[3/4] overflow-hidden bg-lac-deep">
+                <span data-look={l.id} className="relative block aspect-[3/4] overflow-hidden bg-well">
                   <Image
                     src={l.image}
                     alt={l.alt}

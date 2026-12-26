@@ -144,5 +144,8 @@ for (const [width, height] of sizes)
     for (const path of ["/", "/book"]) {
       await page.goto(path);
       expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+      // The nav is fixed, so anything pushed out of it does not count as sideways scroll.
+      const right = await page.locator("header nav").evaluate((nav) => Math.max(...[...nav.children].map((el) => el.getBoundingClientRect().right)));
+      expect(right).toBeLessThanOrEqual(width);
     }
   });

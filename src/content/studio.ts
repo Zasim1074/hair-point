@@ -12,11 +12,11 @@ export const styleNames: Record<StyleId, string> = {
 
 /** Button colours are a little brighter than the hair, so the dark shades stay readable. */
 export const shades: Record<ShadeId, { name: string; swatch: string; backdrop: string }> = {
-  black: { name: "Black", swatch: "#0e0807", backdrop: "#a3172a" },
-  chocolate: { name: "Chocolate", swatch: "#4a2415", backdrop: "#57204f" },
-  burgundy: { name: "Burgundy", swatch: "#6d0e22", backdrop: "#1c5560" },
-  copper: { name: "Copper", swatch: "#a8431a", backdrop: "#0f4f43" },
-  honey: { name: "Honey", swatch: "#a86c30", backdrop: "#27466b" },
+  black: { name: "Black", swatch: "#0e0807", backdrop: "#454c4f" },
+  chocolate: { name: "Chocolate", swatch: "#4a2415", backdrop: "#4d463c" },
+  burgundy: { name: "Burgundy", swatch: "#6d0e22", backdrop: "#3a4346" },
+  copper: { name: "Copper", swatch: "#a8431a", backdrop: "#23292b" },
+  honey: { name: "Honey", swatch: "#a86c30", backdrop: "#2f3537" },
 };
 
 export interface StudioLook {

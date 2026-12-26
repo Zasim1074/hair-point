@@ -16,12 +16,12 @@ interface Shot {
 }
 
 export const shots: readonly [Shot, Shot, Shot, Shot, Shot, Shot] = [
-  { rot: 0.38, backdrop: "#a3172a", rim: "#ffb3a6", tall: [0, -1.24, 5.9], wide: [1.4, -0.72, 4.7], still: { style: "long", shade: "black" } },
-  { rot: 0.06, backdrop: "#a3172a", rim: "#ffb3a6", tall: [0, -1.05, 5.4], wide: [1.35, -0.52, 4.2], still: { style: "lob", shade: "black" } },
-  { rot: -0.42, backdrop: "#0f4f43", rim: "#b9f0dc", tall: [0, -0.86, 4.9], wide: [1.4, -0.38, 3.8], still: { style: "lob", shade: "copper" } },
-  { rot: -0.62, backdrop: "#57204f", rim: "#ffb9ea", tall: [0.05, -1.3, 6.0], wide: [1.4, -0.56, 4.3], still: { style: "waves", shade: "chocolate" } },
-  { rot: -1.05, backdrop: "#3b6184", rim: "#c6e4ff", tall: [-0.12, -0.82, 5.1], wide: [1.25, -0.16, 3.6], still: { style: "crop", shade: "black" } },
-  { rot: 0.52, backdrop: "#b8690c", rim: "#ffe0a0", tall: [-0.2, -0.98, 5.2], wide: [1.2, -0.24, 3.6], still: { style: "bun", shade: "black" } },
+  { rot: 0.38, backdrop: "#454c4f", rim: "#fff0d2", tall: [0, -1.24, 5.9], wide: [1.4, -0.72, 4.7], still: { style: "long", shade: "black" } },
+  { rot: 0.06, backdrop: "#454c4f", rim: "#fff0d2", tall: [0, -1.05, 5.4], wide: [1.35, -0.52, 4.2], still: { style: "lob", shade: "black" } },
+  { rot: -0.42, backdrop: "#23292b", rim: "#ffe6bd", tall: [0, -0.86, 4.9], wide: [1.4, -0.38, 3.8], still: { style: "lob", shade: "copper" } },
+  { rot: -0.62, backdrop: "#4d463c", rim: "#ffe9c6", tall: [0.05, -1.3, 6.0], wide: [1.4, -0.56, 4.3], still: { style: "waves", shade: "chocolate" } },
+  { rot: -1.05, backdrop: "#48535a", rim: "#e6f1f6", tall: [-0.12, -0.82, 5.1], wide: [1.25, -0.16, 3.6], still: { style: "crop", shade: "black" } },
+  { rot: 0.52, backdrop: "#6b5c38", rim: "#ffe5a8", tall: [-0.2, -0.98, 5.2], wide: [1.2, -0.24, 3.6], still: { style: "bun", shade: "black" } },
 ];
 
 export const shotOf: Record<StyleId, number> = { long: 0, lob: 1, waves: 3, crop: 4, bun: 5 };
@@ -32,7 +32,7 @@ export const STILL = { y: -1.24, h: 5.9, w: 4.2 } as const;
 const base: Frame = {
   from: "long", to: "long", mix: 0, shadeFrom: "black", shadeTo: "black", sweep: 0,
   cut: 0, fall: 0, snip: 0, scissors: 0, scissorScale: 1,
-  wind: 1, time: 0, pointer: 0, rot: 0, x: 0, y: 0, h: 5, backdrop: "#a3172a", rim: "#ffffff",
+  wind: 1, time: 0, pointer: 0, rot: 0, x: 0, y: 0, h: 5, backdrop: "#454c4f", rim: "#ffffff",
 };
 
 /**
@@ -131,7 +131,7 @@ export function createStudioRig(initial: StudioLook, backdrops: Record<ShadeId, 
         from: styleBefore, to: style, mix: smooth(0, 1, styleT),
         shadeFrom: shadeBefore, shadeTo: shade, sweep: shadeT,
         rot: turn, x: camera[0], y: camera[1], h: camera[2],
-        backdrop: mixHex(backdrops[shadeBefore], backdrops[shade], shadeT), rim: "#ffe3d6",
+        backdrop: mixHex(backdrops[shadeBefore], backdrops[shade], shadeT), rim: "#fff0d2",
       };
     },
   };

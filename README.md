@@ -38,6 +38,12 @@ npm run build && npm run test:e2e   # browser tests against the production build
 | `public/images/stills/` | Posters and no-WebGL pictures, rendered from the engine |
 | `reference/` | The approved design. Not part of the site |
 
+## The theme
+
+Taken from the cover photo on the salon's Google listing: a charcoal ribbed wall, a mirror-gold HP sign with a lit cream edge, and tilted warm white light tubes. The 3D head stands in front of that wall, so hair is the only strong colour. This replaces the red theme in `reference/`.
+
+Colours, `.ribs`, `.tube` and `.hp-sign` are in `src/app/globals.css`. The wall tone for each chapter is in `src/engine/director.ts`, and for each studio shade in `src/content/studio.ts`.
+
 ## Good to know
 
 - **Demo mode** is on. "Send on WhatsApp" sends nothing and every page is `noindex`. Both follow `demo` in `src/config/salon.ts`.

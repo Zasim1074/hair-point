@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { salon } from "@/config/salon";
 import { BookLink } from "./booking/book-link";
+import { HpMark } from "./ui/hp-mark";
 
 const loadMenu = () => import("./menu");
 const Menu = dynamic(() => loadMenu().then((m) => m.Menu), { ssr: false });
@@ -58,8 +59,9 @@ export function Nav() {
       data-solid={solid || path !== "/"}
       className="fixed inset-x-0 top-0 z-20 text-jasmine transition-colors duration-300 data-[solid=true]:bg-ink"
     >
-      <nav aria-label="Main" className="flex h-16 items-center gap-7 px-gutter min-[900px]:h-[76px]">
-        <Link href="/" className="mr-auto py-3 font-display text-[25px] leading-none whitespace-nowrap min-[900px]:text-[30px]">
+      <nav aria-label="Main" className="flex h-16 items-center gap-3 px-gutter min-[360px]:gap-4 min-[900px]:gap-7 min-[900px]:h-[76px]">
+        <Link href="/" className="mr-auto flex items-center gap-2.5 py-3 font-display text-[21px] leading-none whitespace-nowrap min-[360px]:text-[25px] min-[900px]:text-[30px]">
+          <HpMark className="h-6 text-gold min-[360px]:h-7 min-[900px]:h-[34px]" />
           {salon.name}
         </Link>
         {navLinks.map((l) => (

@@ -1,7 +1,15 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { idle, startRuntime, type StageMode } from "./runtime";
+
+/** The light tubes on the salon's wall: left edge and length on upright screens, then on wide ones. */
+const tubes = [
+  ["9%", "17%", "calc(50% + 5vh)", "8%"],
+  ["19%", "30%", "calc(50% + 12vh)", "15%"],
+  ["91%", "44%", "calc(50% + 64vh)", "58%"],
+  ["99%", "26%", "calc(50% + 72vh)", "34%"],
+] as const;
 
 /** The fixed layer behind the story and the studio. The poster is complete before any script runs. */
 export function StageLayer() {
@@ -25,7 +33,10 @@ export function StageLayer() {
   }, []);
 
   return (
-    <div ref={root} id="stage" data-mode={mode} aria-hidden="true">
+    <div ref={root} id="stage" className="ribs" data-mode={mode} aria-hidden="true">
+      {tubes.map(([left, drop, wide, wideDrop]) => (
+        <i key={left} className="tube" style={{ "--left": left, "--drop": drop, "--wide": wide, "--wide-drop": wideDrop } as CSSProperties} />
+      ))}
       <picture>
         <source media="(min-aspect-ratio: 1/1)" srcSet="/images/stills/hero-wide.webp" />
         { }

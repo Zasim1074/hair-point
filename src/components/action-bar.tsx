@@ -32,7 +32,7 @@ export function ActionBar() {
       <a href={`tel:${salon.phones[0].tel}`} className="grid min-h-[58px] place-items-center pt-[3px] font-semibold">
         Call
       </a>
-      <BookLink className="grid min-h-[58px] place-items-center bg-jasmine pt-[3px] font-semibold text-ink">Book a chair</BookLink>
+      <BookLink className="grid min-h-[58px] place-items-center bg-gold pt-[3px] font-semibold text-ink">Book a chair</BookLink>
     </div>
   );
 }
