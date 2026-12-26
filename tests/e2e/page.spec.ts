@@ -215,7 +215,7 @@ test("the phone bar stays out of the way", async ({ page, isMobile }) => {
 
 const popup = (page: Page) => page.getByRole("dialog", { name: "Who is the haircut for?" });
 
-test("popup: Men and Women change the whole page, the header changes it back, a refresh asks again", async ({ page }) => {
+test("popup: Men and Women change the whole page, the header changes it back, a refresh remembers it", async ({ page }) => {
   const errors = watchErrors(page), stagePhotos = page.locator("#stage .layer img"), services = page.locator("#services"), styles = page.getByRole("group", { name: "Style" }), cards = page.locator("#looks li");
   await open(page, "/", "Men");
   await expect(stagePhotos.first()).toHaveAttribute("src", /story-natural-black/);
@@ -241,8 +241,10 @@ test("popup: Men and Women change the whole page, the header changes it back, a 
 
   await toSection(page, "visit");
   await page.reload();
-  await expect(popup(page)).toBeVisible();
+  await expect(page.locator("#story [data-chapter]")).toHaveCount(5);
+  await expect(popup(page)).toBeHidden();
   await expect.poll(() => page.evaluate(() => scrollY)).toBe(0);
+  await page.getByRole("banner").getByRole("button", { name: /^Showing: Women/ }).click();
   await popup(page).getByRole("button", { name: "Unisex (show both)" }).click();
   await expect(page.locator("#story [data-chapter]")).toHaveCount(6);
   await expect(cards).toHaveCount(12);
@@ -269,6 +271,10 @@ test("popup: closes with Escape or a click outside, not with a click inside", as
   await page.keyboard.press("Escape");
   await expect(popup(page)).toBeHidden();
   await expect(button).toBeFocused();
+  // Closing it without an answer counts too.
+  await page.reload();
+  await expect(page.locator("dialog.audience")).toHaveAttribute("data-answered", "true");
+  await expect(popup(page)).toBeHidden();
 });
 
 test("only the photos near the visitor are loaded", async ({ page }) => {
@@ -307,7 +313,8 @@ test("coming back from another page restarts the story", async ({ page }) => {
   await open(page);
   await page.goto("/privacy");
   await page.getByRole("link", { name: "Hair Point", exact: true }).click();
-  await popup(page).getByRole("button", { name: "Skip", exact: true }).click();
+  await expect(page.locator("dialog.audience")).toHaveAttribute("data-answered", "true");
+  await expect(popup(page)).toBeHidden();
   await toChapter(page, 2);
   await expect(page.locator('[data-chapter="2"] > div')).toHaveCSS("opacity", "1");
   expect(errors).toEqual([]);

@@ -73,3 +73,7 @@ At the client's request, the booking form shows the days in one row: a week fill
 ## Change: clean hair colours (26 December 2026)
 
 The client saw dye colour on the scalp and forehead. All the coloured hair photos were made again as image edits (prompt in `docs/HAIR_PROMPTS.md`) in place of our own colouring script, so the skin stays natural in every shade. Most were made with Codex, the men's burgundy with Antigravity. Ash brown on the long, lob and bun looks was shifted from another shade of the same clean photo, and two burgundy partings were given back their undyed skin colour. Full-size copies are in `public/models/colours/`, not in git.
+
+## Change: the popup asks once (26 December 2026)
+
+At the client's request, the "Who is the haircut for?" popup no longer returns on every refresh. The answer, or a skip, is kept in the visitor's browser. The header button still changes it.

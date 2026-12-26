@@ -32,7 +32,7 @@ npm run build && npm run test:e2e   # browser tests against the production build
 | --- | --- |
 | `src/config/salon.ts` | Phones, WhatsApp number, address, hours, links, **demo switch** |
 | `src/content/` | Services and prices, looks, stylists, FAQ, story text, SEO |
-| `src/lib/audience.ts`, `src/components/audience-dialog.tsx` | The "Who is the haircut for?" popup. The choice is never stored, so a refresh asks again |
+| `src/lib/audience.ts`, `src/components/audience-dialog.tsx` | The "Who is the haircut for?" popup. It asks once: the answer is kept in the visitor's browser (`localStorage`) |
 | `src/content/story.ts`, `services.ts`, `studio.ts` | What women, men and everyone see: `chaptersFor`, `servicesFor`, `stylesFor` |
 | `src/config/photos.ts` | **Raise `photoVersion` whenever a photo changes under the same name**, or people keep seeing the old one |
 | `src/components/stage.tsx` | The story photos and the light that crosses with the scroll |

@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useEffect, useRef } from "react";
 import { photo } from "@/config/photos";
-import { askAudience, chooseAudience, skipAudience, useAudience, type Audience } from "@/lib/audience";
+import { askAudience, chooseAudience, recallAudience, skipAudience, useAudience, type Audience } from "@/lib/audience";
 import { modelPhoto } from "./stage";
 
 const tiles = [
@@ -24,14 +24,18 @@ function closed() {
   skipAudience();
 }
 
-/** Asks who the visit is for each time the site opens. The browser's own dialog, so the first load needs no dialog code. */
+/** Asks who the visit is for on the first visit only. The browser's own dialog, so the first load needs no dialog code. */
 export function AudienceDialog() {
   const { asking, answered, audience } = useAudience(), dialog = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
     if (answered) return;
     startAtTop();
-    askAudience();
+    if (!recallAudience()) return askAudience();
+    // Nothing to close, so hand scrolling back once the browser can no longer restore the old place.
+    const restore = () => void (history.scrollRestoration = "auto");
+    if (document.readyState === "complete") restore();
+    else addEventListener("load", restore, { once: true });
     // eslint-disable-next-line react-hooks/exhaustive-deps -- only when the page opens
   }, []);
 

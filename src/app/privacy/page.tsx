@@ -17,7 +17,7 @@ const sections = [
   ],
   [
     "Cookies and tracking",
-    "None. There are no analytics, advertising tags or tracking cookies on this site.",
+    "None. There are no analytics, advertising tags or tracking cookies on this site. Your browser remembers one thing between visits: whether you chose Women, Men or Unisex, so we do not ask again. It never leaves your device.",
   ],
   [
     "Links to other sites",
