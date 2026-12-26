@@ -59,3 +59,9 @@ At the client's request:
 ## Change: the header hides on the way down (26 December 2026)
 
 At the client's request, the header slides away while scrolling down and returns on any scroll up. It stays for anyone using the Tab key inside it. On phones held sideways, the first swipe over the lookbook photos no longer gets stuck.
+
+## Change: real haircuts (26 December 2026)
+
+- Each style in the story and the studio is now its own haircut on the same four models, made with `docs/HAIR_PROMPTS.md`. Skin seen through the hair (partings, fades) keeps its own colour in every shade.
+- The 12 originals are in `public/models/haircuts/`. They are not in git, so back them up with the four model photos.
+- The share picture and `docs/screens/` show the current site.
