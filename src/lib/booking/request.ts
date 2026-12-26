@@ -32,7 +32,7 @@ export function indianMobile(input: string): string | null {
   return /^(?:\+?91|0)?([6-9]\d{9})$/.exec(input.replace(/[\s()-]/g, ""))?.[1] ?? null;
 }
 
-export type BookingField = "date" | "hour" | "name" | "phone";
+type BookingField = "date" | "hour" | "name" | "phone";
 export type BookingErrors = Partial<Record<BookingField, string>>;
 
 export function validate(draft: BookingDraft, now = Date.now()): BookingErrors {

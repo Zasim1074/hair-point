@@ -64,7 +64,7 @@ At the client's request, the header slides away while scrolling down and returns
 
 - Each style in the story and the studio is now its own haircut on the same four models, made with `docs/HAIR_PROMPTS.md`.
 - The 12 originals are in `public/models/haircuts/`. They are not in git, so back them up with the four model photos.
-- The share picture and `docs/screens/` show the current site.
+- The share picture shows the current site.
 
 ## Change: days in one row, quiet days in green (26 December 2026)
 
@@ -93,3 +93,9 @@ Fair and Dusky used to change only the suggested hair colours. Now the model cha
 ## Change: the lookbook fits one screen (26 December 2026)
 
 Laptops: the photos stand side by side like the light tubes on the wall; the one pointed at, focused or clicked opens with its name and button (it was 5 screens of uneven photos). Phones: the heading and filters stay with the cards while they travel sideways, each card has its own button, and a thin gold line shows how far along they are. The large viewer is unchanged.
+
+## Change: a smaller project (26 December 2026)
+
+- Pictures, icon files and old screenshots that no page used are gone from `public/` and `docs/`. Git history still has them, and `assets-src/` has the originals of the pictures.
+- The image list moved from `public/images/manifest.json` to `docs/image-list.json`, so it is no longer served to visitors.
+- Tailwind classes use their short form.

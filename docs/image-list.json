@@ -65,19 +65,6 @@
     "status": "ok"
   },
   {
-    "file": "/images/craft/craft-chair.webp",
-    "width": 2000,
-    "height": 1333,
-    "alt": "Warm light catches the stitching on a black leather barber chair armrest.",
-    "source": "generated",
-    "sourceUrl": null,
-    "photographer": null,
-    "licence": "OpenAI image output under applicable account terms",
-    "prompt": "Reference LIGHT ONLY. Empty still life. NO PEOPLE OR HAIR. 3:2 landscape maximum resolution. Tight macro photograph of stitching on a black leather barber chair armrest, chrome trim, warm left side softbox, fine film grain 85mm, defocused lac red paper background. No interior, no text.",
-    "illustrative": true,
-    "status": "ok"
-  },
-  {
     "file": "/images/craft/craft-consultation.webp",
     "width": 2000,
     "height": 1333,
@@ -91,58 +78,6 @@
     "status": "ok"
   },
   {
-    "file": "/images/craft/craft-tools.webp",
-    "width": 2000,
-    "height": 1333,
-    "alt": "Steel scissors, a comb, a clipper and sectioning clips lie on dark stone.",
-    "source": "generated",
-    "sourceUrl": null,
-    "photographer": null,
-    "licence": "OpenAI image output under applicable account terms",
-    "prompt": "Reference for light and grading only. New subject, different model. Photorealistic Delhi salon fashion campaign. Maximum resolution. Confident warm film colour, fine grain, high left large softbox, thin luminous back right rim, shallow focus 85mm, exquisite individual hair strands, real skin pores. Indian adults 22–35, natural makeup, simple black clothes unless specified. No celebrity likeness, text, logos, watermark, plastic skin or anatomical errors. 3:2 landscape 3000x2000 detail only, no salon interior. Top down flat lay of one pair of real steel hair scissors with single pivot and two blades, black comb, unbranded clipper and sectioning clips on dark stone.",
-    "illustrative": true,
-    "status": "ok"
-  },
-  {
-    "file": "/images/cutouts/cutout-clipper.png",
-    "width": 683,
-    "height": 2000,
-    "alt": "A matte black clipper has a steel cutting head.",
-    "source": "generated",
-    "sourceUrl": null,
-    "photographer": null,
-    "licence": "OpenAI image output under applicable account terms",
-    "prompt": "Reference for light and grading only. New subject, different model. Photoreal studio product isolated on true transparent alpha, no shadows no halo no markings. Maximum resolution 3000px long edge, entire object fills long rectangular frame. Matte black and steel hair clipper unbranded.",
-    "illustrative": true,
-    "status": "ok"
-  },
-  {
-    "file": "/images/cutouts/cutout-clipper.webp",
-    "width": 683,
-    "height": 2000,
-    "alt": "A matte black clipper has a steel cutting head.",
-    "source": "generated",
-    "sourceUrl": null,
-    "photographer": null,
-    "licence": "OpenAI image output under applicable account terms",
-    "prompt": "Reference for light and grading only. New subject, different model. Photoreal studio product isolated on true transparent alpha, no shadows no halo no markings. Maximum resolution 3000px long edge, entire object fills long rectangular frame. Matte black and steel hair clipper unbranded.",
-    "illustrative": true,
-    "status": "ok"
-  },
-  {
-    "file": "/images/cutouts/cutout-comb.png",
-    "width": 667,
-    "height": 2000,
-    "alt": "A black carbon comb has fine teeth and a pointed tail.",
-    "source": "generated",
-    "sourceUrl": null,
-    "photographer": null,
-    "licence": "OpenAI image output under applicable account terms",
-    "prompt": "Reference for light and grading only. New subject, different model. Photoreal studio product isolated on true transparent alpha, no shadows no halo no markings. Maximum resolution 3000px long edge, entire object fills long rectangular frame. Black carbon tail comb, fine regular teeth and long tapering pointed tail.",
-    "illustrative": true,
-    "status": "ok"
-  },
-  {
     "file": "/images/cutouts/cutout-comb.webp",
     "width": 667,
     "height": 2000,
@@ -152,45 +87,6 @@
     "photographer": null,
     "licence": "OpenAI image output under applicable account terms",
     "prompt": "Reference for light and grading only. New subject, different model. Photoreal studio product isolated on true transparent alpha, no shadows no halo no markings. Maximum resolution 3000px long edge, entire object fills long rectangular frame. Black carbon tail comb, fine regular teeth and long tapering pointed tail.",
-    "illustrative": true,
-    "status": "ok"
-  },
-  {
-    "file": "/images/cutouts/cutout-gajra.png",
-    "width": 683,
-    "height": 2000,
-    "alt": "Fresh white jasmine flowers form a curved gajra.",
-    "source": "generated",
-    "sourceUrl": null,
-    "photographer": null,
-    "licence": "OpenAI image output under applicable account terms",
-    "prompt": "Reference for light and grading only. New subject, different model. Photoreal studio product isolated on true transparent alpha, no shadows no halo no markings. Maximum resolution 3000px long edge, entire object fills long rectangular frame. Curved strand of fresh white jasmine flower gajra.",
-    "illustrative": true,
-    "status": "ok"
-  },
-  {
-    "file": "/images/cutouts/cutout-gajra.webp",
-    "width": 683,
-    "height": 2000,
-    "alt": "Fresh white jasmine flowers form a curved gajra.",
-    "source": "generated",
-    "sourceUrl": null,
-    "photographer": null,
-    "licence": "OpenAI image output under applicable account terms",
-    "prompt": "Reference for light and grading only. New subject, different model. Photoreal studio product isolated on true transparent alpha, no shadows no halo no markings. Maximum resolution 3000px long edge, entire object fills long rectangular frame. Curved strand of fresh white jasmine flower gajra.",
-    "illustrative": true,
-    "status": "ok"
-  },
-  {
-    "file": "/images/cutouts/cutout-scissors.png",
-    "width": 1333,
-    "height": 2000,
-    "alt": "Slightly open steel hairdressing scissors have brass finger rings.",
-    "source": "generated",
-    "sourceUrl": null,
-    "photographer": null,
-    "licence": "OpenAI image output under applicable account terms",
-    "prompt": "Reference for light and grading only. New subject, different model. Photoreal studio product isolated on true transparent alpha, no shadows no halo no markings. Maximum resolution 3000px long edge, entire object fills long rectangular frame. Professional steel hairdressing scissors slightly open, brass finger rings, one pivot two correct blades. Wider canvas 2:3 portrait. Leave at least 10 percent transparent empty padding around all edges and outside both rings.",
     "illustrative": true,
     "status": "ok"
   },
@@ -438,19 +334,6 @@
     "photographer": null,
     "licence": "OpenAI image output under applicable account terms",
     "prompt": "Reference for light and grading only. New subject, different model. Photorealistic Delhi salon fashion campaign. Maximum resolution. Confident warm film colour, fine grain, high left large softbox, thin luminous back right rim, shallow focus 85mm, exquisite individual hair strands, real skin pores. Indian adults 22–35, natural makeup, simple black clothes unless specified. No celebrity likeness, text, logos, watermark, plastic skin or anatomical errors. 4:5 vertical 2400x3000 closeup hands at work, five anatomically correct fingers per hand, no full faces. Solid seamless studio backdrop. Hands working rich white cream through long wet black hair at white basin. Indigo.",
-    "illustrative": true,
-    "status": "ok"
-  },
-  {
-    "file": "/images/textures/paper-grain.webp",
-    "width": 1024,
-    "height": 1024,
-    "alt": "Fine grain covers a neutral grey paper surface.",
-    "source": "generated",
-    "sourceUrl": null,
-    "photographer": null,
-    "licence": "OpenAI image output under applicable account terms",
-    "prompt": "Seamlessly tileable 1024 square flat scan neutral middle grey very subtle studio paper grain, uniform edge to edge, no vignette, no marks.",
     "illustrative": true,
     "status": "ok"
   }

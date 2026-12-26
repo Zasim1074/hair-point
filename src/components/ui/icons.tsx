@@ -1,6 +1,6 @@
 import type { SVGProps } from "react";
 
-/* Same drawings as public/icons/. Licences are in public/icons/NOTICE.txt. */
+/* Lucide and Simple Icons drawings. Licences are in public/icons/NOTICE.txt. */
 
 const line = {
   width: 24,

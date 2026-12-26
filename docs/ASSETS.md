@@ -6,7 +6,7 @@ All campaign images are fictional illustrations. Keep them labelled as illustrat
 
 ## Files and rights
 
-Next.js serves the paths below from `public/`. Keep the source archive outside the web root. The [contact sheet](../assets-src/contact-sheet.jpg) shows the 26 distinct images. The [manifest](../public/images/manifest.json) records the public rasters, final prompts and dimensions. The ICO entry uses its largest frame and also contains 16 and 32 pixel frames.
+Next.js serves the paths below from `public/`. Keep the source archive outside the web root. The [contact sheet](../assets-src/contact-sheet.jpg) shows the 26 distinct images. The [manifest](image-list.json) records the public rasters, final prompts and dimensions. The ICO entry uses its largest frame and also contains 16 and 32 pixel frames.
 
 **Studio** means generated with OpenAI’s built-in ImageGen using the applicable account terms. No stock photograph, credit or model release is attached. The copper lob established the lighting reference. Untouched generator PNGs live in `assets-src/raw/`, alternate takes in `assets-src/alternates/` and full-resolution lossless copies with delivery filenames in `assets-src/`. Paper grain was mirrored for tiling.
 
@@ -19,16 +19,8 @@ Next.js serves the paths below from `public/`. Keep the source archive outside t
 | `/brand/icon-192.png` | 192 × 192 | Brand | The Jasmine initials HP sit on a Lac red square. |
 | `/brand/icon-512.png` | 512 × 512 | Brand | The Jasmine initials HP sit on a Lac red square. |
 | `/brand/og-image.jpg` | 1200 × 630 | Brand + Studio | The Hair Point wordmark and Kamla Nagar, Delhi appear beside a woman with long black hair. |
-| `/images/craft/craft-chair.webp` | 2000 × 1333 | Studio | Warm light catches the stitching on a black leather barber chair armrest. |
 | `/images/craft/craft-consultation.webp` | 2000 × 1333 | Studio | A stylist lifts a lock of hair beside a mirror. |
-| `/images/craft/craft-tools.webp` | 2000 × 1333 | Studio | Steel scissors, a comb, a clipper and sectioning clips lie on dark stone. |
-| `/images/cutouts/cutout-clipper.png` | 683 × 2000 | Studio | A matte black clipper has a steel cutting head. |
-| `/images/cutouts/cutout-clipper.webp` | 683 × 2000 | Studio | A matte black clipper has a steel cutting head. |
-| `/images/cutouts/cutout-comb.png` | 667 × 2000 | Studio | A black carbon comb has fine teeth and a pointed tail. |
 | `/images/cutouts/cutout-comb.webp` | 667 × 2000 | Studio | A black carbon comb has fine teeth and a pointed tail. |
-| `/images/cutouts/cutout-gajra.png` | 683 × 2000 | Studio | Fresh white jasmine flowers form a curved gajra. |
-| `/images/cutouts/cutout-gajra.webp` | 683 × 2000 | Studio | Fresh white jasmine flowers form a curved gajra. |
-| `/images/cutouts/cutout-scissors.png` | 1333 × 2000 | Studio | Slightly open steel hairdressing scissors have brass finger rings. |
 | `/images/cutouts/cutout-scissors.webp` | 1333 × 2000 | Studio | Slightly open steel hairdressing scissors have brass finger rings. |
 | `/images/looks/look-bridal-bun.webp` | 1200 × 1600 | Studio | A bride wears a low bun wrapped in jasmine beside a gold jhumka. |
 | `/images/looks/look-burgundy-waves.webp` | 1200 × 1600 | Studio | Deep burgundy waves rest on a woman’s shoulders. |
@@ -48,18 +40,17 @@ Next.js serves the paths below from `public/`. Keep the source archive outside t
 | `/images/services/service-fade-beard.webp` | 1200 × 1500 | Studio | A barber guides clippers along a fade behind the ear. |
 | `/images/services/service-haircut.webp` | 1200 × 1500 | Studio | Scissors trim wet black hair held straight between two fingers. |
 | `/images/services/service-treatment.webp` | 1200 × 1500 | Studio | A stylist smooths cream through wet hair at a basin. |
-| `/images/textures/paper-grain.webp` | 1024 × 1024 | Studio | Fine grain covers a neutral grey paper surface. |
 
 ## Replacing illustrations
 
 1. Obtain the photographer’s commercial permission and the consent of anyone identifiable. Archive the original privately under a new versioned name. Keep releases, personal details and GPS metadata out of the site.
-2. Match the subject in the table. For looks, retain the whole style with 8% headroom and keep the bottom 15% clear of important detail. For services, frame hands and the action without full faces. For craft, crop to a detail. For cutouts, mask the object on transparency and replace both formats. Use a seamless neutral scan for the texture.
+2. Match the subject in the table. For looks, retain the whole style with 8% headroom and keep the bottom 15% clear of important detail. For services, frame hands and the action without full faces. For craft, crop to a detail. For cutouts, mask the object on transparency.
 3. Crop to the listed dimensions without stretching or enlarging beyond 1.5×. Strip metadata, export sRGB WebP at quality 80–85 and keep photos below 220 KB for portraits or 350 KB for landscapes. Preserve the URL. Recompose the social card when the long black look changes. Rebuild icons from the monogram only when the identity changes.
 4. Update the manifest with accurate alt text, source, allowed public credit, licence, dimensions and review status. Use a null prompt for real photography. Set illustrative to false only for verified salon work. Refresh the contact sheet and check the actual crops before publishing.
 
 ## Downloaded icons
 
-Originals and licences are in `assets-src/icons/`. Ship [the notices](../public/icons/NOTICE.txt) with the icons. Lucide uses ISC with MIT notices for Feather derivatives. Simple Icons 13.21.0 uses CC0 for the collection. Brand marks retain their respective trademark restrictions. Replace a changed icon from its official source and preserve its 24 × 24 viewBox, currentColor and Lucide stroke width of 1.75.
+The site draws these icons in `src/components/ui/icons.tsx`. Originals and licences are in `assets-src/icons/`. Ship [the notices](../public/icons/NOTICE.txt) with the icons. Lucide uses ISC with MIT notices for Feather derivatives. Simple Icons 13.21.0 uses CC0 for the collection. Brand marks retain their respective trademark restrictions. Replace a changed icon from its official source and preserve its 24 × 24 viewBox, currentColor and Lucide stroke width of 1.75.
 
 - [phone.svg](https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/phone.svg) from Lucide (ISC / Feather MIT)
 - [map-pin.svg](https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/map-pin.svg) from Lucide (ISC / Feather MIT)

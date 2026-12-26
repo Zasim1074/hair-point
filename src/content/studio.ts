@@ -2,10 +2,9 @@ import type { Audience } from "@/lib/audience";
 import { looks } from "./looks";
 import type { ServiceId } from "./services";
 
-export const STYLE_IDS = ["long", "lob", "waves", "crop", "bun", "side", "slick", "tousled"] as const;
+const STYLE_IDS = ["long", "lob", "waves", "crop", "bun", "side", "slick", "tousled"] as const;
 export type StyleId = (typeof STYLE_IDS)[number];
-export const SHADE_IDS = ["black", "espresso", "chocolate", "chestnut", "mahogany", "burgundy", "copper", "honey", "ash"] as const;
-export type ShadeId = (typeof SHADE_IDS)[number];
+export type ShadeId = "black" | "espresso" | "chocolate" | "chestnut" | "mahogany" | "burgundy" | "copper" | "honey" | "ash";
 export const TONE_IDS = ["fair", "wheatish", "dusky"] as const;
 export type ToneId = (typeof TONE_IDS)[number];
 

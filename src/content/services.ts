@@ -1,7 +1,7 @@
 import { photo } from "@/config/photos";
 import type { Audience } from "@/lib/audience";
 
-export const SERVICE_IDS = ["haircut", "fade-beard", "colour", "treatment", "beauty", "bridal", "children"] as const;
+const SERVICE_IDS = ["haircut", "fade-beard", "colour", "treatment", "beauty", "bridal", "children"] as const;
 export type ServiceId = (typeof SERVICE_IDS)[number];
 
 export interface Service {
