@@ -142,6 +142,20 @@ test("phone, directions, reviews and Instagram links", async ({ page }) => {
   await expect(page.getByRole("link", { name: "Read the Google reviews" })).toHaveAttribute("href", /google\.com/);
 });
 
+test("the last screen: address, questions and links together, one question open at a time", async ({ page, isMobile }) => {
+  await open(page);
+  const visit = page.locator("#visit");
+  await visit.getByText("How much will it cost?").click();
+  await expect(visit.getByText(/ask for the price before you start/)).toBeVisible();
+  await expect(visit.getByText(/It is a request until the salon replies/)).toBeHidden();
+  if (isMobile) return;
+  for (const [width, height] of [[1366, 768], [1440, 900], [1920, 1080]] as const) {
+    await page.setViewportSize({ width, height });
+    // From the top of the section to the end of the page.
+    expect(await visit.evaluate((el) => document.documentElement.scrollHeight - el.getBoundingClientRect().top - scrollY)).toBeLessThanOrEqual(height + 1);
+  }
+});
+
 test("the phone bar stays out of the way", async ({ page, isMobile }) => {
   test.skip(!isMobile, "phones only");
   await open(page);
@@ -171,12 +185,12 @@ test("popup: Men and Women change the whole page, the header changes it back, a 
   await expect(page.locator("#story [data-chapter]")).toHaveCount(4);
   await expect(services.getByRole("heading", { level: 2 })).toHaveText("Cuts, fades and a clean beard");
   await expect(styles.getByRole("button")).toHaveText(["Crop and fade", "Side part", "Swept back"]);
-  await expect(page.getByTestId("try-on")).toHaveAttribute("data-look", "crop-chocolate");
+  await expect(page.getByTestId("try-on")).toHaveAttribute("data-look", "crop-chestnut");
   await expect(cards).toHaveCount(5);
   // The story still works after it was swapped.
   await toChapter(page, 3);
   await expect(page.locator("#stage")).toHaveAttribute("data-shown", "3");
-  await expect(stagePhotos.nth(3)).toHaveAttribute("src", /story-slick-chocolate/);
+  await expect(stagePhotos.nth(3)).toHaveAttribute("src", /story-slick-chestnut/);
 
   await page.getByRole("banner").getByRole("button", { name: /^Showing: Men/ }).click();
   await popup(page).getByRole("button", { name: "Women", exact: true }).click();

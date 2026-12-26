@@ -119,75 +119,90 @@ export function Booking() {
   );
 }
 
+/** The last screen: the sign on the wall, how to reach the salon, and the usual questions. With FooterBar it fills one laptop screen. */
 export function Visit() {
-  const label = "text-[17px] font-semibold text-gold", link = "flex min-h-11 w-fit items-center text-[21px] underline decoration-1 underline-offset-[5px]";
+  const row = "grid grid-cols-[88px_1fr] border-t border-jasmine/25 py-2 min-[900px]:block min-[900px]:border-0 min-[900px]:py-0";
+  const label = "pt-[3px] font-semibold text-gold", link = "flex min-h-11 w-fit items-center underline decoration-1 underline-offset-[5px]";
   return (
-    <section id="visit" className="relative z-[2] bg-ink px-gutter pt-section">
-      <div className={`${wrap} grid gap-14`}>
-        <h2 className="text-[clamp(32px,9.6vw,136px)] leading-none tracking-[-0.02em]">
-          {salon.address.lines.map((l) => (
-            <span key={l} className="block">
-              {l}{" "}
-            </span>
-          ))}
-        </h2>
-        <div className="grid gap-8 min-[760px]:grid-cols-3">
-          <div>
-            <h3 className={`font-sans ${label}`}>Open</h3>
-            <p className="text-[21px]">{salon.hours.label}</p>
-            {!salon.hours.confirmed && <p className="text-[14px] opacity-80">Hours to be confirmed by the salon</p>}
+    <section id="visit" className="wall ribs relative z-[2] overflow-hidden px-gutter pt-[82px] pb-12 min-[900px]:flex min-[900px]:min-h-[calc(100svh-68px)] min-[900px]:items-center min-[900px]:pt-[104px] min-[900px]:pb-8">
+      <div className="absolute inset-0 bg-ink/75 min-[900px]:bg-transparent min-[900px]:bg-linear-to-r min-[900px]:from-ink/90 min-[900px]:via-ink/70 min-[900px]:to-ink/10" />
+      <i className="tube !left-[88%] min-[900px]:!left-[56%] min-[900px]:!h-(--wide-drop)" style={{ "--drop": "168px", "--wide-drop": "min(34%, 260px)" } as CSSProperties} />
+      <i className="tube !left-[97%] min-[900px]:!left-[97.5%] min-[900px]:!h-(--wide-drop)" style={{ "--drop": "124px", "--wide-drop": "min(22%, 170px)" } as CSSProperties} />
+      <div className={`relative ${wrap} grid w-full gap-12 min-[900px]:grid-cols-[7fr_5fr] min-[900px]:items-center min-[900px]:gap-[5vw]`}>
+        <div>
+          <div className="flex items-center gap-5">
+            <HpSign className="w-[clamp(104px,min(12vw,20svh),176px)]" />
+            <p className="font-display text-[clamp(24px,2.4vw,36px)] leading-[1.15]">
+              {salon.name}
+              <span lang="hi" className="block text-gold">
+                {salon.nameHindi}
+              </span>
+            </p>
           </div>
-          <div>
-            <h3 className={`font-sans ${label}`}>Call</h3>
-            {salon.phones.map((p) => (
-              <a key={p.tel} href={`tel:${p.tel}`} className={link}>
-                {p.label}
-              </a>
+          <h2 className="mt-5 text-[clamp(30px,9.4vw,72px)] leading-none tracking-[-0.02em] min-[900px]:mt-7 min-[900px]:text-[clamp(40px,min(5vw,10svh),76px)]">
+            {salon.address.lines.map((l) => (
+              <span key={l} className="block">
+                {l}{" "}
+              </span>
+            ))}
+          </h2>
+          <dl className="mt-5 text-[19px] min-[900px]:mt-7 min-[900px]:grid min-[900px]:grid-cols-3 min-[900px]:gap-6">
+            <div className={row}>
+              <dt className={label}>Open</dt>
+              <dd className="py-1.5">
+                {salon.hours.label}
+                {!salon.hours.confirmed && <span className="block text-[14px] opacity-85">Hours to be confirmed by the salon</span>}
+              </dd>
+            </div>
+            <div className={row}>
+              <dt className={label}>Call</dt>
+              <dd className="-mt-1 min-[900px]:mt-0">
+                {salon.phones.map((p) => (
+                  <a key={p.tel} href={`tel:${p.tel}`} className={link}>
+                    {p.label}
+                  </a>
+                ))}
+              </dd>
+            </div>
+            <div className={row}>
+              <dt className={label}>Find us</dt>
+              <dd className="pt-1.5">
+                {salon.address.city} {salon.address.postcode}
+                <a href={salon.links.instagram} target="_blank" rel="noopener" className={link}>
+                  Instagram
+                </a>
+              </dd>
+            </div>
+          </dl>
+          <div className="mt-5 flex gap-3">
+            <a href={salon.links.directions} target="_blank" rel="noopener" className="btn flex-1 !px-3 min-[480px]:flex-none min-[480px]:!px-[26px]">
+              Get directions
+            </a>
+            <BookLink className="btn btn-line flex-1 !px-3 min-[480px]:flex-none min-[480px]:!px-[26px]">Book a chair</BookLink>
+          </div>
+        </div>
+
+        <div id="faq" className="on-light rounded-sm bg-jasmine px-5 pt-6 pb-3 text-ink shadow-[0_30px_80px_rgb(0_0_0/0.45)] min-[900px]:px-8 min-[900px]:pt-7">
+          <h2 className="text-[clamp(28px,2.8vw,40px)]">Before you come</h2>
+          <div className="mt-4">
+            {faq.map(({ q, a }, i) => (
+              // One name, so opening a question closes the last one and the card keeps its size.
+              <details key={q} name="faq" open={i === 0} className="group border-t border-ink/20">
+                <summary className="flex min-h-[54px] list-none items-center justify-between gap-5 pt-0.5 text-[18px] leading-snug font-medium [&::-webkit-details-marker]:hidden">
+                  {q}
+                  <ChevronDownIcon className="flex-none transition-transform duration-300 group-open:rotate-180" />
+                </summary>
+                <p className="max-w-[60ch] pr-6 pb-4 text-[16px] text-bark">{a}</p>
+              </details>
             ))}
           </div>
-          <div>
-            <h3 className={`font-sans ${label}`}>Find us</h3>
-            <p className="text-[21px]">
-              {salon.address.city} {salon.address.postcode}
-            </p>
-            <a href={salon.links.instagram} target="_blank" rel="noopener" className={link}>
-              Instagram
-            </a>
-          </div>
-        </div>
-        <div className="flex flex-wrap gap-3">
-          <a href={salon.links.directions} target="_blank" rel="noopener" className="btn">
-            Get directions
-          </a>
-          <BookLink className="btn btn-line">Book a chair</BookLink>
         </div>
       </div>
     </section>
   );
 }
 
-export function Faq() {
-  return (
-    <section id="faq" className="relative z-[2] bg-ink px-gutter py-section">
-      <div className={`${wrap} grid gap-7 min-[900px]:grid-cols-[4fr_8fr] min-[900px]:gap-[5vw]`}>
-        <h2 className="text-[clamp(34px,4.4vw,56px)]">Before you come</h2>
-        <div className="border-b border-jasmine/25">
-          {faq.map(({ q, a }) => (
-            <details key={q} className="group border-t border-jasmine/25">
-              <summary className="flex min-h-16 list-none items-center justify-between gap-5 pt-0.5 text-[20px] font-medium [&::-webkit-details-marker]:hidden">
-                {q}
-                <ChevronDownIcon className="flex-none transition-transform duration-300 group-open:rotate-180" />
-              </summary>
-              <p className="max-w-[60ch] pr-8 pb-6 opacity-90">{a}</p>
-            </details>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-export function Footer() {
+function FooterLinks() {
   const links = [
     ["/#services", "Services"],
     ["/#studio", "Try a look"],
@@ -197,6 +212,32 @@ export function Footer() {
     ["/privacy", "Privacy"],
   ] as const;
   return (
+    <div className="flex flex-wrap items-center gap-x-7">
+      <nav aria-label="Footer" className="flex flex-wrap gap-x-7">
+        {links.map(([href, text]) => (
+          <Link key={href} href={href} className="inline-flex min-h-11 min-w-11 items-center underline underline-offset-[5px]">
+            {text}
+          </Link>
+        ))}
+      </nav>
+      {salon.demo && <p className="py-2 text-[14px] min-[900px]:ml-auto">Design concept for HP Hair Point, not the salon’s live website yet.</p>}
+    </div>
+  );
+}
+
+/** On the home page the sign already hangs in Visit, so only the links are left. */
+export function FooterBar() {
+  return (
+    <footer className="relative z-[2] bg-ink px-gutter pt-3 pb-[calc(70px+env(safe-area-inset-bottom))] min-[900px]:pb-3">
+      <div className={wrap}>
+        <FooterLinks />
+      </div>
+    </footer>
+  );
+}
+
+export function Footer() {
+  return (
     <footer className="ribs relative z-[2] overflow-hidden bg-panel px-gutter pt-[clamp(56px,8vw,110px)] pb-[calc(84px+env(safe-area-inset-bottom))] min-[900px]:pb-7">
       <i className="tube right-[7%] !left-auto" style={{ "--drop": "38%" } as CSSProperties} />
       <i className="tube right-[12%] !left-auto" style={{ "--drop": "22%" } as CSSProperties} />
@@ -205,15 +246,8 @@ export function Footer() {
         {salon.nameHindi}
       </p>
       <GiantWordmark />
-      <div className="mt-10 flex flex-wrap items-center gap-x-7">
-        <nav aria-label="Footer" className="flex flex-wrap gap-x-7">
-          {links.map(([href, text]) => (
-            <Link key={href} href={href} className="inline-flex min-h-11 min-w-11 items-center underline underline-offset-[5px]">
-              {text}
-            </Link>
-          ))}
-        </nav>
-        {salon.demo && <p className="py-2 text-[14px] min-[900px]:ml-auto">Design concept for HP Hair Point, not the salon’s live website yet.</p>}
+      <div className="mt-10">
+        <FooterLinks />
       </div>
     </footer>
   );

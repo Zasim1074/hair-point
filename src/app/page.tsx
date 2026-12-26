@@ -1,6 +1,6 @@
 import { AudienceDialog } from "@/components/audience-dialog";
 import { Lookbook } from "@/components/lookbook/lookbook";
-import { Booking, Craft, Faq, Footer, Rating, Stylists, Visit } from "@/components/sections";
+import { Booking, Craft, FooterBar, Rating, Stylists, Visit } from "@/components/sections";
 import { Services } from "@/components/services";
 import { Story } from "@/components/story";
 import { Studio } from "@/components/studio";
@@ -41,9 +41,8 @@ export default function Home() {
         <Rating />
         <Booking />
         <Visit />
-        <Faq />
       </main>
-      <Footer />
+      <FooterBar />
       <AudienceDialog />
     </>
   );

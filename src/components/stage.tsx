@@ -88,7 +88,7 @@ export function Stage({ chapters }: { chapters: readonly Chapter[] }) {
   }, []);
 
   return (
-    <div ref={root} id="stage" className="ribs" data-shown="0" aria-hidden="true">
+    <div ref={root} id="stage" className="wall ribs" data-shown="0" aria-hidden="true">
       {tubes.map(([left, drop, wide, wideDrop]) => (
         <i key={left} className="tube" style={{ "--left": left, "--drop": drop, "--wide": wide, "--wide-drop": wideDrop } as CSSProperties} />
       ))}

@@ -17,6 +17,8 @@ function startAtTop() {
   if (visit?.type !== "reload") return;
   history.scrollRestoration = "manual";
   toTop();
+  // A browser may still put back the old place while the page finishes loading.
+  addEventListener("load", () => document.querySelector(".audience[open]") && toTop(), { once: true });
 }
 const toTop = () => scrollTo({ top: 0, behavior: "instant" });
 function closed() {

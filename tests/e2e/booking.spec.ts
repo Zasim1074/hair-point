@@ -90,5 +90,5 @@ test("the studio look goes into the request", async ({ page }) => {
   await open(page, "/?look=bun-black");
   await page.locator("#studio").getByRole("link", { name: "Ask for this look" }).click();
   await expect(sheet(page).getByRole("radio", { name: "Wedding and occasion" })).toBeChecked();
-  await expect(sheet(page).getByTestId("booking-message")).toContainText("Look: Bun and gajra, black");
+  await expect(sheet(page).getByTestId("booking-message")).toContainText("Look: Bun and gajra, natural black");
 });

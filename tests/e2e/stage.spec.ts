@@ -45,21 +45,46 @@ test("studio: every style and colour has its own photo", async ({ page, request 
   await open(page);
   await toSection(page, "studio");
   const studio = page.locator("#studio");
-  for (const [button, id] of [["Crop and fade", "crop-burgundy"], ["Copper", "crop-copper"], ["Bun and gajra", "bun-copper"], ["Black", "bun-black"]] as const) {
+  for (const [button, id] of [["Crop and fade", "crop-chestnut"], ["Ash brown", "crop-ash"], ["Bun and gajra", "bun-burgundy"], ["Dusky", "bun-burgundy"], ["Natural black", "bun-black"]] as const) {
     await studio.getByRole("button", { name: button }).click();
     await expect(studio.getByRole("button", { name: button })).toHaveAttribute("aria-pressed", "true");
     await expect(photo(page)).toHaveAttribute("data-look", id);
   }
   await expect(studio.getByRole("link", { name: "Ask for this look" })).toHaveAttribute("href", /look=bun-black/);
-  for (const style of ["long", "lob", "waves", "crop", "bun", "side", "slick"])
-    for (const shade of ["black", "chocolate", "burgundy", "copper", "honey"])
-      expect((await request.head(`/images/models/studio-${style}-${shade}.webp`)).status()).toBe(200);
+  for (const [styles, shades] of [
+    ["long lob waves bun", "black chocolate mahogany burgundy copper honey ash"],
+    ["crop side slick", "black espresso chestnut ash burgundy"],
+  ] as const)
+    for (const style of styles.split(" "))
+      for (const shade of shades.split(" ")) expect((await request.head(`/images/models/studio-${style}-${shade}.webp`)).status()).toBe(200);
+});
+
+test("studio: colours follow the skin tone and the gender", async ({ page }) => {
+  const studio = page.locator("#studio"), offered = () => studio.getByRole("group", { name: "Colour" }).getByRole("button").evaluateAll((all) => all.map((b) => b.getAttribute("aria-label")));
+  const pick = (name: string) => studio.getByRole("button", { name, exact: true }).click();
+  await open(page, "/", "Women");
+  await toSection(page, "studio");
+  expect(await offered()).toEqual(["Burgundy", "Mahogany", "Chocolate", "Honey"]);
+  await expect(studio.getByText("Suits wheatish skin.")).toBeVisible();
+  await pick("Fair");
+  expect(await offered()).toEqual(["Honey", "Copper", "Ash brown", "Chocolate"]);
+  await expect(photo(page)).toHaveAttribute("data-look", "waves-honey");
+  await pick("All");
+  expect(await offered()).toHaveLength(7);
+  await expect(studio.getByText(/^Suits/)).toHaveCount(0);
+
+  await open(page, "/", "Men");
+  await toSection(page, "studio");
+  expect(await offered()).toEqual(["Chestnut", "Espresso", "Ash brown"]);
+  await pick("Dusky");
+  expect(await offered()).toEqual(["Espresso", "Natural black", "Chestnut"]);
+  await expect(photo(page)).toHaveAttribute("data-look", "crop-chestnut");
 });
 
 test("studio: tapping quickly ends on the last look", async ({ page }) => {
   await open(page);
   await toSection(page, "studio");
-  for (const name of ["Copper", "Honey", "Black", "Chocolate"]) await page.locator("#studio").getByRole("button", { name }).click();
+  for (const name of ["Mahogany", "Honey", "Burgundy", "Chocolate"]) await page.locator("#studio").getByRole("button", { name }).click();
   await expect(photo(page)).toHaveAttribute("data-look", "waves-chocolate");
   await expect(photo(page).getByRole("img", { name: "Soft waves, chocolate" })).toBeVisible();
 });
@@ -88,6 +113,7 @@ test("studio: a shared link restores the look", async ({ page, context }) => {
   await expect(studio.getByRole("button", { name: "Honey" })).toHaveAttribute("aria-pressed", "true");
   await expect(photo(page)).toHaveAttribute("data-look", "lob-honey");
   await studio.getByRole("button", { name: "Soft waves" }).click();
+  await studio.getByRole("button", { name: "Wheatish" }).click();
   await studio.getByRole("button", { name: "Burgundy" }).click();
   await studio.getByRole("button", { name: "Share this look" }).click();
   await expect(studio.getByRole("status")).toContainText("Link copied");

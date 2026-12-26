@@ -48,3 +48,10 @@ At the client's request:
 - The models' jackets are shown in full on wide screens. The shoulder that the photo cut off was extended.
 - The booking message is shown in WhatsApp on a drawn iPhone.
 - Story photos load one chapter ahead. All other photos load when they come near the screen.
+
+## Change: one closing screen, and colours by skin tone (26 December 2026)
+
+At the client's request:
+
+- Visit, the questions and the footer links are one screen on the salon's wall. `/book`, `/privacy` and the 404 page keep the full footer.
+- The studio suggests hair colours by skin tone (fair, wheatish, dusky) and by gender. New shades: mahogany, ash brown, espresso, chestnut. The research is in `docs/HAIR_COLOURS.md`.

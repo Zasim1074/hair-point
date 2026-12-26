@@ -8,7 +8,7 @@ import { isMenStyle, shades, studioLookId, styleNames, type StudioLook } from "@
 const fit = { fill: true, quality: 80, sizes: "(min-aspect-ratio: 1/1) 50vw, 100vw", className: "object-cover object-[50%_22%]" } as const;
 
 /** The model with the chosen hair. Dragging the light across shows the hair before. */
-export function TryOn({ look }: { look: StudioLook }) {
+export function TryOn({ look, children }: { look: StudioLook; children?: React.ReactNode }) {
   const id = studioLookId(look), man = isMenStyle(look.style);
   const [at, setAt] = useState(6), [shown, setShown] = useState([id, id] as const);
   const [last, current] = shown, name = `${styleNames[look.style]}, ${shades[look.shade].name.toLowerCase()}`;
@@ -32,6 +32,7 @@ export function TryOn({ look }: { look: StudioLook }) {
       <div className="sweep">
         <i className="tube" />
       </div>
+      {children}
       <input
         type="range"
         min={0}

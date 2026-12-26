@@ -203,9 +203,11 @@
     height: var(--tall);
     margin-bottom: calc(-1 * var(--tall));
     overflow: hidden;
+  }
+  .wall {
     background-color: #454c4f;
   }
-  #stage::before {
+  .wall::before {
     content: "";
     position: absolute;
     inset: 0;

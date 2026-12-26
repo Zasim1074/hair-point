@@ -4,8 +4,10 @@ import type { ServiceId } from "./services";
 
 export const STYLE_IDS = ["long", "lob", "waves", "crop", "bun", "side", "slick"] as const;
 export type StyleId = (typeof STYLE_IDS)[number];
-export const SHADE_IDS = ["black", "chocolate", "burgundy", "copper", "honey"] as const;
+export const SHADE_IDS = ["black", "espresso", "chocolate", "chestnut", "mahogany", "burgundy", "copper", "honey", "ash"] as const;
 export type ShadeId = (typeof SHADE_IDS)[number];
+export const TONE_IDS = ["fair", "wheatish", "dusky"] as const;
+export type ToneId = (typeof TONE_IDS)[number];
 
 export const styleNames: Record<StyleId, string> = {
   long: "Long and sleek",
@@ -19,18 +21,51 @@ export const styleNames: Record<StyleId, string> = {
 
 /** Button colours are a little brighter than the hair, so the dark shades stay readable. */
 export const shades: Record<ShadeId, { name: string; swatch: string }> = {
-  black: { name: "Black", swatch: "#0e0807" },
+  black: { name: "Natural black", swatch: "#0e0807" },
+  espresso: { name: "Espresso", swatch: "#2c1a13" },
   chocolate: { name: "Chocolate", swatch: "#4a2415" },
-  burgundy: { name: "Burgundy", swatch: "#6d0e22" },
-  copper: { name: "Copper", swatch: "#a8431a" },
-  honey: { name: "Honey", swatch: "#a86c30" },
+  chestnut: { name: "Chestnut", swatch: "#74401f" },
+  mahogany: { name: "Mahogany", swatch: "#6b2218" },
+  burgundy: { name: "Burgundy", swatch: "#6d0e2c" },
+  copper: { name: "Copper", swatch: "#b04a1c" },
+  honey: { name: "Honey", swatch: "#b27c3c" },
+  ash: { name: "Ash brown", swatch: "#6f5c4c" },
+};
+export const tones: Record<ToneId, { name: string; swatch: string }> = {
+  fair: { name: "Fair", swatch: "#e6bd9a" },
+  wheatish: { name: "Wheatish", swatch: "#c48d60" },
+  dusky: { name: "Dusky", swatch: "#87573a" },
+};
+
+/** What suits whom, best first. The research and its sources are in docs/HAIR_COLOURS.md. */
+const suits: Record<"Women" | "Men", Record<ToneId, readonly ShadeId[]>> = {
+  Women: {
+    fair: ["honey", "copper", "ash", "chocolate"],
+    wheatish: ["burgundy", "mahogany", "chocolate", "honey"],
+    dusky: ["chocolate", "mahogany", "burgundy", "black"],
+  },
+  Men: {
+    fair: ["ash", "chestnut", "black"],
+    wheatish: ["chestnut", "espresso", "ash"],
+    dusky: ["espresso", "black", "chestnut"],
+  },
+};
+/** Every shade with a photo in public/images/models/. */
+const all: Record<"Women" | "Men", readonly ShadeId[]> = {
+  Women: ["black", "chocolate", "mahogany", "burgundy", "copper", "honey", "ash"],
+  Men: ["black", "espresso", "chestnut", "ash", "burgundy"],
+};
+/** The shades to offer for a style. Without a skin tone, all of them. */
+export const shadesFor = (style: StyleId, tone: ToneId | null) => {
+  const who = isMenStyle(style) ? "Men" : "Women";
+  return tone ? suits[who][tone] : all[who];
 };
 
 export interface StudioLook {
   style: StyleId;
   shade: ShadeId;
 }
-export const defaultStudioLook = (audience: Audience): StudioLook => (audience === "Men" ? { style: "crop", shade: "chocolate" } : { style: "waves", shade: "burgundy" });
+export const defaultStudioLook: StudioLook = { style: "waves", shade: "burgundy" };
 
 const menStyles: readonly StyleId[] = ["crop", "side", "slick"];
 export const isMenStyle = (style: StyleId) => menStyles.includes(style);
@@ -42,7 +77,7 @@ export const studioLookId = ({ style, shade }: StudioLook) => `${style}-${shade}
 
 export function parseStudioLook(value: string | null | undefined): StudioLook | null {
   const [style, shade, ...rest] = (value ?? "").toLowerCase().split("-");
-  if (rest.length || !STYLE_IDS.includes(style as StyleId) || !SHADE_IDS.includes(shade as ShadeId)) return null;
+  if (rest.length || !STYLE_IDS.includes(style as StyleId) || !shadesFor(style as StyleId, null).includes(shade as ShadeId)) return null;
   return { style: style as StyleId, shade: shade as ShadeId };
 }
 

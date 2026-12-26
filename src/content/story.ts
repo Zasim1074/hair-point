@@ -74,9 +74,9 @@ const men: readonly Chapter[] = [
   },
   {
     title: "Colour, but keep it quiet.",
-    image: "story-slick-chocolate",
-    text: "A soft chocolate that only shows when the light hits it. Ask in the salon what suits your hair.",
-    ask: { label: "Ask for this colour", service: "colour", look: "slick-chocolate" },
+    image: "story-slick-chestnut",
+    text: "A soft chestnut that only shows when the light hits it. Ask in the salon what suits your hair.",
+    ask: { label: "Ask for this colour", service: "colour", look: "slick-chestnut" },
     length: 130,
   },
 ];
