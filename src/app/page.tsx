@@ -1,7 +1,6 @@
 import { Lookbook } from "@/components/lookbook/lookbook";
 import { Booking, Craft, Faq, Footer, Rating, Stylists, Visit } from "@/components/sections";
 import { Services } from "@/components/services";
-import { StageLayer } from "@/components/stage/stage";
 import { Story } from "@/components/story";
 import { Studio } from "@/components/studio";
 import { salon, siteUrl } from "@/config/salon";
@@ -31,7 +30,6 @@ export default function Home() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }} />
-      <StageLayer />
       <main id="main">
         <Story />
         <Services />

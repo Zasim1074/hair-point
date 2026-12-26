@@ -1,12 +1,13 @@
 import { chapters } from "@/content/story";
 import { BookLink } from "./booking/book-link";
-import { StoryMotion } from "./stage/story-motion";
+import { Stage } from "./stage";
 
 export function Story() {
   return (
     <section id="story" aria-label="What Hair Point does" data-nav="clear" data-bar="hide" className="relative z-[1]">
+      <Stage />
       {chapters.map((c, i) => (
-        <article key={c.title} data-chapter={i} style={{ height: `${c.length}svh` }}>
+        <article key={c.title} data-chapter={i} className="relative" style={{ height: `${c.length}svh` }}>
           <div className="chapter">
             {i === 0 ? <h1>{c.title}</h1> : <h2>{c.title}</h2>}
             <p>{c.text}</p>
@@ -22,13 +23,12 @@ export function Story() {
                     See services
                   </a>
                 </div>
-                <span className="text-[14px] opacity-85">Scroll to watch one head of hair change five times</span>
+                <span className="text-[14px] opacity-85">Scroll and watch the hair change</span>
               </>
             )}
           </div>
         </article>
       ))}
-      <StoryMotion />
     </section>
   );
 }

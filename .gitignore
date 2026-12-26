@@ -12,3 +12,6 @@ playwright-report/
 .lighthouse/
 # 119 MB of image masters. Kept on disk and backed up separately, not in git history.
 assets-src/
+
+# Full-size originals (31 MB). The site uses public/images/models/.
+/public/models/

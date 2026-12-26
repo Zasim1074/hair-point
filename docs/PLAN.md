@@ -34,3 +34,7 @@ Scaffold, engine, story, studio, services, lookbook, booking, remaining sections
 ## Change: theme from the real salon (26 December 2026)
 
 The red theme was replaced with the salon's own interior, at the client's request. See "The theme" in `README.md`.
+
+## Change: photos instead of the 3D head (26 December 2026)
+
+At the client's request the 3D engine was removed. The story and the studio now use the client's four models, with only the hair changed. The engine is in git history before this change (`src/engine/`).

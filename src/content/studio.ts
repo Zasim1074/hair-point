@@ -1,6 +1,10 @@
-import { SHADE_IDS, STYLE_IDS, type ShadeId, type StyleId } from "@/engine/types";
 import { looks } from "./looks";
 import type { ServiceId } from "./services";
+
+export const STYLE_IDS = ["long", "lob", "waves", "crop", "bun"] as const;
+export type StyleId = (typeof STYLE_IDS)[number];
+export const SHADE_IDS = ["black", "chocolate", "burgundy", "copper", "honey"] as const;
+export type ShadeId = (typeof SHADE_IDS)[number];
 
 export const styleNames: Record<StyleId, string> = {
   long: "Long and sleek",
@@ -11,12 +15,12 @@ export const styleNames: Record<StyleId, string> = {
 };
 
 /** Button colours are a little brighter than the hair, so the dark shades stay readable. */
-export const shades: Record<ShadeId, { name: string; swatch: string; backdrop: string }> = {
-  black: { name: "Black", swatch: "#0e0807", backdrop: "#454c4f" },
-  chocolate: { name: "Chocolate", swatch: "#4a2415", backdrop: "#4d463c" },
-  burgundy: { name: "Burgundy", swatch: "#6d0e22", backdrop: "#3a4346" },
-  copper: { name: "Copper", swatch: "#a8431a", backdrop: "#23292b" },
-  honey: { name: "Honey", swatch: "#a86c30", backdrop: "#2f3537" },
+export const shades: Record<ShadeId, { name: string; swatch: string }> = {
+  black: { name: "Black", swatch: "#0e0807" },
+  chocolate: { name: "Chocolate", swatch: "#4a2415" },
+  burgundy: { name: "Burgundy", swatch: "#6d0e22" },
+  copper: { name: "Copper", swatch: "#a8431a" },
+  honey: { name: "Honey", swatch: "#a86c30" },
 };
 
 export interface StudioLook {

@@ -21,6 +21,7 @@ A weekly off day is not supported yet. If there is one, tell us and we will add 
 ## Makes the site much stronger
 
 - **Real photos of the salon's work.** The 12 lookbook pictures are illustrations and say so on the page. Send upright photos, 1200 × 1600 or larger, with written consent from anyone recognisable. Save them over the files in `public/images/looks/`, update names and descriptions in `content/looks.ts`, and set `looksIllustrative = false` once every photo is real.
+- **Real before and after photos.** The story and the studio use four AI-made models with AI-made hairstyles, and the page says so. Photos of real clients, with written consent, would be much more convincing.
 - **Stylists.** Name, speciality, an upright portrait and their consent. Fill in `content/stylists.ts` and the section appears by itself.
 - **Service and salon photos** to replace `public/images/services/` and `public/images/craft/`. Keep the same file names and shapes. Details are in `docs/ASSETS.md`.
 

@@ -17,6 +17,6 @@ export const faq = [
   },
   {
     q: "How do I show you the style I want?",
-    a: "Choose one from the lookbook or the 3D studio and it goes into your request. You can add your own photos in the WhatsApp chat.",
+    a: "Choose one from the lookbook or the studio and it goes into your request. You can add your own photos in the WhatsApp chat.",
   },
 ] as const;

@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { live, toChapter, toSection, watchErrors } from "./helpers";
+import { toChapter, toSection, watchErrors } from "./helpers";
 
 test("menu opens, traps focus, closes and navigates", async ({ page, isMobile }) => {
   test.skip(!isMobile, "phones only");
@@ -87,7 +87,6 @@ test("phone, directions, reviews and Instagram links", async ({ page }) => {
 test("the phone bar stays out of the way", async ({ page, isMobile }) => {
   test.skip(!isMobile, "phones only");
   await page.goto("/");
-  await live(page);
   const bar = page.getByTestId("action-bar");
   await expect(bar).toBeHidden();
   await toChapter(page, 3);
@@ -124,13 +123,11 @@ test("unknown pages get the designed 404", async ({ page }) => {
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Good hair has an address.");
 });
 
-test("coming back from another page restarts the 3D stage", async ({ page }) => {
+test("coming back from another page restarts the story", async ({ page }) => {
   const errors = watchErrors(page);
   await page.goto("/");
-  await live(page);
   await page.goto("/privacy");
   await page.getByRole("link", { name: "Hair Point", exact: true }).click();
-  await live(page);
   await toChapter(page, 2);
   await expect(page.locator('[data-chapter="2"] > div')).toHaveCSS("opacity", "1");
   expect(errors).toEqual([]);

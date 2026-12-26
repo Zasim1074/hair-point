@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { live, toSection, watchErrors } from "./helpers";
+import { toSection, watchErrors } from "./helpers";
 
 // 26 December 2026, 2:10 PM in Delhi.
 const NOW = new Date("2026-12-26T08:40:00Z");
@@ -88,7 +88,6 @@ test("Book on /book does not open a second form", async ({ page }) => {
 
 test("the studio look goes into the request", async ({ page }) => {
   await page.goto("/?look=bun-black");
-  await live(page);
   await page.locator("#studio").getByRole("link", { name: "Ask for this look" }).click();
   await expect(sheet(page).getByRole("radio", { name: "Bridal and occasion" })).toBeChecked();
   await expect(sheet(page).getByTestId("booking-message")).toContainText("Look: Bun and gajra, black");

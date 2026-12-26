@@ -107,7 +107,7 @@ export function BookingForm({ stacked = false }: { stacked?: boolean }) {
           <div className="relative">
             <select id={`${id}-look`} value={draft.look} onChange={(e) => change({ look: e.target.value })} className={`${field} appearance-none pr-12`}>
               <option value="">I will decide at the salon</option>
-              {customLook && <option value={customLook}>{lookName(customLook)} (from the 3D studio)</option>}
+              {customLook && <option value={customLook}>{lookName(customLook)} (from the studio)</option>}
               {looks.map((l) => (
                 <option key={l.id} value={l.id}>
                   {l.name}
