@@ -76,7 +76,11 @@ function release(root: Object3D) {
   });
 }
 
+/** Lets the browser handle taps and paint between the heavier setup steps. */
+const breathe = () => new Promise<void>((resolve) => setTimeout(resolve));
+
 export async function createStage(canvas: HTMLCanvasElement, options: StageOptions) {
+  await breathe();
   const { small } = options, strands = options.strands ?? (small ? 6400 : 12000);
   const renderer = new WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: "high-performance" });
   renderer.setClearColor(0, 0);
@@ -94,6 +98,7 @@ export async function createStage(canvas: HTMLCanvasElement, options: StageOptio
       if (reply.kind === "init") return resolve(reply);
       const texture = new DataTexture(reply.data as Float32Array<ArrayBuffer>, size.width, size.height, RGBAFormat, FloatType);
       texture.needsUpdate = true;
+      if (styles.size) renderer.initTexture(texture);
       styles.set(reply.style, texture);
       waiting.get(reply.style)?.();
       waiting.delete(reply.style);
@@ -122,9 +127,11 @@ export async function createStage(canvas: HTMLCanvasElement, options: StageOptio
     throw error;
   }
 
+  await breathe();
   const scene = new Scene(), camera = new PerspectiveCamera(24, 1, 0.5, 60), head = new Group();
   scene.add(head);
   scene.environment = studioLight(renderer);
+  await breathe();
   const key = new DirectionalLight("#fff0e2", 2.5), rim = new DirectionalLight("#ffffff", 1.7), rim2 = new DirectionalLight("#ffffff", 0.9);
   key.position.set(-3, 5, 4.2);
   rim.position.set(5, 1.5, -2.5);
@@ -177,13 +184,18 @@ export async function createStage(canvas: HTMLCanvasElement, options: StageOptio
   falling.visible = false;
   head.add(hair, falling);
 
+  await breathe();
   const scissors = createScissors(), gajra = createGajra();
   scene.add(scissors.group);
   head.add(gajra.mesh);
+  await breathe();
   // Compile every shader now, so nothing stalls the first time the scissors or the gajra appear.
   scissors.group.visible = falling.visible = gajra.mesh.visible = true;
   u.uA.value = u.uB.value = styles.get("long")!;
   await renderer.compileAsync(scene, camera);
+  // Upload the first hairstyle on its own, before the frame that uses it.
+  renderer.initTexture(u.uA.value);
+  await breathe();
   scissors.group.visible = falling.visible = gajra.mesh.visible = false;
 
   let pixelRatio = 1, viewHeight = 1, disposed = false;
