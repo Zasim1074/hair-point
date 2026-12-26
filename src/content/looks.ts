@@ -1,6 +1,6 @@
 import type { ServiceId } from "./services";
 
-export const LOOK_FILTERS = ["All", "Women", "Men", "Colour", "Occasion"] as const;
+export const LOOK_FILTERS = ["All", "Women", "Men", "Children", "Colour", "Occasion"] as const;
 export type LookFilter = (typeof LOOK_FILTERS)[number];
 
 export interface Look {
@@ -21,6 +21,13 @@ const look = (id: string, name: string, alt: string, service: ServiceId, ...tags
   tags,
   service,
 });
+
+/** There are no photos of children: this filter only says that the salon cuts their hair too. */
+export const childrenCard = {
+  title: "Children are welcome too.",
+  text: "Tell us your child’s age and the cut you have in mind.",
+  ask: "Ask about a child’s haircut",
+};
 
 /** Illustrations for the concept. Replace with the salon's own photos at launch. */
 export const looksIllustrative = true;

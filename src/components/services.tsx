@@ -6,6 +6,9 @@ import { services, servicesConfirmed, type ServiceId } from "@/content/services"
 import { BookLink } from "./booking/book-link";
 import { ChevronDownIcon } from "./ui/icons";
 
+const main = services.flatMap((s) => (s.image ? [{ ...s, image: s.image, alt: s.alt ?? "" }] : []));
+const small = services.filter((s) => !s.image);
+
 export function Services() {
   // `shown` drives the large image on desktop, `open` the expanded row on phones.
   const [shown, setShown] = useState<ServiceId>("haircut"), [open, setOpen] = useState<ServiceId | null>("haircut");
@@ -35,7 +38,7 @@ export function Services() {
 
         <div className="mt-10 grid gap-[6vw] min-[900px]:mt-12 min-[900px]:grid-cols-[7fr_5fr]">
           <ul className="border-t-[1.5px] border-ink">
-            {services.map((s) => {
+            {main.map((s) => {
               const expanded = open === s.id;
               return (
                 <li key={s.id} className="group border-b border-ink/20" data-active={shown === s.id} onPointerEnter={() => show(s.id)} onFocus={() => show(s.id)}>
@@ -76,11 +79,20 @@ export function Services() {
                 </li>
               );
             })}
+            {small.map((s) => (
+              <li key={s.id} className="flex flex-wrap items-center justify-between gap-x-6 border-b border-ink/20 py-3">
+                <h3 className="text-[21px]">{s.name}</h3>
+                <BookLink service={s.id} className="text-link text-gold-deep">
+                  {s.price ?? "Ask the price"}
+                  <span className="sr-only"> of {s.name.toLowerCase()}</span>
+                </BookLink>
+              </li>
+            ))}
           </ul>
 
           <div className="hidden min-[900px]:block" aria-hidden="true">
             <div className="sticky top-[104px] aspect-[4/5] max-h-[calc(100vh-130px)] w-full overflow-hidden bg-panel">
-              {services.map(
+              {main.map(
                 (s) =>
                   (loadAll || s.id === "haircut") && (
                     <Image

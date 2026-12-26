@@ -12,6 +12,7 @@ Everything here goes into two places: `src/config/salon.ts` and the files in `sr
 | Is the charcoal wall with the gold HP sign the current interior? | Assumed from the Google cover photo | Colours at the top of `src/app/globals.css` |
 | Opening hours, and any weekly off | 9 AM to 11 PM every day, assumed | `hours` in `salon.ts`, then `confirmed: true` to remove the note |
 | Service list | Sample of six | `content/services.ts`, then `servicesConfirmed = true` |
+| Children’s haircuts are offered, and from what age | Shown as available, without details | `children` in `content/services.ts` |
 | Prices | "Ask the price" on every row | `price` in `content/services.ts`, for example `"From ₹500"` |
 | Permission to use the name and Instagram link | Assumed | Written yes from the owner |
 | Google rating on launch day | 4.3 from 311 reviews | `google` in `salon.ts`, then `confirmed: true` |

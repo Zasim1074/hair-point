@@ -1,4 +1,4 @@
-export const SERVICE_IDS = ["haircut", "fade-beard", "colour", "treatment", "beauty", "bridal"] as const;
+export const SERVICE_IDS = ["haircut", "fade-beard", "colour", "treatment", "beauty", "bridal", "children"] as const;
 export type ServiceId = (typeof SERVICE_IDS)[number];
 
 export interface Service {
@@ -7,8 +7,9 @@ export interface Service {
   detail: string;
   /** For example "From ₹500". While null, the row only offers "Ask the price". */
   price: string | null;
-  image: string;
-  alt: string;
+  /** A service without a photo gets one small line under the list. */
+  image?: string;
+  alt?: string;
 }
 
 /** The owner still has to confirm this menu. When they have, set this to true to remove the note. */
@@ -62,6 +63,12 @@ export const services: readonly Service[] = [
     price: null,
     image: "/images/services/service-bridal.webp",
     alt: "A stylist pins fresh jasmine around a low bridal bun.",
+  },
+  {
+    id: "children",
+    name: "Children’s haircut",
+    detail: "Simple cuts for boys and girls.",
+    price: null,
   },
 ];
 

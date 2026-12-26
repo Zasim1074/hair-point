@@ -433,3 +433,61 @@
     }
   }
 }
+
+/* ---------- lookbook on phones: the panel sticks under the nav while the cards travel sideways ----------
+   Outside the layers, because it has to win over the utility classes on the same elements. */
+@media (max-width: 899px) and (min-height: 520px) and (prefers-reduced-motion: no-preference) {
+  .pin {
+    --gap: 14px;
+    /* As wide as the screen allows, and never too tall for the space between the nav and the phone bar. */
+    --card: min(80vw, 520px, (100svh - 296px) * 0.75);
+    --travel: max(0px, var(--cards) * var(--card) + (var(--cards) - 1) * var(--gap) + 2 * var(--spacing-gutter) - 100vw);
+    height: calc(100svh - 64px + var(--travel));
+  }
+  .pin .pin-panel {
+    position: sticky;
+    top: 64px;
+    height: calc(100svh - 64px);
+    display: flex;
+    flex-direction: column;
+    justify-content: safe center;
+    padding-bottom: calc(62px + env(safe-area-inset-bottom));
+  }
+  .pin .pin-panel > * {
+    flex: none;
+  }
+  .pin .pin-filters {
+    flex-wrap: nowrap;
+    margin: 0 calc(-1 * var(--spacing-gutter));
+    padding: 4px var(--spacing-gutter);
+    gap: 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .pin .pin-filters .chip {
+    padding-inline: 12px;
+  }
+  .pin .pin-rail {
+    margin-top: 14px;
+    gap: var(--gap);
+    scroll-snap-type: none;
+    /* Never a vertical scroller of its own: that would swallow scrolling over the photos. */
+    overflow-y: hidden;
+  }
+  .pin .pin-rail li {
+    width: var(--card);
+    max-width: none;
+  }
+  .pin .pin-rail li:nth-child(even) {
+    padding-top: 24px;
+  }
+  /* A single card has nowhere to travel. */
+  .pin:has(.pin-rail li:only-child) {
+    height: auto;
+    .pin-panel {
+      position: static;
+      height: auto;
+      padding-bottom: 0;
+    }
+  }
+}

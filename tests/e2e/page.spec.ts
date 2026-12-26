@@ -42,6 +42,67 @@ test("lookbook: filters, viewer, keys and asking", async ({ page }) => {
   await expect(page.getByTestId("booking-sheet").getByTestId("booking-message")).toContainText("Look: Textured crop, mid fade");
 });
 
+test("lookbook on phones: scrolling moves the cards sideways, then the page goes on, and back", async ({ page, isMobile }) => {
+  await page.goto("/");
+  await toSection(page, "looks");
+  const rail = page.locator("#looks ul"), cards = page.locator("#looks li"), panel = page.locator(".pin-panel");
+  const left = () => rail.evaluate((el) => Math.round(el.scrollLeft)), top = () => panel.evaluate((el) => Math.round(el.getBoundingClientRect().top));
+  const swipe = async (xDistance: number, yDistance: number) => {
+    const cdp = await page.context().newCDPSession(page);
+    await cdp.send("Input.synthesizeScrollGesture", { x: 195, y: 420, xDistance, yDistance, gestureSourceType: "touch", speed: 2400 });
+  };
+  if (!isMobile) {
+    await page.mouse.wheel(0, 500);
+    await page.waitForTimeout(300);
+    expect(await left()).toBe(0);
+    return;
+  }
+  await swipe(0, -700);
+  expect(await top()).toBe(64);
+  const some = await left();
+  expect(some).toBeGreaterThan(200);
+
+  // A sideways swipe moves the page by the same amount, so the two stay in step.
+  const y = await page.evaluate(() => scrollY);
+  await swipe(-200, 0);
+  await expect.poll(left).toBeGreaterThan(some + 120);
+  const moved = (await left()) - some;
+  await expect.poll(async () => Math.abs((await page.evaluate(() => scrollY)) - y - moved)).toBeLessThan(25);
+  expect(await top()).toBe(64);
+
+  // The last card is fully in view before the panel lets go.
+  await page.evaluate(() => {
+    const pin = document.querySelector(".pin")!;
+    scrollTo({ top: pin.getBoundingClientRect().bottom + scrollY - innerHeight, behavior: "instant" });
+  });
+  await expect(cards.last()).toBeInViewport({ ratio: 0.85 });
+  await swipe(0, -300);
+  expect(await top()).toBeLessThan(0);
+
+  // And the same on the way back up.
+  await swipe(0, 700);
+  expect(await top()).toBe(64);
+  await toSection(page, "looks");
+  await expect.poll(left).toBe(0);
+
+  // A filter chosen half way through starts again from its first card.
+  await swipe(0, -900);
+  await page.locator("#looks").getByRole("button", { name: "Men", exact: true }).click();
+  await expect.poll(left).toBe(0);
+  await expect(cards.first()).toBeInViewport({ ratio: 0.85 });
+});
+
+test("children: one card, no photos, and it goes into the request", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator("#services").getByRole("heading", { name: "Children’s haircut" })).toBeVisible();
+  const looks = page.locator("#looks");
+  await looks.getByRole("button", { name: "Children", exact: true }).click();
+  await expect(looks.getByRole("listitem")).toHaveCount(1);
+  await expect(looks.locator("li img")).toHaveCount(0);
+  await looks.getByRole("link", { name: "Ask about a child’s haircut" }).click();
+  await expect(page.getByTestId("booking-sheet").getByTestId("booking-message")).toContainText("Service: Children’s haircut");
+});
+
 test("lookbook: swiping changes the photo", async ({ page, isMobile }) => {
   test.skip(!isMobile, "touch only");
   await page.goto("/");
