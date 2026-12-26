@@ -77,3 +77,7 @@ The client saw dye colour on the scalp and forehead. All the coloured hair photo
 ## Change: the popup asks once (26 December 2026)
 
 At the client's request, the "Who is the haircut for?" popup no longer returns on every refresh. The answer, or a skip, is kept in the visitor's browser. The header button still changes it.
+
+## Change: smoother story on phones (26 December 2026)
+
+The story used to redraw the full screen on every scroll step. Each photo now sits in a leaning frame that slides (`--x`), and only the moving photos and light get their own layer (`data-show`), so the graphics chip moves them without redrawing. Measured on the same machine at 3x pixels: graphics work per frame 1.7 ms before, 0.3 ms after. The look is unchanged. The menu, booking sheet and photo viewer share `src/components/ui/sheet.tsx`.

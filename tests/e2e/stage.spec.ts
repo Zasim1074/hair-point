@@ -11,6 +11,8 @@ const chapters = [
 ] as const;
 
 const stage = (page: Page) => page.locator("#stage");
+/** How far the light has crossed for a chapter, 0 to 1. */
+const light = (page: Page, i: number) => stage(page).locator(".sweep").nth(i - 1).evaluate((el) => Number(el.style.getPropertyValue("--at")));
 const photo = (page: Page) => page.getByTestId("try-on");
 
 test("story: every chapter shows its own text and photo", async ({ page }) => {
@@ -25,8 +27,10 @@ test("story: every chapter shows its own text and photo", async ({ page }) => {
     await expect(img).toHaveAttribute("src", new RegExp(image));
     await expect.poll(() => img.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth)).toBeGreaterThan(300);
     // The light has crossed completely, so only this photo is showing.
-    if (i) expect(await stage(page).evaluate((el, i) => el.style.getPropertyValue(`--p${i}`), i)).toBe("1");
-    if (i < 5) expect(Number(await stage(page).evaluate((el, i) => el.style.getPropertyValue(`--p${i}`), i + 1))).toBeLessThan(0.05);
+    if (i) expect(await light(page, i)).toBe(1);
+    if (i < 5) expect(await light(page, i + 1)).toBeLessThan(0.05);
+    if (i) await expect(stage(page).locator(".layer").nth(i - 1)).toHaveCSS("visibility", "hidden");
+    await expect(img).toBeVisible();
   }
   expect(errors).toEqual([]);
 });
@@ -73,6 +77,7 @@ test("studio: colours follow the skin tone and the gender", async ({ page }) => 
   expect(await offered()).toHaveLength(7);
   await expect(studio.getByText(/^Suits/)).toHaveCount(0);
 
+  await page.evaluate(() => localStorage.clear());
   await open(page, "/", "Men");
   await toSection(page, "studio");
   expect(await offered()).toEqual(["Chestnut", "Espresso", "Ash brown"]);
@@ -143,5 +148,5 @@ test("reduced motion: photos switch without the light crossing", async ({ page }
   await expect(stage(page)).toHaveAttribute("data-shown", "5");
   await expect(stage(page).locator(".sweep").first()).toBeHidden();
   await page.evaluate(() => scrollBy({ top: -innerHeight * 0.45, behavior: "instant" }));
-  await expect.poll(() => stage(page).evaluate((el) => el.style.getPropertyValue("--p5"))).toMatch(/^[01]$/);
+  await expect.poll(async () => [0, 1].includes(await light(page, 5))).toBe(true);
 });

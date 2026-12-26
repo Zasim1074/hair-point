@@ -219,18 +219,43 @@
   #stage > .tube {
     --top: 84px;
   }
-  /* A photo shows between the light that brought it in and the light that takes it away. */
-  .layer {
-    --from: calc((1 - var(--in)) * var(--span) - var(--lean) - 30px);
-    --to: calc((1 - var(--out)) * var(--span) - var(--lean) - 30px);
+  /* A photo shows between the light that brought it in and the light that takes it away. The leaning
+     frame slides with the light (--x: 1 waiting, 0 on show, -1 gone) while the photo inside slides the
+     other way and so stands still. Only finished layers move, which the graphics chip does by itself. */
+  .layer,
+  .layer > div {
     position: absolute;
+    inset: 0 calc(-1 * var(--lean) - 30px);
+    transform: translateX(calc(var(--x) * 100%)) skewX(-11deg);
+  }
+  .layer {
+    overflow: hidden;
+  }
+  .layer > div {
     inset: 0;
-    clip-path: polygon(
-      calc(var(--from) + var(--lean)) 0,
-      calc(var(--to) + var(--lean)) 0,
-      calc(var(--to) - var(--lean)) 100%,
-      calc(var(--from) - var(--lean)) 100%
-    );
+    transform: skewX(11deg) translateX(calc(var(--x) * -100%));
+    will-change: transform;
+  }
+  .layer[data-show="moving"] {
+    will-change: transform;
+  }
+  /* The light is not near it, so nothing needs cutting off. */
+  .layer[data-show="still"] {
+    overflow: visible;
+    &,
+    & > div {
+      transform: none;
+    }
+  }
+  .layer[data-show="no"] {
+    visibility: hidden;
+    & > div {
+      will-change: auto;
+    }
+  }
+  .layer > div > div {
+    position: absolute;
+    inset: 0 calc(var(--lean) + 30px);
   }
   .layer img {
     position: absolute;

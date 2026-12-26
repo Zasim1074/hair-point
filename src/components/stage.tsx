@@ -50,9 +50,18 @@ export function Stage({ chapters }: { chapters: readonly Chapter[] }) {
       gsap.registerPlugin(ScrollTrigger);
       const calm = matchMedia("(prefers-reduced-motion: reduce)");
       const articles = gsap.utils.toArray<HTMLElement>("#story [data-chapter]"), enter: number[] = articles.map((_, i) => (i ? 0 : 1));
+      const lights = root.current!.querySelectorAll<HTMLElement>(".sweep"), layers = root.current!.querySelectorAll<HTMLElement>(".layer");
+      const crossed = (i: number) => (i >= articles.length ? 0 : !i ? 1 : calm.matches ? Math.round(enter[i]!) : sweep(enter[i]!));
+      /** Values go on the one element that uses them, so the browser never has to look at the rest of the stage. */
+      const paintLayer = (i: number) => {
+        const x = 1 - crossed(i) - crossed(i + 1);
+        layers[i]!.style.setProperty("--x", String(x));
+        // Only what moves gets its own layer. A photo that is gone, or not due yet, costs the phone nothing.
+        layers[i]!.dataset.show = enter[i] === 0 || enter[i + 1]! >= 1 ? "no" : x ? "moving" : "still";
+      };
       const paintText = (i: number) => {
         const opacity = textOpacity(enter, i);
-        gsap.set(articles[i]!.firstElementChild, { opacity, pointerEvents: opacity < 0.4 ? "none" : "auto" });
+        gsap.set(articles[i]!.firstElementChild, { opacity, pointerEvents: opacity < 0.4 ? "none" : "auto", willChange: opacity > 0 && opacity < 1 ? "opacity" : "auto" });
       };
       const context = gsap.context(() => {
         articles.forEach((trigger, i) => {
@@ -60,7 +69,11 @@ export function Stage({ chapters }: { chapters: readonly Chapter[] }) {
           const update = ({ progress }: { progress: number }) => {
             enter[i] = progress;
             if (progress > 0) setLoaded((n) => Math.max(n, i + 2));
-            root.current!.style.setProperty(`--p${i}`, String(calm.matches ? Math.round(progress) : sweep(progress)));
+            const at = crossed(i), light = lights[i - 1]!;
+            light.style.setProperty("--at", String(at));
+            light.style.willChange = at > 0 && at < 1 ? "translate" : "";
+            paintLayer(i - 1);
+            paintLayer(i);
             root.current!.dataset.shown = String(enter.findLastIndex((v) => v > 0.6));
             paintText(i - 1);
             paintText(i);
@@ -92,16 +105,16 @@ export function Stage({ chapters }: { chapters: readonly Chapter[] }) {
       {tubes.map(([left, drop, wide, wideDrop]) => (
         <i key={left} className="tube" style={{ "--left": left, "--drop": drop, "--wide": wide, "--wide-drop": wideDrop } as CSSProperties} />
       ))}
-      {chapters.map(({ image }, i) =>
-        i >= loaded ? null : (
-          <div key={image} className="layer" style={{ "--in": i ? `var(--p${i}, 0)` : 1, "--out": `var(--p${i + 1}, 0)` } as CSSProperties}>
-            <Image src={photo(`models/${image}`)} alt="" width={1554} height={1281} {...modelPhoto} preload={!i} fetchPriority={i ? "low" : "high"} />
+      {chapters.map(({ image }, i) => (
+        <div key={image} className="layer" data-show={i ? "no" : "still"} style={{ "--x": i ? 1 : 0 } as CSSProperties}>
+          <div>
+            <div>{i < loaded && <Image src={photo(`models/${image}`)} alt="" width={1554} height={1281} {...modelPhoto} preload={!i} fetchPriority={i ? "low" : "high"} />}</div>
           </div>
-        ),
-      )}
+        </div>
+      ))}
       <div className="scrim" />
-      {chapters.slice(1).map(({ image }, i) => (
-        <div key={image} className="sweep" style={{ "--at": `var(--p${i + 1}, 0)` } as CSSProperties}>
+      {chapters.slice(1).map(({ image }) => (
+        <div key={image} className="sweep" style={{ "--at": 0 } as CSSProperties}>
           <i className="tube" />
         </div>
       ))}
