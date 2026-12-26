@@ -85,3 +85,7 @@ The story used to redraw the full screen on every scroll step. Each photo now si
 ## Change: tools at work in the studio (26 December 2026)
 
 Picking a new hairstyle brings in the scissors with a comb, or with a clipper for the men's cuts. They start at the crown and follow the hair on show down to its ends (`hair` in `try-on.tsx`; a new style needs its line there), with cut strands falling. They work for about 2 seconds, or until the new photo has loaded, then leave as the light brings in the cut. A new colour, or going between the woman and the man, only uses the light. Visitors who ask for less motion see no tools. The old design in `reference/` has done its job and is removed; it stays in the git history.
+
+## Change: the model has the chosen skin tone (26 December 2026)
+
+Fair and Dusky used to change only the suggested hair colours. Now the model changes too: every studio photo has a `-fair` and a `-dusky` file beside the original, which is Wheatish and is also used for All. They are made from the originals by changing the lightness and warmth of the skin only (face, neck, arms), never the hair. Every new hairstyle or colour needs both files.

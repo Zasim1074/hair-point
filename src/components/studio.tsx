@@ -80,7 +80,7 @@ export function Studio() {
       </header>
 
       {/* A new audience starts fresh, instead of sweeping from a woman to a man. */}
-      <TryOn key={audience ?? "all"} look={look}>
+      <TryOn key={audience ?? "all"} look={look} tone={tone}>
         <p className="pointer-events-none absolute inset-x-0 bottom-0 bg-linear-to-t from-ink/90 to-transparent px-gutter pt-16 pb-3 landscape-stage:px-8 landscape-stage:pb-6">
           <span className="block font-display text-[clamp(24px,3vw,40px)] leading-tight">{shades[look.shade].name}</span>
           <span className="text-[14px]">

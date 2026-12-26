@@ -60,7 +60,7 @@ test("studio: every style and colour has its own photo", async ({ page, request 
     ["crop side slick tousled", "black espresso chestnut ash burgundy"],
   ] as const)
     for (const style of styles.split(" "))
-      for (const shade of shades.split(" ")) expect((await request.head(`/images/models/studio-${style}-${shade}.webp`)).status()).toBe(200);
+      for (const shade of shades.split(" ")) for (const skin of ["", "-fair", "-dusky"]) expect((await request.head(`/images/models/studio-${style}-${shade}${skin}.webp`)).status()).toBe(200);
 });
 
 test("studio: colours follow the skin tone and the gender", async ({ page }) => {
@@ -73,7 +73,13 @@ test("studio: colours follow the skin tone and the gender", async ({ page }) => 
   await pick("Fair");
   expect(await offered()).toEqual(["Honey", "Copper", "Ash brown", "Chocolate"]);
   await expect(photo(page)).toHaveAttribute("data-look", "waves-honey");
+  // The model has the chosen skin tone too.
+  await expect(photo(page)).toHaveAttribute("data-photo", "waves-honey-fair");
+  await pick("Dusky");
+  await expect(photo(page)).toHaveAttribute("data-photo", /-dusky$/);
+  await expect(photo(page).getByRole("img", { name: /^The model/ })).toHaveAttribute("src", /-dusky\.webp/);
   await pick("All");
+  await expect(photo(page)).toHaveAttribute("data-photo", /^waves-[a-z]+$/);
   expect(await offered()).toHaveLength(7);
   await expect(studio.getByText(/^Suits/)).toHaveCount(0);
 

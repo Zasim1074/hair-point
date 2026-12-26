@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { photo } from "@/config/photos";
-import { isMenStyle, shades, studioLookId, styleNames, type ShadeId, type StudioLook, type StyleId } from "@/content/studio";
+import { isMenStyle, shades, studioLookId, styleNames, type ShadeId, type StudioLook, type StyleId, type ToneId } from "@/content/studio";
 
 const fit = { fill: true, quality: 80, sizes: "(min-aspect-ratio: 1/1) 50vw, 100vw", className: "object-cover object-[50%_22%]" } as const;
 
@@ -55,8 +55,9 @@ function Tools({ state, man, style, colour }: { state: "idle" | "work" | "done";
 }
 
 /** The model with the chosen hair. Dragging the light across shows the hair before. */
-export function TryOn({ look, children }: { look: StudioLook; children?: React.ReactNode }) {
-  const id = studioLookId(look), man = isMenStyle(look.style);
+export function TryOn({ look, tone, children }: { look: StudioLook; tone: ToneId | null; children?: React.ReactNode }) {
+  // The photos were taken with wheatish skin. The other two tones have their own files.
+  const skin = tone && tone !== "wheatish" ? `-${tone}` : "", id = studioLookId(look) + skin, man = isMenStyle(look.style);
   const [at, setAt] = useState(6), [shown, setShown] = useState([id, id] as const);
   const [loaded, setLoaded] = useState(id), started = useRef(0);
   const [last, current] = shown, name = `${styleNames[look.style]}, ${shades[look.shade].name.toLowerCase()}`;
@@ -76,8 +77,8 @@ export function TryOn({ look, children }: { look: StudioLook; children?: React.R
   }, [loaded, id, current, newCut]);
 
   return (
-    <div className="try-on" style={{ "--at": at / 100 } as CSSProperties} data-look={current} data-testid="try-on">
-      <Image {...fit} src={src(man ? "man" : "woman")} alt="" />
+    <div className="try-on" style={{ "--at": at / 100 } as CSSProperties} data-look={current.split("-", 2).join("-")} data-photo={current} data-testid="try-on">
+      <Image {...fit} src={src((man ? "man" : "woman") + skin)} alt="" />
       <div className="after">
         {before !== id && <Image {...fit} key={before} src={src(before)} alt="" />}
         {/* Stays hidden until it has loaded, then the light brings it in over the last look. */}
