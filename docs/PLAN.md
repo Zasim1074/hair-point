@@ -62,10 +62,14 @@ At the client's request, the header slides away while scrolling down and returns
 
 ## Change: real haircuts (26 December 2026)
 
-- Each style in the story and the studio is now its own haircut on the same four models, made with `docs/HAIR_PROMPTS.md`. Skin seen through the hair (partings, fades) keeps its own colour in every shade.
+- Each style in the story and the studio is now its own haircut on the same four models, made with `docs/HAIR_PROMPTS.md`.
 - The 12 originals are in `public/models/haircuts/`. They are not in git, so back them up with the four model photos.
 - The share picture and `docs/screens/` show the current site.
 
 ## Change: days in one row, quiet days in green (26 December 2026)
 
 At the client's request, the booking form shows the days in one row: a week fills it on laptops, the rest are a scroll or a tap on "Later dates" away. A green dot marks the weekdays that usually have the most free slots. The site has no live calendar, so these come from `freeDays` in `src/config/salon.ts` and are labelled as a sample until the salon confirms them.
+
+## Change: clean hair colours (26 December 2026)
+
+The client saw dye colour on the scalp and forehead. All the coloured hair photos were made again as image edits (prompt in `docs/HAIR_PROMPTS.md`) in place of our own colouring script, so the skin stays natural in every shade. Six of them (ash brown on the long, lob and bun looks, burgundy on the three men's looks) were shifted from another shade of the same clean photo because the image tool's limit ran out. Full-size copies are in `public/models/colours/`, not in git.

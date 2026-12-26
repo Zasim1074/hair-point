@@ -20,3 +20,26 @@ The end of every prompt:
 | `male 1.png` | `m1-slick.png` | Edit this photo. Change ONLY the hair: medium-short hair swept straight back from the forehead with volume, neat tapered sides, natural dark brown, slight shine. |
 | `male 2.png` | `m2-side.png` | Edit this photo. Change ONLY the hair: a classic gentleman's side part: neat short hair combed over with a clean parting line and a low taper at the sides, natural dark brown, slight shine. |
 | `male 2.png` | `m2-slick.png` | Edit this photo. Change ONLY the hair: medium-short hair swept straight back from the forehead with volume, neat tapered sides, natural dark brown, slight shine. |
+
+## Hair colours
+
+Every shade in the studio and the scroll story is one image edit of the haircut photo, so the dye sits only on the hair and the scalp, forehead and fade keep their own skin colour. Do not tint the photos with a filter or a script: it stains the skin along the hairline.
+
+```text
+EDIT the attached photo (an AI-generated adult model). Change ONLY the COLOUR of the hair on the head, to: [COLOUR].
+It must look like a real, professional salon colour photographed in this room: every strand dyed from root to tip, with natural depth, shine and slightly darker roots.
+Very important: the dye is only on the hair. The scalp in the parting, the forehead, the temples, the hairline, the ears, the neck, and any shaved or faded skin keep their exact natural skin colour, with no tint, stain, smudge, halo or coloured edge. Keep the fine baby hairs at the hairline crisp and natural. Eyebrows, eyelashes and any beard stay their natural dark colour. Flowers in the hair stay white.
+Keep everything else identical: same haircut, same strands, parting, length and shape, same person, same face, expression, skin, eyes, clothes, jewellery, pose, camera framing, head size and position, background and lighting. Photorealistic, no text. Portrait 3:4, the same framing as the source.
+```
+
+| Shade | [COLOUR] |
+| --- | --- |
+| black | natural soft black, the natural hair colour of most Indians (mid-tone about #1c1716), with gentle natural shine, not blue-black and not flat |
+| chocolate | rich, deep chocolate brown with soft warm brown highlights (mid-tone about #5a3524) |
+| mahogany | deep mahogany, a dark reddish brown (mid-tone about #6b2a20), clearly brown first and red second |
+| burgundy | deep burgundy wine red (mid-tone about #6a1a2c), rich and dark, not pink or neon |
+| copper | warm natural copper (mid-tone about #a5522a), like a real salon copper, not neon orange |
+| honey | warm honey golden brown (mid-tone about #a5753f), a dark honey blonde that suits Indian skin, not yellow or platinum |
+| ash | ash brown, a neutral, slightly cool medium brown (mid-tone about #6b5646), clearly brown and not grey |
+| espresso | espresso, a very dark warm brown (mid-tone about #38241b), just lighter than black |
+| chestnut | warm medium chestnut brown (mid-tone about #7d4a2c) |
