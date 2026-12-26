@@ -24,8 +24,10 @@ import { CopyIcon } from "./ui/icons";
 /** Pick a cut and a colour and see it on the model. */
 export function Studio() {
   const section = useRef<HTMLElement>(null), styleRow = useRef<HTMLDivElement>(null);
-  const { audience } = useAudience(), styles = stylesFor(audience);
+  const { audience } = useAudience();
   const [picked, setLook] = useState<StudioLook>(defaultStudioLook), [notice, setNotice] = useState("");
+  // The Unisex row is a short mix. A shared look that is not in it, such as a side part, joins at the end.
+  const styles = audience ? stylesFor(audience) : [...new Set([...stylesFor(null), picked.style])];
 
   const [tone, setTone] = useState<ToneId | null>("wheatish");
   // A style or shade that is not on offer for this visitor gives way to the first one that is.

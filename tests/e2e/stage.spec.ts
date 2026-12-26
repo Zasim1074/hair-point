@@ -104,6 +104,13 @@ test("studio: the light compares with the hair before, by drag and by keyboard",
   await expect(light).toHaveValue(String(value + 1));
 });
 
+test("a shared men's look opens as that look for a visitor who skips the popup", async ({ page }) => {
+  await open(page, "/?look=side-burgundy");
+  const studio = page.locator("#studio");
+  await expect(studio.getByRole("button", { name: "Side part" })).toHaveAttribute("aria-pressed", "true");
+  await expect(studio.getByRole("link", { name: "Ask for this look" })).toHaveAttribute("href", /look=side-burgundy/);
+});
+
 test("studio: a shared link restores the look", async ({ page, context }) => {
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
   await open(page, "/?look=lob-honey");
