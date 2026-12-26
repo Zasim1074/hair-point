@@ -17,8 +17,6 @@ function startAtTop() {
   if (visit?.type !== "reload") return;
   history.scrollRestoration = "manual";
   toTop();
-  // A browser may still put back the old place while the page finishes loading.
-  addEventListener("load", () => document.querySelector(".audience[open]") && toTop(), { once: true });
 }
 const toTop = () => scrollTo({ top: 0, behavior: "instant" });
 function closed() {
@@ -59,6 +57,7 @@ export function AudienceDialog() {
       onClose={closed}
       // The content fills the dialog, so a click on the dialog itself is a click outside.
       onClick={(e) => e.target === e.currentTarget && e.currentTarget.close()}
+      data-answered={answered}
       className="audience on-light"
     >
       <div className="px-[clamp(18px,5vw,32px)] pt-[clamp(14px,min(5vw,4svh),32px)] pb-2">

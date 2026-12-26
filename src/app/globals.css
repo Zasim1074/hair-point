@@ -30,7 +30,8 @@
     -webkit-text-size-adjust: 100%;
   }
   @media (prefers-reduced-motion: no-preference) {
-    html {
+    /* Only once the popup is answered. Before that, a refresh would glide back to the old place and stop half way. */
+    html:has(.audience[data-answered="true"]) {
       scroll-behavior: smooth;
     }
   }

@@ -1,12 +1,12 @@
 import type { NextConfig } from "next";
-import { photoVersion } from "./src/config/photos";
 
 const config: NextConfig = {
   poweredByHeader: false,
   images: {
     qualities: [70, 80],
     formats: ["image/webp"],
-    localPatterns: ["", photoVersion].map((search) => ({ pathname: "/images/**", search })),
+    // Any version is allowed: a running dev server reads this file only once.
+    localPatterns: [{ pathname: "/images/**" }],
   },
   async headers() {
     return [
