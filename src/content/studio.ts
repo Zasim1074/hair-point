@@ -19,13 +19,16 @@ export const styleNames: Record<StyleId, string> = {
   tousled: "Tousled waves",
 };
 
-/** What the model is dressed for. Only styles whose photos show that outfit. */
-export const occasions: Partial<Record<StyleId, string>> = {
+/** What the model is dressed for in the photos. */
+export const occasions: Record<StyleId, string> = {
   long: "For festivals",
   lob: "For the office",
   waves: "For a casual day",
+  crop: "For the weekend",
   bun: "For the wedding",
   side: "For the office",
+  slick: "For the wedding",
+  tousled: "For festivals",
 };
 
 /** Button colours are a little brighter than the hair, so the dark shades stay readable. */
