@@ -81,3 +81,7 @@ At the client's request, the "Who is the haircut for?" popup no longer returns o
 ## Change: smoother story on phones (26 December 2026)
 
 The story used to redraw the full screen on every scroll step. Each photo now sits in a leaning frame that slides (`--x`), and only the moving photos and light get their own layer (`data-show`), so the graphics chip moves them without redrawing. Measured on the same machine at 3x pixels: graphics work per frame 1.7 ms before, 0.3 ms after. The look is unchanged. The menu, booking sheet and photo viewer share `src/components/ui/sheet.tsx`.
+
+## Change: tools at work in the studio (26 December 2026)
+
+Picking a new hairstyle brings in the scissors with a comb, or with a clipper for the men's cuts. They work for at least 1.3 seconds, or until the new photo has loaded, then leave as the light brings in the cut. A new colour only uses the light. Visitors who ask for less motion see no tools. The old design in `reference/` has done its job and is removed; it stays in the git history.

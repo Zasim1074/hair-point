@@ -94,6 +94,22 @@ test("studio: tapping quickly ends on the last look", async ({ page }) => {
   await expect(photo(page).getByRole("img", { name: "Soft waves, chocolate" })).toBeVisible();
 });
 
+test("studio: the tools work on a new cut, not on a new colour, and then leave", async ({ page }) => {
+  await open(page);
+  await toSection(page, "studio");
+  const tools = page.locator("[data-tools]"), pick = (name: string) => page.locator("#studio").getByRole("button", { name }).click();
+  await pick("Mahogany");
+  await expect(photo(page)).toHaveAttribute("data-look", "waves-mahogany");
+  await expect(tools).toHaveAttribute("data-tools", "idle");
+  await pick("Blunt lob");
+  await expect(tools).toHaveAttribute("data-tools", "work");
+  // The old cut stays up while they work.
+  await expect(photo(page)).toHaveAttribute("data-look", "waves-mahogany");
+  await expect(photo(page)).toHaveAttribute("data-look", "lob-mahogany");
+  await expect(tools).toHaveAttribute("data-tools", "idle");
+  await expect(tools).toBeHidden();
+});
+
 test("studio: the light compares with the hair before, by drag and by keyboard", async ({ page }) => {
   await open(page);
   await toSection(page, "studio");

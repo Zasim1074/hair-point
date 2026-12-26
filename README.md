@@ -39,7 +39,6 @@ npm run build && npm run test:e2e   # browser tests against the production build
 | `src/components/try-on.tsx` | The studio photo with the before and after light |
 | `public/images/models/` | Story cutouts, and one studio photo per style and colour |
 | `src/lib/booking/` | Validation, India time, message text, `BookingProvider` |
-| `reference/` | The approved design. Not part of the site |
 
 ## The theme
 
