@@ -65,3 +65,7 @@ At the client's request, the header slides away while scrolling down and returns
 - Each style in the story and the studio is now its own haircut on the same four models, made with `docs/HAIR_PROMPTS.md`. Skin seen through the hair (partings, fades) keeps its own colour in every shade.
 - The 12 originals are in `public/models/haircuts/`. They are not in git, so back them up with the four model photos.
 - The share picture and `docs/screens/` show the current site.
+
+## Change: days in one row, quiet days in green (26 December 2026)
+
+At the client's request, the booking form shows the days in one row: a week fills it on laptops, the rest are a scroll or a tap on "Later dates" away. A green dot marks the weekdays that usually have the most free slots. The site has no live calendar, so these come from `freeDays` in `src/config/salon.ts` and are labelled as a sample until the salon confirms them.

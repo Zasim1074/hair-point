@@ -11,6 +11,7 @@ Everything here goes into two places: `src/config/salon.ts` and the files in `sr
 | Original HP logo file (SVG, AI or PDF) | Redrawn by us from the Google cover photo | Paths in `src/components/ui/hp-mark.tsx`, and the icons in `public/brand/` |
 | Is the charcoal wall with the gold HP sign the current interior? | Assumed from the Google cover photo | Colours at the top of `src/app/globals.css` |
 | Opening hours, and any weekly off | 9 AM to 11 PM every day, assumed | `hours` in `salon.ts`, then `confirmed: true` to remove the note |
+| Days that usually have the most free slots | Monday to Wednesday, a sample. Marked green in the booking form | `freeDays` in `salon.ts`, then `confirmed: true` to remove the note |
 | Service list | Sample of six | `content/services.ts`, then `servicesConfirmed = true` |
 | Children’s haircuts are offered, and from what age | Shown as available, without details | `children` in `content/services.ts` |
 | Prices | "Ask the price" on every row | `price` in `content/services.ts`, for example `"From ₹500"` |

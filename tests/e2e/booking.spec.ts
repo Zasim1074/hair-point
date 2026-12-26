@@ -45,6 +45,46 @@ test("validation, message and demo mode", async ({ page, context }) => {
   expect(errors).toEqual([]);
 });
 
+test("days: one row, a week in view on wide screens, the picked day is never out of sight", async ({ page, isMobile }) => {
+  await open(page);
+  await toSection(page, "book");
+  const group = page.locator("#book").getByRole("group", { name: "Which day?" }), days = group.locator("label"), last = days.last();
+  await expect(days).toHaveCount(10);
+  expect(new Set(await days.evaluateAll((all) => all.map((el) => Math.round(el.getBoundingClientRect().top)))).size).toBe(1);
+  await expect(last).not.toBeInViewport();
+  // Saturday 26 December to Monday 4 January: the green days are Monday to Wednesday.
+  expect(await group.getByRole("radio", { name: /more free slots/ }).evaluateAll((all) => all.map((el) => (el as HTMLInputElement).value))).toEqual(["2026-12-28", "2026-12-29", "2026-12-30", "2027-01-04"]);
+  if (!isMobile) {
+    const inView = () => group.evaluate((el) => {
+      const row = el.querySelector("label")!.parentElement!.getBoundingClientRect();
+      return [...el.querySelectorAll("label")].filter((d) => d.getBoundingClientRect().left >= row.left && d.getBoundingClientRect().right <= row.right + 1).length;
+    });
+    expect(await inView()).toBe(7);
+    await group.getByRole("button", { name: "Later dates" }).click();
+    await expect(last).toBeInViewport({ ratio: 1 });
+    await group.getByRole("button", { name: "This week" }).click();
+    await expect(days.first()).toBeInViewport({ ratio: 1 });
+  }
+  await last.getByRole("radio").check({ force: true });
+  await page.locator("#visit").getByRole("link", { name: "Book a chair" }).click();
+  await expect(sheet(page).getByRole("group", { name: "Which day?" }).locator("label").last()).toBeInViewport({ ratio: 1 });
+});
+
+test("days: a day that passes while the page is open goes away, picked or not", async ({ page }) => {
+  await page.clock.setFixedTime(new Date("2026-12-26T16:00:00Z")); // 9:30 PM in Delhi
+  await open(page);
+  await toSection(page, "book");
+  const form = page.locator("#book"), message = form.getByTestId("booking-message");
+  await form.getByRole("radio", { name: "10 PM", exact: true }).check({ force: true });
+  await expect(message).toContainText("Day: Saturday, 26 December");
+  await page.clock.setFixedTime(new Date("2026-12-26T18:35:00Z")); // five past midnight
+  await form.getByLabel("Your name").fill("Asha");
+  await expect(form.getByRole("radio", { name: /26 Dec/ })).toHaveCount(0);
+  await expect(form.getByRole("radio", { name: /Today\s*27 Dec/ })).toBeChecked();
+  await expect(form.getByRole("radio", { name: "10 PM", exact: true })).not.toBeChecked();
+  await expect(message).toContainText("Day: Sunday, 27 December");
+});
+
 test("closing the sheet keeps the draft and returns focus", async ({ page }) => {
   await open(page);
   await toSection(page, "visit");

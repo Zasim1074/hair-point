@@ -35,7 +35,7 @@ export function indianMobile(input: string): string | null {
 export type BookingField = "date" | "hour" | "name" | "phone";
 export type BookingErrors = Partial<Record<BookingField, string>>;
 
-export function validate(draft: BookingDraft, now: number): BookingErrors {
+export function validate(draft: BookingDraft, now = Date.now()): BookingErrors {
   const errors: BookingErrors = {}, hours = draft.date ? openHours(draft.date, now) : [];
   if (!draft.date) errors.date = "Choose a day for your visit.";
   else if (!hours.length) errors.date = "That day has passed. Choose another one.";

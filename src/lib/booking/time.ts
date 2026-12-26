@@ -26,6 +26,15 @@ export function bookableDates(now: number): string[] {
   return Array.from({ length: salon.bookingDays }, (_, i) => isoDate(india(now + i * DAY))).filter((d) => openHours(d, now).length);
 }
 
+/**
+ * A day that usually has plenty of room, with most of its hours still to come.
+ * shortcut: the owner's list of weekdays, not real bookings. Needs a live calendar to know those.
+ */
+export function mostlyFree(date: string, now: number) {
+  const { open, close } = salon.hours, weekday = new Date(`${date}T00:00:00Z`).getUTCDay();
+  return (salon.freeDays.weekdays as readonly number[]).includes(weekday) && openHours(date, now).length > (close - open) / 2;
+}
+
 export function dayLabel(date: string, now: number) {
   if (date === today(now)) return "Today";
   if (date === today(now + DAY)) return "Tomorrow";

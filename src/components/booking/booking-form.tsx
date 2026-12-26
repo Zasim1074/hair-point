@@ -1,7 +1,7 @@
 "use client";
 
-import { useId, useRef, useState } from "react";
-import { ChevronDownIcon } from "@/components/ui/icons";
+import { useEffect, useId, useRef, useState } from "react";
+import { ChevronDownIcon, ChevronLeftIcon, ChevronRightIcon } from "@/components/ui/icons";
 import { salon } from "@/config/salon";
 import { looks } from "@/content/looks";
 import { services } from "@/content/services";
@@ -9,7 +9,7 @@ import { lookName } from "@/content/studio";
 import { bookingProvider, type BookingResult } from "@/lib/booking/provider";
 import { bookingMessage, LIMITS, validate, type BookingDraft, type BookingErrors } from "@/lib/booking/request";
 import { updateDraft, useDraft, useNow } from "@/lib/booking/store";
-import { bookableDates, dayLabel, hourLabel, openHours, shortDate } from "@/lib/booking/time";
+import { bookableDates, dayLabel, hourLabel, mostlyFree, openHours, shortDate } from "@/lib/booking/time";
 import { PhonePreview } from "./phone-preview";
 
 const field = "w-full min-h-[54px] rounded-sm border-[1.5px] border-jasmine/45 bg-well px-4 pt-[14px] pb-[11px] text-[17px] placeholder:text-jasmine/70 aria-[invalid=true]:border-gold";
@@ -32,11 +32,19 @@ export function BookingForm({ stacked = false }: { stacked?: boolean }) {
   const [result, setResult] = useState<BookingResult["status"] | null>(null);
 
   const dates = now ? bookableDates(now) : [];
-  // Until a day is picked, show today's times so the form is never half empty.
-  const date = draft.date || dates[0] || "", hours = now && date ? openHours(date, now) : [];
-  const effective: BookingDraft = { ...draft, date };
+  // Until a day is picked, or once the picked one has passed, show today's times so the form is never half empty.
+  const kept = dates.includes(draft.date), date = kept ? draft.date : (dates[0] ?? ""), hours = now && date ? openHours(date, now) : [];
+  const effective: BookingDraft = { ...draft, date, hour: kept ? draft.hour : null };
   const errors: BookingErrors = checked && now ? validate(effective, now) : {};
   const message = bookingMessage(effective);
+
+  const days = useRef<HTMLDivElement>(null), ready = dates.length > 0;
+  const [later, setLater] = useState(false);
+  // A day picked earlier, here or in the other form, may be past the first week. Bring it into view.
+  useEffect(() => {
+    const row = days.current!, picked = row.querySelector("label:has(:checked)")?.getBoundingClientRect(), box = row.getBoundingClientRect();
+    if (picked) row.scrollTo({ left: picked.left - box.left - (box.width - picked.width) / 2, behavior: "instant" });
+  }, [ready]);
 
   const change = (next: Partial<BookingDraft>) => {
     updateDraft(next);
@@ -44,13 +52,13 @@ export function BookingForm({ stacked = false }: { stacked?: boolean }) {
     setResult(null);
   };
   const pickDate = (next: string) =>
-    change({ date: next, hour: draft.hour !== null && now && openHours(next, now).includes(draft.hour) ? draft.hour : null });
+    change({ date: next, hour: effective.hour !== null && now && openHours(next, now).includes(effective.hour) ? effective.hour : null });
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
     setChecked(true);
     // Check against the clock right now: the form may have been open for a while.
-    const [first] = Object.keys(validate(effective, Date.now()));
+    const [first] = Object.keys(validate(effective));
     if (first) {
       setNotice("Fill in the highlighted details first.");
       const target = form.current?.querySelector<HTMLElement>(`[data-field="${first}"]`);
@@ -77,7 +85,7 @@ export function BookingForm({ stacked = false }: { stacked?: boolean }) {
   }
 
   const customLook = draft.look && !looks.some((l) => l.id === draft.look) ? draft.look : null;
-  const rail = "no-scrollbar -mx-5 flex gap-2 overflow-x-auto px-5 py-1 min-[900px]:mx-0 min-[900px]:flex-wrap min-[900px]:px-0";
+  const row = "no-scrollbar -mx-5 flex gap-2 overflow-x-auto overflow-y-hidden px-5 py-1";
 
   return (
     <form ref={form} onSubmit={submit} noValidate className={stacked ? "grid gap-9" : "grid gap-11 min-[900px]:grid-cols-[7fr_5fr] min-[900px]:grid-rows-[auto_1fr] min-[900px]:gap-x-[6vw] min-[900px]:gap-y-9"}>
@@ -119,11 +127,26 @@ export function BookingForm({ stacked = false }: { stacked?: boolean }) {
           </div>
         </div>
 
-        <fieldset className="min-w-0" aria-describedby={`${id}-date-problem`}>
+        <fieldset className="relative min-w-0" aria-describedby={`${id}-date-problem`}>
           <legend className={legend}>Which day?</legend>
-          <div className={`${rail} min-h-[62px]`}>
+          {/* Fingers swipe the row. A mouse needs a button. A fieldset's box starts under its legend, so this sits beside the legend. */}
+          <button
+            type="button"
+            onClick={() => days.current!.scrollTo({ left: later ? 0 : days.current!.scrollWidth })}
+            className="absolute right-0 bottom-full hidden min-h-11 items-center gap-1 pt-0.5 text-[15px] font-medium hover:underline hover:underline-offset-[5px] min-[900px]:flex"
+          >
+            {later && <ChevronLeftIcon width={18} height={18} />}
+            {later ? "This week" : "Later dates"}
+            {!later && <ChevronRightIcon width={18} height={18} />}
+          </button>
+          {/* One row: seven days fill it where there is room, the rest are a scroll away. */}
+          <div
+            ref={days}
+            onScroll={(e) => setLater(e.currentTarget.scrollLeft > 8)}
+            className={`${row} min-h-[62px] motion-safe:scroll-smooth min-[900px]:-mx-2 min-[900px]:-my-1 min-[900px]:px-2 min-[900px]:py-2`}
+          >
             {dates.map((d, i) => (
-              <label key={d} className="chip relative min-w-[78px] flex-col !px-4 pt-2 pb-1 leading-tight">
+              <label key={d} className="chip relative min-w-[78px] flex-col !px-4 pt-2 pb-1 leading-tight min-[900px]:min-w-[86px] min-[900px]:basis-[calc((100%-48px)/7)] min-[900px]:!px-1">
                 <input
                   type="radio"
                   name={`${id}-date`}
@@ -131,26 +154,37 @@ export function BookingForm({ stacked = false }: { stacked?: boolean }) {
                   checked={date === d}
                   onChange={() => pickDate(d)}
                   data-field={i === 0 ? "date" : undefined}
-                  className="absolute inset-0 cursor-pointer opacity-0"
+                  className="peer absolute inset-0 cursor-pointer opacity-0"
                 />
                 <span className="text-[14px] font-normal">{dayLabel(d, now!)}</span>
                 {shortDate(d)}
+                {mostlyFree(d, now!) && (
+                  <i className="absolute top-1.5 right-1.5 size-2 rounded-full bg-whatsapp not-italic peer-checked:bg-[#157a3c]">
+                    <span className="sr-only">, usually more free slots</span>
+                  </i>
+                )}
               </label>
             ))}
           </div>
+          {dates.some((d) => mostlyFree(d, now!)) && (
+            <p className="mt-2 text-[14px] opacity-85">
+              <i className="mr-2 inline-block size-2 rounded-full bg-whatsapp" />
+              Usually more free slots{!salon.freeDays.confirmed && " (sample days)"}
+            </p>
+          )}
           <Problem id={`${id}-date-problem`}>{errors.date}</Problem>
         </fieldset>
 
         <fieldset className="min-w-0" aria-describedby={`${id}-hour-problem`}>
           <legend className={legend}>What time?</legend>
-          <div className={`${rail} min-h-[54px]`}>
+          <div className={`${row} min-h-[54px] min-[900px]:mx-0 min-[900px]:flex-wrap min-[900px]:px-0`}>
             {hours.map((h, i) => (
               <label key={h} className="chip relative">
                 <input
                   type="radio"
                   name={`${id}-hour`}
                   value={h}
-                  checked={draft.hour === h}
+                  checked={effective.hour === h}
                   onChange={() => change({ hour: h, date })}
                   data-field={i === 0 ? "hour" : undefined}
                   className="absolute inset-0 cursor-pointer opacity-0"

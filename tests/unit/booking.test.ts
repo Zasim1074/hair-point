@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import { whatsAppProvider } from "@/lib/booking/provider";
 import { bookingMessage, emptyDraft, indianMobile, readDraft, validate, type BookingDraft } from "@/lib/booking/request";
-import { bookableDates, dayLabel, longDate, openHours, today } from "@/lib/booking/time";
+import { bookableDates, dayLabel, longDate, mostlyFree, openHours, today } from "@/lib/booking/time";
 
 // 26 December 2026, 2:10 PM in Delhi.
 const now = Date.parse("2026-12-26T08:40:00Z");
@@ -19,6 +19,12 @@ describe("India time", () => {
     expect(openHours("2026-12-26", now)[0]).toBe(15);
     expect(openHours("2026-12-27", now)).toEqual([9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22]);
     expect(openHours("2026-12-25", now)).toEqual([]);
+  });
+  it("marks the quiet weekdays, but not today once most of it has gone", () => {
+    expect(mostlyFree("2026-12-28", now)).toBe(true); // Monday
+    expect(mostlyFree("2026-12-27", now)).toBe(false); // Sunday
+    expect(mostlyFree("2026-12-28", Date.parse("2026-12-28T04:30:00Z"))).toBe(true); // 10 AM that Monday
+    expect(mostlyFree("2026-12-28", Date.parse("2026-12-28T12:30:00Z"))).toBe(false); // 6 PM
   });
   it("drops today after the last slot", () => {
     const late = Date.parse("2026-12-26T16:45:00Z"); // 10:15 PM

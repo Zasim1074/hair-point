@@ -31,6 +31,8 @@ export const salon = {
   hours: { open: 9, close: 23, label: "9 AM to 11 PM", confirmed: false },
   /** Days ahead shown in the booking form, today included. */
   bookingDays: 10,
+  /** Weekdays that usually have the most free slots, marked green in the booking form. 0 is Sunday. A sample until the owner confirms it. */
+  freeDays: { weekdays: [1, 2, 3], confirmed: false },
 
   links: {
     instagram: "https://www.instagram.com/hair_point_kamla_nagar/",
