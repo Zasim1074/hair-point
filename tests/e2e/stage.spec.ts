@@ -53,7 +53,7 @@ test("studio: every style and colour has its own photo", async ({ page, request 
   await expect(studio.getByRole("link", { name: "Ask for this look" })).toHaveAttribute("href", /look=bun-black/);
   for (const [styles, shades] of [
     ["long lob waves bun", "black chocolate mahogany burgundy copper honey ash"],
-    ["crop side slick", "black espresso chestnut ash burgundy"],
+    ["crop side slick tousled", "black espresso chestnut ash burgundy"],
   ] as const)
     for (const style of styles.split(" "))
       for (const shade of shades.split(" ")) expect((await request.head(`/images/models/studio-${style}-${shade}.webp`)).status()).toBe(200);
