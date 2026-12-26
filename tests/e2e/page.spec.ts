@@ -177,12 +177,14 @@ test("phone, directions, reviews and Instagram links", async ({ page }) => {
   await expect(page.getByRole("link", { name: "Read the Google reviews" })).toHaveAttribute("href", /google\.com/);
 });
 
-test("the last screen: address, questions and links together, one question open at a time", async ({ page, isMobile }) => {
+test("the last screen: address, questions and the concept note together, one question open at a time", async ({ page, isMobile }) => {
   await open(page);
   const visit = page.locator("#visit");
   await visit.getByText("How much will it cost?").click();
   await expect(visit.getByText(/ask for the price before you start/)).toBeVisible();
   await expect(visit.getByText(/It is a request until the salon replies/)).toBeHidden();
+  await expect(visit.getByText(/^Design concept for HP Hair Point/)).toBeVisible();
+  await expect(page.getByRole("contentinfo")).toHaveCount(0);
   if (isMobile) return;
   for (const [width, height] of [[1366, 768], [1440, 900], [1920, 1080]] as const) {
     await page.setViewportSize({ width, height });

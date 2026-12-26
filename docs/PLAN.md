@@ -53,7 +53,7 @@ At the client's request:
 
 At the client's request:
 
-- Visit, the questions and the footer links are one screen on the salon's wall. `/book`, `/privacy` and the 404 page keep the full footer.
+- Visit and the questions are one screen on the salon's wall, and the home page ends there. The row of footer links was removed later the same day, at the client's request. `/book`, `/privacy` and the 404 page keep the full footer.
 - The studio suggests hair colours by skin tone (fair, wheatish, dusky) and by gender. New shades: mahogany, ash brown, espresso, chestnut. The research is in `docs/HAIR_COLOURS.md`.
 
 ## Change: the header hides on the way down (26 December 2026)

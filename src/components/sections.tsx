@@ -107,7 +107,7 @@ export function Rating() {
 
 export function Booking() {
   return (
-    <section id="book" data-bar="hide" className="relative z-[2] bg-panel px-gutter py-section">
+    <section id="book" data-bar="hide" className="relative z-[2] bg-panel px-gutter pt-section pb-10 min-[900px]:pb-14">
       <div className={wrap}>
         <h2 className="headline">Your chair, your time.</h2>
         <p className="mt-4 mb-11 max-w-[46ch] text-[18px]">
@@ -119,15 +119,15 @@ export function Booking() {
   );
 }
 
-/** The last screen: the sign on the wall, how to reach the salon, and the usual questions. With FooterBar it fills one laptop screen. */
+/** The last screen: the sign on the wall, how to reach the salon, and the usual questions. It closes the home page and fits one laptop screen. */
 export function Visit() {
   const row = "grid grid-cols-[88px_1fr] border-t border-jasmine/25 py-2 min-[900px]:block min-[900px]:border-0 min-[900px]:py-0";
   const label = "pt-[3px] font-semibold text-gold", link = "flex min-h-11 w-fit items-center underline decoration-1 underline-offset-[5px]";
   return (
-    <section id="visit" className="wall ribs relative z-[2] overflow-hidden px-gutter pt-[82px] pb-12 min-[900px]:flex min-[900px]:min-h-[calc(100svh-68px)] min-[900px]:items-center min-[900px]:pt-[104px] min-[900px]:pb-8">
+    <section id="visit" className="wall ribs relative z-[2] overflow-hidden px-gutter pt-[68px] pb-[calc(76px+env(safe-area-inset-bottom))] min-[900px]:pt-[76px] min-[900px]:pb-16">
       <div className="absolute inset-0 bg-ink/75 min-[900px]:bg-transparent min-[900px]:bg-linear-to-r min-[900px]:from-ink/90 min-[900px]:via-ink/70 min-[900px]:to-ink/10" />
-      <i className="tube !left-[88%] min-[900px]:!left-[56%] min-[900px]:!h-(--wide-drop)" style={{ "--drop": "168px", "--wide-drop": "min(34%, 260px)" } as CSSProperties} />
-      <i className="tube !left-[97%] min-[900px]:!left-[97.5%] min-[900px]:!h-(--wide-drop)" style={{ "--drop": "124px", "--wide-drop": "min(22%, 170px)" } as CSSProperties} />
+      <i className="tube !left-[88%] min-[900px]:!left-[56%] min-[900px]:!h-(--wide-drop)" style={{ "--drop": "112px", "--wide-drop": "200px" } as CSSProperties} />
+      <i className="tube !left-[97%] min-[900px]:!left-[97.5%] min-[900px]:!h-(--wide-drop)" style={{ "--drop": "76px", "--wide-drop": "104px" } as CSSProperties} />
       <div className={`relative ${wrap} grid w-full gap-12 min-[900px]:grid-cols-[7fr_5fr] min-[900px]:items-center min-[900px]:gap-[5vw]`}>
         <div>
           <div className="flex items-center gap-5">
@@ -182,25 +182,31 @@ export function Visit() {
           </div>
         </div>
 
-        <div id="faq" className="on-light rounded-sm bg-jasmine px-5 pt-6 pb-3 text-ink shadow-[0_30px_80px_rgb(0_0_0/0.45)] min-[900px]:px-8 min-[900px]:pt-7">
-          <h2 className="text-[clamp(28px,2.8vw,40px)]">Before you come</h2>
-          <div className="mt-4">
-            {faq.map(({ q, a }, i) => (
-              // One name, so opening a question closes the last one and the card keeps its size.
-              <details key={q} name="faq" open={i === 0} className="group border-t border-ink/20">
-                <summary className="flex min-h-[54px] list-none items-center justify-between gap-5 pt-0.5 text-[18px] leading-snug font-medium [&::-webkit-details-marker]:hidden">
-                  {q}
-                  <ChevronDownIcon className="flex-none transition-transform duration-300 group-open:rotate-180" />
-                </summary>
-                <p className="max-w-[60ch] pr-6 pb-4 text-[16px] text-bark">{a}</p>
-              </details>
-            ))}
+        <div>
+          <div id="faq" className="on-light rounded-sm bg-jasmine px-5 pt-6 pb-3 text-ink shadow-[0_30px_80px_rgb(0_0_0/0.45)] min-[900px]:px-8 min-[900px]:pt-7">
+            <h2 className="text-[clamp(28px,2.8vw,40px)]">Before you come</h2>
+            <div className="mt-4">
+              {faq.map(({ q, a }, i) => (
+                // One name, so opening a question closes the last one and the card keeps its size.
+                <details key={q} name="faq" open={i === 0} className="group border-t border-ink/20">
+                  <summary className="flex min-h-[54px] list-none items-center justify-between gap-5 pt-0.5 text-[18px] leading-snug font-medium [&::-webkit-details-marker]:hidden">
+                    {q}
+                    <ChevronDownIcon className="flex-none transition-transform duration-300 group-open:rotate-180" />
+                  </summary>
+                  <p className="max-w-[60ch] pr-6 pb-4 text-[16px] text-bark">{a}</p>
+                </details>
+              ))}
+            </div>
           </div>
+          <ConceptNote className="mt-15" />
         </div>
       </div>
     </section>
   );
 }
+
+const ConceptNote = ({ className }: { className: string }) =>
+  salon.demo && <p className={`text-[14px] ${className}`}>Design concept for HP Hair Point, not the salon’s live website yet.</p>;
 
 function FooterLinks() {
   const links = [
@@ -220,22 +226,12 @@ function FooterLinks() {
           </Link>
         ))}
       </nav>
-      {salon.demo && <p className="py-2 text-[14px] min-[900px]:ml-auto">Design concept for HP Hair Point, not the salon’s live website yet.</p>}
+      <ConceptNote className="py-2 min-[900px]:ml-auto" />
     </div>
   );
 }
 
-/** On the home page the sign already hangs in Visit, so only the links are left. */
-export function FooterBar() {
-  return (
-    <footer className="relative z-[2] bg-ink px-gutter pt-3 pb-[calc(70px+env(safe-area-inset-bottom))] min-[900px]:pb-3">
-      <div className={wrap}>
-        <FooterLinks />
-      </div>
-    </footer>
-  );
-}
-
+/** For the other pages. The home page ends with Visit. */
 export function Footer() {
   return (
     <footer className="ribs relative z-[2] overflow-hidden bg-panel px-gutter pt-[clamp(56px,8vw,110px)] pb-[calc(84px+env(safe-area-inset-bottom))] min-[900px]:pb-7">
