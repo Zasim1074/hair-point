@@ -78,6 +78,19 @@
     "status": "ok"
   },
   {
+    "file": "/images/cutouts/cutout-clipper.webp",
+    "width": 683,
+    "height": 2000,
+    "alt": "A matte black clipper has a steel cutting head.",
+    "source": "generated",
+    "sourceUrl": null,
+    "photographer": null,
+    "licence": "OpenAI image output under applicable account terms",
+    "prompt": "Reference for light and grading only. New subject, different model. Photoreal studio product isolated on true transparent alpha, no shadows no halo no markings. Maximum resolution 3000px long edge, entire object fills long rectangular frame. Matte black and steel hair clipper unbranded.",
+    "illustrative": true,
+    "status": "ok"
+  },
+  {
     "file": "/images/cutouts/cutout-comb.webp",
     "width": 667,
     "height": 2000,

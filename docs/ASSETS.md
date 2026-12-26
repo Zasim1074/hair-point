@@ -20,6 +20,7 @@ Next.js serves the paths below from `public/`. Keep the source archive outside t
 | `/brand/icon-512.png` | 512 × 512 | Brand | The Jasmine initials HP sit on a Lac red square. |
 | `/brand/og-image.jpg` | 1200 × 630 | Brand + Studio | The Hair Point wordmark and Kamla Nagar, Delhi appear beside a woman with long black hair. |
 | `/images/craft/craft-consultation.webp` | 2000 × 1333 | Studio | A stylist lifts a lock of hair beside a mirror. |
+| `/images/cutouts/cutout-clipper.webp` | 683 × 2000 | Studio | A matte black clipper has a steel cutting head. |
 | `/images/cutouts/cutout-comb.webp` | 667 × 2000 | Studio | A black carbon comb has fine teeth and a pointed tail. |
 | `/images/cutouts/cutout-scissors.webp` | 1333 × 2000 | Studio | Slightly open steel hairdressing scissors have brass finger rings. |
 | `/images/looks/look-bridal-bun.webp` | 1200 × 1600 | Studio | A bride wears a low bun wrapped in jasmine beside a gold jhumka. |

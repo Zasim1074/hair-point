@@ -100,7 +100,9 @@ test("studio: tapping quickly ends on the last look", async ({ page }) => {
   await expect(photo(page).getByRole("img", { name: "Soft waves, chocolate" })).toBeVisible();
 });
 
-test("studio: the tools work on a new cut, not on a new colour, and then leave", async ({ page }) => {
+test("studio: the tools work on a new cut, not on a new colour, and then leave", async ({ page, request }) => {
+  // The file itself, because the image cache keeps a deleted picture alive.
+  for (const tool of ["scissors", "comb", "clipper"]) expect((await request.head(`/images/cutouts/cutout-${tool}.webp`)).status()).toBe(200);
   await open(page);
   await toSection(page, "studio");
   const tools = page.locator("[data-tools]"), pick = (name: string) => page.locator("#studio").getByRole("button", { name }).click();
