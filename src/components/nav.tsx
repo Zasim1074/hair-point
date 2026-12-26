@@ -23,16 +23,22 @@ export function Nav() {
   const [solid, setSolid] = useState(path !== "/"), [menu, setMenu] = useState(false), [used, setUsed] = useState(false);
 
   useEffect(() => {
-    const clear = document.querySelectorAll('[data-nav="clear"]'), under = new Set<Element>();
-    const watcher = new IntersectionObserver(
-      (entries) => {
-        for (const e of entries) if (e.isIntersecting) under.add(e.target); else under.delete(e.target);
-        setSolid(!under.size);
-      },
-      { rootMargin: "-40px 0px -95% 0px" },
-    );
-    clear.forEach((el) => watcher.observe(el));
-    return () => watcher.disconnect();
+    // The section has to be under the nav and still reach well below it. Otherwise its last
+    // buttons would slide past behind the links.
+    const sections = document.querySelectorAll('[data-nav="clear"]');
+    const lines = [40, 260].map((y) => ({ y, crossing: new Set<Element>() }));
+    const watchers = lines.map(({ y, crossing }) => {
+      const watcher = new IntersectionObserver(
+        (entries) => {
+          for (const e of entries) if (e.isIntersecting) crossing.add(e.target); else crossing.delete(e.target);
+          setSolid(![...lines[0]!.crossing].some((el) => lines[1]!.crossing.has(el)));
+        },
+        { rootMargin: `-${y}px 0px ${y + 1 - innerHeight}px 0px` },
+      );
+      sections.forEach((el) => watcher.observe(el));
+      return watcher;
+    });
+    return () => watchers.forEach((w) => w.disconnect());
   }, [path]);
 
   return (
@@ -45,7 +51,7 @@ export function Nav() {
           {salon.name}
         </Link>
         {navLinks.map((l) => (
-          <Link key={l.href} href={l.href} className="hidden py-3 font-medium underline-offset-8 hover:underline min-[900px]:block">
+          <Link key={l.href} href={l.href} className="hidden min-w-11 py-3 text-center font-medium underline-offset-8 hover:underline min-[900px]:block">
             {l.label}
           </Link>
         ))}

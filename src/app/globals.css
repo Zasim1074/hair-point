@@ -7,6 +7,7 @@
   --color-ink: #190c0d;
   --color-talc: #f2eded;
   --color-jasmine: #fff8f1;
+  --color-white: #fff;
   --color-brass: #e7b877;
   --color-green: #0f4f43;
   --color-plum: #57204f;
@@ -16,7 +17,8 @@
   --font-sans: var(--font-anek), system-ui, sans-serif;
   --radius-sm: 3px;
   --spacing-gutter: max(20px, 5vw);
-  --spacing-section: clamp(72px, 10vw, 140px);
+  /* Always taller than the nav, so anchors can land on the section edge. */
+  --spacing-section: clamp(92px, 10vw, 140px);
   --ease-soft: cubic-bezier(0.22, 0.8, 0.3, 1);
 }
 
@@ -25,7 +27,6 @@
 
 @layer base {
   html {
-    scroll-padding-top: 76px;
     -webkit-text-size-adjust: 100%;
   }
   @media (prefers-reduced-motion: no-preference) {
@@ -277,13 +278,13 @@
       padding: 70px 0 20px var(--spacing-gutter);
     }
     .chapter h1 {
-      font-size: clamp(36px, min(7.4vw, 15vh), 108px);
+      font-size: clamp(36px, min(7.4vw, 15vh), 136px);
     }
     .chapter h2 {
-      font-size: clamp(32px, min(6vw, 13vh), 88px);
+      font-size: clamp(32px, min(6vw, 13vh), 112px);
     }
     .chapter p {
-      font-size: clamp(16px, 1.6vw, 21px);
+      font-size: clamp(16px, 1.6vw, 24px);
     }
   }
 

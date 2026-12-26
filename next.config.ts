@@ -2,7 +2,7 @@ import type { NextConfig } from "next";
 
 const config: NextConfig = {
   poweredByHeader: false,
-  images: { qualities: [70, 80], formats: ["image/avif", "image/webp"] },
+  images: { qualities: [70, 80], formats: ["image/webp"] },
   async headers() {
     return [
       {

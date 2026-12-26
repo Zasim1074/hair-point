@@ -8,6 +8,7 @@ import { salon } from "@/config/salon";
 import { BookLink } from "./booking/book-link";
 import { navLinks } from "./nav";
 import { CloseIcon } from "./ui/icons";
+import { returnFocus } from "./ui/return-focus";
 
 const big = "block py-1 font-display text-[clamp(38px,12.5vw,72px)] leading-[1.12]";
 
@@ -21,7 +22,7 @@ export function Menu({ open, onOpenChange }: { open: boolean; onOpenChange: (ope
           <AnimatePresence>
             {open && (
               <Dialog.Portal forceMount>
-                <Dialog.Content forceMount asChild aria-describedby={undefined}>
+                <Dialog.Content forceMount asChild aria-describedby={undefined} {...returnFocus}>
                   <m.div
                     className="fixed inset-0 z-50 flex flex-col overflow-y-auto bg-lac px-gutter pb-[max(24px,env(safe-area-inset-bottom))] text-jasmine"
                     initial={{ y: "-100%" }}

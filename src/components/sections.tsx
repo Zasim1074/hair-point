@@ -13,23 +13,23 @@ const wrap = "mx-auto max-w-[1360px]";
 export function Craft() {
   return (
     <section id="craft" className="relative z-[2] overflow-clip bg-green">
-      <div className="grid min-[900px]:grid-cols-[7fr_5fr]">
+      <div className="grid min-[900px]:grid-cols-2">
         <div className="relative aspect-[4/3] min-[900px]:aspect-auto min-[900px]:min-h-[760px]">
           <Image
             src="/images/craft/craft-consultation.webp"
             alt="A stylist lifts a lock of hair beside a mirror."
             fill
             quality={70}
-            sizes="(min-width: 900px) 58vw, 100vw"
+            sizes="(min-width: 900px) 50vw, 100vw"
             className="object-cover object-[40%_50%]"
           />
         </div>
         <div className="relative px-gutter py-section min-[900px]:pr-gutter min-[900px]:pl-[5vw]">
-          <h2 className="headline max-w-[11ch]">First we talk. Then we cut.</h2>
+          <h2 className="headline max-w-[9ch]">First we talk. Then we cut.</h2>
           <p className="mt-6 max-w-[40ch] text-[19px]">
             A good cut starts before the scissors. Sit down, show us the photo and tell us the truth about your mornings.
           </p>
-          <dl className="mt-10 grid max-w-[44ch] gap-6 border-t border-jasmine/30 pt-8">
+          <dl className="mt-10 grid max-w-[42ch] gap-6 border-t border-jasmine/30 pt-8">
             {[
               ["Your last colour", "Box dye, henna or a salon shade. It changes what the next colour can do."],
               ["Your daily time", "Two minutes or twenty. The cut should suit the one you really have."],
@@ -50,7 +50,7 @@ export function Craft() {
         height={2000}
         quality={70}
         sizes="(min-width: 900px) 240px, 1px"
-        className="drift pointer-events-none absolute top-[9%] left-[58.33%] hidden h-[86%] w-auto -translate-x-1/2 rotate-[10deg] drop-shadow-[0_30px_40px_rgb(0_0_0/0.45)] min-[900px]:block"
+        className="drift pointer-events-none absolute top-[7%] -right-[70px] hidden h-[88%] w-auto rotate-[10deg] drop-shadow-[0_30px_40px_rgb(0_0_0/0.45)] min-[900px]:block"
       />
     </section>
   );
@@ -200,7 +200,7 @@ export function Footer() {
       <div className="mt-10 flex flex-wrap items-center gap-x-7">
         <nav aria-label="Footer" className="flex flex-wrap gap-x-7">
           {links.map(([href, text]) => (
-            <Link key={href} href={href} className="inline-flex min-h-11 items-center underline underline-offset-[5px]">
+            <Link key={href} href={href} className="inline-flex min-h-11 min-w-11 items-center underline underline-offset-[5px]">
               {text}
             </Link>
           ))}

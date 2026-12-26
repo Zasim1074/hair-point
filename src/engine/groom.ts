@@ -254,7 +254,7 @@ export function groom(style: StyleId, roots: Roots, long?: Float32Array): Float3
       for (let i = 1; i < POINTS; i++) {
         const k = at + i * 4, x = data[k]!, y = data[k + 1]!, z = data[k + 2]! + 0.15;
         const size = 0.12 * smooth(0.35, -0.8, y) * (1 + 0.5 * lock.r[1]);
-        const phase = y * 5.4 + lock.r[0] * 1.5 + (o.p[0] > 0 ? 0 : 2.2) + o.r[0] * 0.35;
+        const phase = y * 5.4 + lock.r[0] * 1.5 + 2.2 * smooth(0.4, -0.4, o.p[0]) + o.r[0] * 0.35;
         const q = Math.hypot(x, z) || 1, ox = x / q, oz = z / q, out = 0.8 * (1 + Math.cos(phase));
         data[k] = x + size * (-oz * Math.sin(phase) + ox * out);
         data[k + 2] = z - 0.15 + size * (ox * Math.sin(phase) + oz * out);

@@ -7,6 +7,7 @@ import { Dialog } from "radix-ui";
 import { useRef } from "react";
 import { BookLink } from "@/components/booking/book-link";
 import { ChevronLeftIcon, ChevronRightIcon, CloseIcon } from "@/components/ui/icons";
+import { returnFocus } from "@/components/ui/return-focus";
 import type { Look } from "@/content/looks";
 
 interface Props {
@@ -39,7 +40,7 @@ function overPage(frame: HTMLElement | null) {
 
 export function Viewer({ looks, id, onChange, frameOf }: Props) {
   const index = looks.findIndex((l) => l.id === id), look = looks[index];
-  const still = useReducedMotion(), touch = useRef<{ x: number; y: number } | null>(null), opener = useRef<HTMLElement | null>(null);
+  const still = useReducedMotion(), touch = useRef<{ x: number; y: number } | null>(null);
   const step = (by: number) => {
     const next = looks[(index + by + looks.length) % looks.length];
     if (next) onChange(next.id);
@@ -62,13 +63,7 @@ export function Viewer({ looks, id, onChange, frameOf }: Props) {
                   data-testid="viewer"
                   className="fixed inset-0 z-50 grid touch-pan-y outline-none"
                   style={{ gridTemplateRows: `${HEAD}px 1fr ${FOOT}px` }}
-                  onOpenAutoFocus={() => {
-                    opener.current = document.activeElement as HTMLElement | null;
-                  }}
-                  onCloseAutoFocus={(e) => {
-                    e.preventDefault();
-                    opener.current?.focus({ preventScroll: true });
-                  }}
+                  {...returnFocus}
                   onKeyDown={(e) => {
                     if (e.key === "ArrowRight") step(1);
                     if (e.key === "ArrowLeft") step(-1);

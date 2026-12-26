@@ -123,7 +123,7 @@ export function createStudioRig(initial: StudioLook, backdrops: Record<ShadeId, 
       }
       const [x, y, h] = shots[shotOf[style]]![wide ? "wide" : "tall"], zoom = wide ? 1.06 : 1.16;
       // On phones the crown sits just under the heading, whatever the zoom.
-      const goal: [number, number, number] = [x, wide ? y : 1.06 - 0.255 * h * zoom, h * zoom];
+      const goal: [number, number, number] = [x, wide ? y : 1.06 - 0.24 * h * zoom, h * zoom];
       const ease = instant || !camera ? 1 : 1 - Math.exp(-dt * 3.5);
       camera = goal.map((v, i) => mix(camera?.[i] ?? v, v, ease)) as [number, number, number];
       return {

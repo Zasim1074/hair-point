@@ -9,10 +9,17 @@ import { ChevronDownIcon } from "./ui/icons";
 export function Services() {
   // `shown` drives the large image on desktop, `open` the expanded row on phones.
   const [shown, setShown] = useState<ServiceId>("haircut"), [open, setOpen] = useState<ServiceId | null>("haircut");
-  const [seen, setSeen] = useState<ReadonlySet<ServiceId>>(new Set(["haircut"]));
+  // The other photos load on the first hover. Until one is ready, the previous photo stays up.
+  const [loadAll, setLoadAll] = useState(false), [ready, setReady] = useState<readonly ServiceId[]>([]);
+  const [visible, setVisible] = useState<ServiceId>("haircut");
   const show = (id: ServiceId) => {
+    setLoadAll(true);
     setShown(id);
-    setSeen((s) => (s.has(id) ? s : new Set(s).add(id)));
+    if (ready.includes(id)) setVisible(id);
+  };
+  const loaded = (id: ServiceId) => {
+    setReady((r) => [...r, id]);
+    if (id === shown) setVisible(id);
   };
 
   return (
@@ -56,7 +63,7 @@ export function Services() {
                           <p className="max-w-[46ch] text-bark min-[900px]:mt-2">{s.detail}</p>
                         </div>
                         <div className="flex flex-wrap items-center gap-x-5 min-[900px]:flex-col min-[900px]:items-end">
-                          <span className={s.price ? "font-semibold" : "text-[15px] text-bark"}>{s.price ?? "Ask for price"}</span>
+                          {s.price && <span className="font-semibold">{s.price}</span>}
                           <BookLink service={s.id} className="text-link text-lac">
                             Ask the price<span className="sr-only"> of {s.name.toLowerCase()}</span>
                           </BookLink>
@@ -73,7 +80,7 @@ export function Services() {
             <div className="sticky top-[104px] aspect-[4/5] max-h-[calc(100vh-130px)] w-full overflow-hidden bg-ink">
               {services.map(
                 (s) =>
-                  seen.has(s.id) && (
+                  (loadAll || s.id === "haircut") && (
                     <Image
                       key={s.id}
                       src={s.image}
@@ -81,8 +88,9 @@ export function Services() {
                       fill
                       sizes="(min-width: 900px) 40vw, 1px"
                       quality={80}
-                      data-testid={shown === s.id ? "service-image" : undefined}
-                      className={`object-cover transition-[opacity,scale] duration-500 ease-soft ${shown === s.id ? "z-[1] scale-100 opacity-100" : "scale-[1.04] opacity-0"}`}
+                      onLoad={() => loaded(s.id)}
+                      data-visible={visible === s.id}
+                      className={`object-cover transition-[opacity,scale] duration-500 ease-soft ${visible === s.id ? "z-[1] scale-100 opacity-100" : "scale-[1.04] opacity-0"}`}
                     />
                   ),
               )}

@@ -5,7 +5,7 @@ export interface Service {
   id: ServiceId;
   name: string;
   detail: string;
-  /** For example "From ₹500". Leave null to show "Ask for price". */
+  /** For example "From ₹500". While null, the row only offers "Ask the price". */
   price: string | null;
   image: string;
   alt: string;

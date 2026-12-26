@@ -5,6 +5,7 @@ import * as m from "motion/react-m";
 import { Dialog } from "radix-ui";
 import { useSyncExternalStore } from "react";
 import { CloseIcon } from "@/components/ui/icons";
+import { returnFocus } from "@/components/ui/return-focus";
 import { BookingForm } from "./booking-form";
 
 const query = "(min-width: 900px)";
@@ -36,7 +37,9 @@ export function BookingSheet({ open, onOpenChange }: { open: boolean; onOpenChan
                   forceMount
                   asChild
                   // Focus the panel itself, so phones do not open the keyboard straight away.
+                  onCloseAutoFocus={returnFocus.onCloseAutoFocus}
                   onOpenAutoFocus={(e) => {
+                    returnFocus.onOpenAutoFocus();
                     e.preventDefault();
                     (e.currentTarget as HTMLElement).focus();
                   }}
