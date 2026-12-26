@@ -89,3 +89,7 @@ Picking a new hairstyle brings in the scissors with a comb, or with a clipper fo
 ## Change: the model has the chosen skin tone (26 December 2026)
 
 Fair and Dusky used to change only the suggested hair colours. Now the model changes too: every studio photo has a `-fair` and a `-dusky` file beside the original, which is Wheatish and is also used for All. They are made from the originals by changing the lightness and warmth of the skin only (face, neck, arms), never the hair. Every new hairstyle or colour needs both files.
+
+## Change: the lookbook fits one screen (26 December 2026)
+
+Laptops: the photos stand side by side like the light tubes on the wall; the one pointed at, focused or clicked opens with its name and button (it was 5 screens of uneven photos). Phones: the heading and filters stay with the cards while they travel sideways, each card has its own button, and a thin gold line shows how far along they are. The large viewer is unchanged.

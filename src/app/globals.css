@@ -884,13 +884,181 @@
   }
 }
 
-/* ---------- lookbook on phones: the panel sticks under the nav while the cards travel sideways ----------
-   Outside the layers, because it has to win over the utility classes on the same elements. */
+/* ---------- lookbook ----------
+   Every card is one photo with its name and a button on it. */
+.looks {
+  --tall: min(114vw, 560px);
+  padding-block: 64px;
+}
+.pin-rail {
+  display: flex;
+  gap: 14px;
+  margin: 18px calc(-1 * var(--spacing-gutter)) 0;
+  padding-inline: var(--spacing-gutter);
+  overflow: auto hidden;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--spacing-gutter);
+}
+.look-card {
+  position: relative;
+  flex: none;
+  width: calc(var(--tall) * 2 / 3);
+  height: var(--tall);
+  overflow: hidden;
+  scroll-snap-align: start;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-well);
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 45% 0 0;
+    background: linear-gradient(to top, rgb(12 14 15 / 0.92) 8%, rgb(12 14 15 / 0.55) 45%, transparent);
+    pointer-events: none;
+  }
+  button:focus-visible {
+    outline-offset: -5px;
+    z-index: 2;
+  }
+}
+.look-card.is-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 16px;
+  padding: 24px;
+  &::after {
+    display: none;
+  }
+}
+.look-photo {
+  position: absolute;
+  inset: 0;
+}
+.look-name {
+  position: absolute;
+  z-index: 1;
+  right: 18px;
+  bottom: 78px;
+  left: 18px;
+  font: 400 25px/1.1 var(--font-display);
+}
+.look-ask {
+  position: absolute;
+  z-index: 1;
+  right: 14px;
+  bottom: 14px;
+  left: 14px;
+}
+
+/* Laptops: the photos stand side by side like the light tubes on the wall. The one pointed at opens. */
+@media (min-width: 900px) {
+  .looks {
+    --tall: clamp(300px, min(100svh - 292px, 63svh), 640px);
+    --open: calc(var(--tall) * 0.9);
+    display: grid;
+    align-content: center;
+    min-height: min(100svh, 980px);
+    padding-block: 92px 36px;
+  }
+  .pin-rail {
+    gap: 8px;
+    margin: 26px 0 0;
+    padding: 0;
+    overflow: visible;
+  }
+  .look-card {
+    flex: 1 1 0;
+    width: auto;
+    min-width: 0;
+    max-width: var(--open);
+    transition: flex 0.6s var(--ease-soft);
+    &.is-text {
+      flex: 1;
+      max-width: none;
+      padding: 32px;
+    }
+    /* The light that finds it. */
+    &::before {
+      content: "";
+      position: absolute;
+      z-index: 1;
+      inset: 0 auto 0 0;
+      width: 4px;
+      background: #fffaf0;
+      box-shadow: 0 0 24px 5px rgb(255 226 165 / 0.6);
+      opacity: 0;
+      transition: opacity 0.4s;
+      pointer-events: none;
+    }
+  }
+  .look-card[data-active="true"] {
+    flex: 0 0 var(--open);
+    &::before {
+      opacity: 1;
+    }
+  }
+  /* Always as wide as an open card, so opening one uncovers the photo instead of stretching it. */
+  .look-photo {
+    inset: 0 auto 0 50%;
+    width: var(--open);
+    translate: -50%;
+    transition: opacity 0.4s;
+  }
+  .look-name {
+    right: auto;
+    bottom: 84px;
+    left: 24px;
+    width: calc(var(--open) - 44px);
+    font-size: clamp(26px, calc(var(--tall) * 0.07), 38px);
+  }
+  .look-ask {
+    right: auto;
+    bottom: 20px;
+    left: 24px;
+  }
+  .look-card[data-active="false"] {
+    .look-photo {
+      opacity: 0.62;
+    }
+    .look-ask {
+      visibility: hidden;
+    }
+    /* Reads upwards along the narrow photo. */
+    .look-name {
+      bottom: 18px;
+      left: 50%;
+      width: auto;
+      font-size: 18px;
+      white-space: nowrap;
+      writing-mode: vertical-rl;
+      rotate: 180deg;
+      translate: -50%;
+    }
+    &:hover .look-photo {
+      opacity: 1;
+    }
+  }
+  .look-card[data-active="true"] :is(.look-name, .look-ask) {
+    animation: look-in 0.45s 0.2s var(--ease-soft) both;
+  }
+}
+@keyframes look-in {
+  from {
+    opacity: 0;
+    translate: 0 12px;
+  }
+}
+
+/* ---------- lookbook on phones: the panel sticks under the nav while the cards travel sideways ---------- */
 @media (max-width: 899px) and (min-height: 520px) and (prefers-reduced-motion: no-preference) {
+  .looks {
+    /* As tall as the room left by the nav, the heading, the filters and the phone bar. */
+    --tall: min(100svh - 318px, 120vw, 760px);
+    timeline-scope: --cards;
+  }
   .pin {
     --gap: 14px;
-    /* As wide as the screen allows, and never too tall for the space between the nav and the phone bar. */
-    --card: min(80vw, 520px, (100svh - 296px) * 0.75);
+    --card: calc(var(--tall) * 2 / 3);
     --travel: max(0px, var(--cards) * var(--card) + (var(--cards) - 1) * var(--gap) + 2 * var(--spacing-gutter) - 100vw);
     height: calc(100svh - 64px + var(--travel));
   }
@@ -901,7 +1069,7 @@
     display: flex;
     flex-direction: column;
     justify-content: safe center;
-    padding-bottom: calc(62px + env(safe-area-inset-bottom));
+    padding-bottom: calc(58px + env(safe-area-inset-bottom));
   }
   .pin .pin-panel > * {
     flex: none;
@@ -917,17 +1085,54 @@
   .pin .pin-filters .chip {
     padding-inline: 12px;
   }
+  /* Small phones: wider cards with smaller type. */
+  @media (max-height: 640px) {
+    .looks {
+      --tall: calc(100svh - 300px);
+    }
+    .pin {
+      --card: min(72vw, var(--tall) * 0.85);
+    }
+    .look-name {
+      right: 12px;
+      bottom: 66px;
+      left: 12px;
+      font-size: 20px;
+    }
+    .look-ask {
+      right: 10px;
+      bottom: 10px;
+      left: 10px;
+      min-height: 46px;
+      padding-inline: 8px;
+    }
+  }
+  .pin .look-card {
+    width: var(--card);
+  }
   .pin .pin-rail {
     margin-top: 14px;
     gap: var(--gap);
     scroll-snap-type: none;
+    scroll-timeline: --cards inline;
   }
-  .pin .pin-rail li {
-    width: var(--card);
-    max-width: none;
-  }
-  .pin .pin-rail li:nth-child(even) {
-    padding-top: 24px;
+  /* How far along the cards are, where the browser can draw it without script. */
+  @supports (timeline-scope: --cards) {
+    .pin .pin-progress {
+      height: 2px;
+      margin-top: 16px;
+      position: relative;
+      background: rgb(255 250 240 / 0.2);
+      &::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: var(--color-gold);
+        transform-origin: left;
+        animation: cards-along linear both;
+        animation-timeline: --cards;
+      }
+    }
   }
   /* A single card has nowhere to travel. */
   .pin:has(.pin-rail li:only-child) {
@@ -937,5 +1142,13 @@
       height: auto;
       padding-bottom: 0;
     }
+    .pin-progress {
+      display: none;
+    }
+  }
+}
+@keyframes cards-along {
+  from {
+    transform: scaleX(0.08);
   }
 }
