@@ -1,0 +1,49 @@
+import { SHADE_IDS, STYLE_IDS, type ShadeId, type StyleId } from "@/engine/types";
+import { looks } from "./looks";
+import type { ServiceId } from "./services";
+
+export const styleNames: Record<StyleId, string> = {
+  long: "Long and sleek",
+  lob: "Blunt lob",
+  waves: "Soft waves",
+  crop: "Crop and fade",
+  bun: "Bun and gajra",
+};
+
+/** Button colours are a little brighter than the hair, so the dark shades stay readable. */
+export const shades: Record<ShadeId, { name: string; swatch: string; backdrop: string }> = {
+  black: { name: "Black", swatch: "#0e0807", backdrop: "#a3172a" },
+  chocolate: { name: "Chocolate", swatch: "#4a2415", backdrop: "#57204f" },
+  burgundy: { name: "Burgundy", swatch: "#6d0e22", backdrop: "#1c5560" },
+  copper: { name: "Copper", swatch: "#a8431a", backdrop: "#0f4f43" },
+  honey: { name: "Honey", swatch: "#a86c30", backdrop: "#27466b" },
+};
+
+export interface StudioLook {
+  style: StyleId;
+  shade: ShadeId;
+}
+export const defaultStudioLook: StudioLook = { style: "waves", shade: "burgundy" };
+
+/** "waves-burgundy", as used in shared links. */
+export const studioLookId = ({ style, shade }: StudioLook) => `${style}-${shade}`;
+
+export function parseStudioLook(value: string | null | undefined): StudioLook | null {
+  const [style, shade, ...rest] = (value ?? "").toLowerCase().split("-");
+  if (rest.length || !STYLE_IDS.includes(style as StyleId) || !SHADE_IDS.includes(shade as ShadeId)) return null;
+  return { style: style as StyleId, shade: shade as ShadeId };
+}
+
+export function serviceForStudioLook({ style, shade }: StudioLook): ServiceId {
+  if (style === "crop") return "fade-beard";
+  if (style === "bun") return "bridal";
+  return shade === "black" ? "haircut" : "colour";
+}
+
+/** Name shown in the booking form for a lookbook photo or a studio look. Null if unknown. */
+export function lookName(id: string): string | null {
+  const photo = looks.find((l) => l.id === id);
+  if (photo) return photo.name;
+  const studio = parseStudioLook(id);
+  return studio && `${styleNames[studio.style]}, ${shades[studio.shade].name.toLowerCase()}`;
+}

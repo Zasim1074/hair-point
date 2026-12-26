@@ -1,0 +1,48 @@
+import type { ServiceId } from "./services";
+
+export interface Chapter {
+  title: string;
+  text: string;
+  /** What "Ask for…" fills into the booking form. */
+  ask?: { label: string; service: ServiceId; look: string };
+  /** Scroll length of the chapter, in small viewport heights. */
+  length: number;
+}
+
+export const chapters: readonly Chapter[] = [
+  {
+    title: "Good hair has an address.",
+    text: "D-30, Bhatia Chowk, Kamla Nagar. Cuts, colour and styling for men and women.",
+    length: 115,
+  },
+  {
+    title: "It starts with one clean line.",
+    text: "Blunt lob, long layers, a fringe or just the ends. Bring a photo, or describe it from the chair.",
+    ask: { label: "Ask for this cut", service: "haircut", look: "lob-black" },
+    length: 195,
+  },
+  {
+    title: "Then colour that catches the sun.",
+    text: "Copper, burgundy, chocolate, honey. Pick your shade here and ask in the salon what your hair can take.",
+    ask: { label: "Ask for this colour", service: "colour", look: "lob-copper" },
+    length: 155,
+  },
+  {
+    title: "Waves for the fest and the farewell.",
+    text: "Soft, brushed-out waves that move when you do. Made for North Campus evenings.",
+    ask: { label: "Ask for these waves", service: "haircut", look: "waves-chocolate" },
+    length: 125,
+  },
+  {
+    title: "A crop with a proper fade.",
+    text: "Texture on top, tight at the neck. Get the beard shaped in the same sitting.",
+    ask: { label: "Ask for this fade", service: "fade-beard", look: "crop-black" },
+    length: 125,
+  },
+  {
+    title: "Shaadi season, sorted.",
+    text: "A low bun wrapped in fresh gajra, for the bride, her sisters and the whole baraat side.",
+    ask: { label: "Ask for this bun", service: "bridal", look: "bun-black" },
+    length: 130,
+  },
+];

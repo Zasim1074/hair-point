@@ -1,0 +1,69 @@
+export const SERVICE_IDS = ["haircut", "fade-beard", "colour", "treatment", "beauty", "bridal"] as const;
+export type ServiceId = (typeof SERVICE_IDS)[number];
+
+export interface Service {
+  id: ServiceId;
+  name: string;
+  detail: string;
+  /** For example "From ₹500". Leave null to show "Ask for price". */
+  price: string | null;
+  image: string;
+  alt: string;
+}
+
+/** The owner still has to confirm this menu. When they have, set this to true to remove the note. */
+export const servicesConfirmed = false;
+
+export const services: readonly Service[] = [
+  {
+    id: "haircut",
+    name: "Haircut and styling",
+    detail: "Women’s and men’s cuts, layers, fringes, blow-dry.",
+    price: null,
+    image: "/images/services/service-haircut.webp",
+    alt: "Scissors trim wet black hair held straight between two fingers.",
+  },
+  {
+    id: "fade-beard",
+    name: "Fade and beard",
+    detail: "Skin fades, tapers, textured crops, beard shaping.",
+    price: null,
+    image: "/images/services/service-fade-beard.webp",
+    alt: "A barber guides clippers along a fade behind the ear.",
+  },
+  {
+    id: "colour",
+    name: "Hair colour",
+    detail: "Global colour, highlights, grey coverage, fashion shades.",
+    price: null,
+    image: "/images/services/service-colour.webp",
+    alt: "A gloved stylist brushes copper colour onto hair laid over foil.",
+  },
+  {
+    id: "treatment",
+    name: "Smoothening and treatments",
+    detail: "Hair spa, keratin-style smoothening, repair care.",
+    price: null,
+    image: "/images/services/service-treatment.webp",
+    alt: "A stylist smooths cream through wet hair at a basin.",
+  },
+  {
+    id: "beauty",
+    name: "Skin and beauty",
+    detail: "Clean-ups, facials, threading and party makeup.",
+    price: null,
+    image: "/images/services/service-beauty.webp",
+    alt: "A beautician stretches a fine thread across an eyebrow.",
+  },
+  {
+    id: "bridal",
+    name: "Bridal and occasion",
+    detail: "Buns, gajra, open curls, bridal and groom styling.",
+    price: null,
+    image: "/images/services/service-bridal.webp",
+    alt: "A stylist pins fresh jasmine around a low bridal bun.",
+  },
+];
+
+export const serviceName = (id: ServiceId) => services.find((s) => s.id === id)!.name;
+export const isServiceId = (value: unknown): value is ServiceId => SERVICE_IDS.includes(value as ServiceId);

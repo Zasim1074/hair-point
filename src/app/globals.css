@@ -1,0 +1,316 @@
+@import "tailwindcss";
+
+@theme {
+  --color-*: initial;
+  --color-lac: #a3172a;
+  --color-lac-deep: #6f0c1a;
+  --color-ink: #190c0d;
+  --color-talc: #f2eded;
+  --color-jasmine: #fff8f1;
+  --color-brass: #e7b877;
+  --color-green: #0f4f43;
+  --color-plum: #57204f;
+  --color-bark: #5b4546;
+  --color-whatsapp: #17473d;
+  --font-display: var(--font-rozha), "Bodoni 72", Didot, serif;
+  --font-sans: var(--font-anek), system-ui, sans-serif;
+  --radius-sm: 3px;
+  --spacing-gutter: max(20px, 5vw);
+  --spacing-section: clamp(72px, 10vw, 140px);
+  --ease-soft: cubic-bezier(0.22, 0.8, 0.3, 1);
+}
+
+/* Screens at least as wide as they are tall: text beside the head instead of over it. */
+@custom-variant landscape-stage (@media (min-aspect-ratio: 1/1));
+
+@layer base {
+  html {
+    scroll-padding-top: 76px;
+    -webkit-text-size-adjust: 100%;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+  body {
+    background: var(--color-lac);
+    color: var(--color-jasmine);
+    font: 400 17px/1.5 var(--font-sans);
+    overflow-x: clip;
+    -webkit-tap-highlight-color: transparent;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    line-height: 1.02;
+    letter-spacing: -0.012em;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  button,
+  summary,
+  label {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 3px solid var(--focus, var(--color-brass));
+    outline-offset: 3px;
+  }
+  .on-light {
+    --focus: var(--color-lac);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+}
+
+@utility headline {
+  font-size: clamp(38px, 6.4vw, 76px);
+}
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@layer components {
+  /* ---------- buttons ---------- */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 52px;
+    padding: 3px 26px 0;
+    border-radius: var(--radius-sm);
+    background: var(--color-jasmine);
+    color: var(--color-ink);
+    font-weight: 600;
+    text-align: center;
+    transition:
+      background-color 0.2s,
+      color 0.2s,
+      scale 0.2s;
+  }
+  .btn:active {
+    scale: 0.97;
+  }
+  .btn-line {
+    background: transparent;
+    color: inherit;
+    box-shadow: inset 0 0 0 1.5px currentColor;
+  }
+  .btn-red {
+    background: var(--color-lac);
+    color: var(--color-jasmine);
+  }
+  .btn-green {
+    background: var(--color-whatsapp);
+    color: #fff;
+  }
+  @media (hover: hover) {
+    .btn:hover {
+      background: var(--color-brass);
+      color: var(--color-ink);
+    }
+  }
+  .text-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 5px;
+  }
+  .chip {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 46px;
+    padding: 3px 18px 0;
+    border-radius: var(--radius-sm);
+    box-shadow: inset 0 0 0 1.5px rgb(255 248 241 / 0.55);
+    font-weight: 500;
+    white-space: nowrap;
+    transition: background-color 0.2s;
+  }
+  .chip[aria-pressed="true"],
+  .chip:has(:checked) {
+    background: var(--color-jasmine);
+    color: var(--color-ink);
+    box-shadow: none;
+  }
+  .chip:has(:focus-visible) {
+    outline: 3px solid var(--color-brass);
+    outline-offset: 3px;
+  }
+
+  /* ---------- the stage ---------- */
+  #stage {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 0;
+    height: 100vh;
+    height: 100lvh;
+    overflow: hidden;
+    background: #a3172a;
+  }
+  #stage[data-showing="none"] {
+    visibility: hidden;
+  }
+  #stage::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(90% 62% at 50% 26%, rgb(255 235 215 / 0.3), transparent 70%),
+      radial-gradient(120% 90% at 50% 40%, transparent 55%, rgb(0 0 0 / 0.42));
+  }
+  /* Both posters are 4.2 world units wide. Heights and offsets match the first 3D shot. */
+  #stage .poster {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    height: 100%;
+    width: auto;
+    max-width: none;
+    translate: -50% 0;
+    transition: opacity 0.6s;
+  }
+  #stage .still {
+    position: absolute;
+    max-width: none;
+    width: auto;
+    translate: -50% -50%;
+    display: none;
+  }
+  #stage .canvas,
+  #stage .canvas canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  #stage .canvas {
+    opacity: 0;
+    transition: opacity 0.6s;
+  }
+  #stage[data-mode="live"] .canvas {
+    opacity: 1;
+  }
+  #stage[data-mode="live"] .poster,
+  #stage[data-mode="stills"] .poster {
+    opacity: 0;
+  }
+  #stage[data-mode="stills"] .still {
+    display: block;
+  }
+  #stage .scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgb(14 4 6 / 0.88) 0, rgb(14 4 6 / 0.72) 28%, rgb(14 4 6 / 0.34) 44%, transparent 60%);
+  }
+  @media (min-aspect-ratio: 1/1) {
+    #stage .poster {
+      left: calc(50% + 29.79vh);
+      left: calc(50% + 29.79lvh);
+    }
+    #stage .scrim {
+      background: linear-gradient(to right, rgb(14 4 6 / 0.66) 0, rgb(14 4 6 / 0.36) 34%, transparent 60%);
+    }
+  }
+
+  /* ---------- the story ---------- */
+  .chapter {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    height: 100svh;
+    max-width: 680px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 90px var(--spacing-gutter) 34px;
+  }
+  .chapter h1 {
+    font-size: clamp(44px, 14.2vw, 104px);
+    line-height: 0.95;
+  }
+  .chapter h2 {
+    font-size: clamp(38px, 11.6vw, 84px);
+  }
+  .chapter p {
+    max-width: 33ch;
+    font-size: 18px;
+  }
+  @media (max-height: 640px) and (max-aspect-ratio: 1/1) {
+    .chapter {
+      gap: 10px;
+      padding-bottom: 22px;
+    }
+    .chapter h1 {
+      font-size: 42px;
+    }
+    .chapter h2 {
+      font-size: 36px;
+    }
+  }
+  @media (min-aspect-ratio: 1/1) {
+    .chapter {
+      justify-content: center;
+      max-width: min(52vw, 820px);
+      gap: clamp(8px, 2.6vh, 24px);
+      padding: 70px 0 20px var(--spacing-gutter);
+    }
+    .chapter h1 {
+      font-size: clamp(36px, min(7.4vw, 15vh), 108px);
+    }
+    .chapter h2 {
+      font-size: clamp(32px, min(6vw, 13vh), 88px);
+    }
+    .chapter p {
+      font-size: clamp(16px, 1.6vw, 21px);
+    }
+  }
+
+  /* ---------- phone bar: out of the way whenever a dialog is open or someone is typing ---------- */
+  body[data-scroll-locked] .action-bar,
+  body:has(:is(input:not([type="radio"]), textarea, select):focus) .action-bar {
+    translate: 0 110%;
+    visibility: hidden;
+  }
+
+  /* ---------- light parallax, desktop only, where the browser can do it without script ---------- */
+  @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .drift {
+        animation: drift linear both;
+        animation-timeline: view();
+      }
+    }
+  }
+  @keyframes drift {
+    from {
+      translate: 0 90px;
+      rotate: 14deg;
+    }
+    to {
+      translate: 0 -90px;
+      rotate: 6deg;
+    }
+  }
+}
