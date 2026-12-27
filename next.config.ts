@@ -5,6 +5,8 @@ const config: NextConfig = {
   images: {
     qualities: [70, 80],
     formats: ["image/webp"],
+    // A month. The address of a photo carries its version, see src/config/photos.ts.
+    minimumCacheTTL: 2678400,
     // Any version is allowed: a running dev server reads this file only once.
     localPatterns: [{ pathname: "/images/**" }],
   },

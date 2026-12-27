@@ -57,7 +57,7 @@ export const tones: Record<ToneId, { name: string; swatch: string }> = {
   dusky: { name: "Dusky", swatch: "#87573a" },
 };
 
-/** What suits whom, best first. The research and its sources are in docs/HAIR_COLOURS.md. */
+/** What suits whom, best first. From Indian hair colour guides (BBlunt, Nykaa, Garnier India, Urban Company), not studies: the salon's colourist should check it. */
 const suits: Record<"Women" | "Men", Record<ToneId, readonly ShadeId[]>> = {
   Women: {
     fair: ["honey", "copper", "ash", "chocolate"],

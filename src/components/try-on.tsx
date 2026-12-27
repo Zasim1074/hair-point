@@ -43,14 +43,14 @@ function Tools({ state, man, style, colour }: { state: "idle" | "work" | "done";
         ))}
         <div className={`tool ${other}`}>
           <div>
-            <Image {...tool} alt="" src={`/images/cutouts/cutout-${other}.webp`} width={man ? 683 : 667} height={2000} />
+            <Image {...tool} alt="" src={photo(`cutouts/cutout-${other}`)} width={man ? 683 : 667} height={2000} />
           </div>
         </div>
         {/* One photo twice, each showing one blade, so the scissors can close. */}
         <div className="tool scissors">
           <div>
-            <Image {...tool} alt="" src="/images/cutouts/cutout-scissors.webp" width={1333} height={2000} />
-            <Image {...tool} alt="" src="/images/cutouts/cutout-scissors.webp" width={1333} height={2000} />
+            <Image {...tool} alt="" src={photo("cutouts/cutout-scissors")} width={1333} height={2000} />
+            <Image {...tool} alt="" src={photo("cutouts/cutout-scissors")} width={1333} height={2000} />
           </div>
         </div>
       </div>

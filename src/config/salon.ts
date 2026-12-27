@@ -1,6 +1,6 @@
 /**
  * Everything the owner may want to change lives here and in src/content/.
- * See docs/CLIENT_HANDOFF.md.
+ * What still needs the owner's word is listed in README.md.
  */
 export const salon = {
   name: "Hair Point",

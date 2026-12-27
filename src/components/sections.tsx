@@ -1,12 +1,13 @@
 import type { CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { photo } from "@/config/photos";
 import { salon } from "@/config/salon";
 import { faq } from "@/content/faq";
 import { stylists } from "@/content/stylists";
 import { BookLink } from "./booking/book-link";
 import { BookingForm } from "./booking/booking-form";
-import { HpSign } from "./ui/hp-mark";
+import { HindiName, HpSign } from "./ui/hp-mark";
 import { ChevronDownIcon } from "./ui/icons";
 import { GiantWordmark } from "./ui/wordmark";
 
@@ -18,7 +19,7 @@ export function Craft() {
       <div className="grid min-[900px]:grid-cols-2">
         <div className="relative aspect-4/3 min-[900px]:aspect-auto min-[900px]:min-h-190">
           <Image
-            src="/images/craft/craft-consultation.webp"
+            src={photo("craft/craft-consultation")}
             alt="A stylist lifts a lock of hair beside a mirror."
             fill
             quality={70}
@@ -49,7 +50,7 @@ export function Craft() {
         </div>
       </div>
       <Image
-        src="/images/cutouts/cutout-comb.webp"
+        src={photo("cutouts/cutout-comb")}
         alt=""
         width={667}
         height={2000}
@@ -134,8 +135,8 @@ export function Visit() {
             <HpSign className="w-[clamp(104px,min(12vw,20svh),176px)]" />
             <p className="font-display text-[clamp(24px,2.4vw,36px)] leading-[1.15]">
               {salon.name}
-              <span lang="hi" className="block text-gold">
-                {salon.nameHindi}
+              <span className="block text-gold">
+                <HindiName />
               </span>
             </p>
           </div>
@@ -238,8 +239,8 @@ export function Footer() {
       <i className="tube right-[7%] left-auto!" style={{ "--drop": "38%" } as CSSProperties} />
       <i className="tube right-[12%] left-auto!" style={{ "--drop": "22%" } as CSSProperties} />
       <HpSign className="mb-9 w-[clamp(150px,24vw,330px)]" />
-      <p lang="hi" className="font-display text-[clamp(26px,5vw,60px)] leading-[1.3] text-gold">
-        {salon.nameHindi}
+      <p className="font-display text-[clamp(26px,5vw,60px)] leading-[1.3] text-gold">
+        <HindiName />
       </p>
       <GiantWordmark />
       <div className="mt-10">

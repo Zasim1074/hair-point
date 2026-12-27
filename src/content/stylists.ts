@@ -1,4 +1,4 @@
-export interface Stylist {
+interface Stylist {
   name: string;
   /** What they are best at, in a few words. */
   speciality: string;

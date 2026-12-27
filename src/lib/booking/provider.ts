@@ -8,7 +8,7 @@ export type BookingResult =
   | { status: "handed-over" };
 
 /** Where a finished request goes. A backend can replace WhatsApp by implementing this. */
-export interface BookingProvider {
+interface BookingProvider {
   submit(draft: BookingDraft): Promise<BookingResult>;
 }
 

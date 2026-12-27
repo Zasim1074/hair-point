@@ -4,7 +4,7 @@ import type { Audience } from "@/lib/audience";
 const SERVICE_IDS = ["haircut", "fade-beard", "colour", "treatment", "beauty", "bridal", "children"] as const;
 export type ServiceId = (typeof SERVICE_IDS)[number];
 
-export interface Service {
+interface Service {
   id: ServiceId;
   name: string;
   detail: string;
@@ -24,7 +24,7 @@ export const services: readonly Service[] = [
     name: "Haircut and styling",
     detail: "Women’s and men’s cuts, layers, fringes, blow-dry.",
     price: null,
-    image: "/images/services/service-haircut.webp",
+    image: photo("services/service-haircut"),
     alt: "Scissors trim wet black hair held straight between two fingers.",
   },
   {
@@ -32,7 +32,7 @@ export const services: readonly Service[] = [
     name: "Fade and beard",
     detail: "Skin fades, tapers, textured crops, beard shaping.",
     price: null,
-    image: "/images/services/service-fade-beard.webp",
+    image: photo("services/service-fade-beard"),
     alt: "A barber guides clippers along a fade behind the ear.",
   },
   {
@@ -40,7 +40,7 @@ export const services: readonly Service[] = [
     name: "Hair colour",
     detail: "Global colour, highlights, grey coverage, fashion shades.",
     price: null,
-    image: "/images/services/service-colour.webp",
+    image: photo("services/service-colour"),
     alt: "A gloved stylist brushes copper colour onto hair laid over foil.",
   },
   {
@@ -48,7 +48,7 @@ export const services: readonly Service[] = [
     name: "Smoothening and treatments",
     detail: "Hair spa, keratin-style smoothening, repair care.",
     price: null,
-    image: "/images/services/service-treatment.webp",
+    image: photo("services/service-treatment"),
     alt: "A stylist smooths cream through wet hair at a basin.",
   },
   {
@@ -56,7 +56,7 @@ export const services: readonly Service[] = [
     name: "Skin and beauty",
     detail: "Clean-ups, facials, threading and party makeup.",
     price: null,
-    image: "/images/services/service-beauty.webp",
+    image: photo("services/service-beauty"),
     alt: "A beautician stretches a fine thread across an eyebrow.",
   },
   {
@@ -64,7 +64,7 @@ export const services: readonly Service[] = [
     name: "Wedding and occasion",
     detail: "Buns, gajra, open curls, bridal and groom styling.",
     price: null,
-    image: "/images/services/service-bridal.webp",
+    image: photo("services/service-bridal"),
     alt: "A stylist pins fresh jasmine around a low bridal bun.",
   },
   {

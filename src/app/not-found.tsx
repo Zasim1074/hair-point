@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { photo } from "@/config/photos";
 import { BookLink } from "@/components/booking/book-link";
 
 export const metadata: Metadata = { title: "Page not found" };
@@ -9,7 +10,7 @@ export default function NotFound() {
   return (
     <main id="main" className="relative grid min-h-svh items-end overflow-hidden ribs bg-panel px-gutter pt-28 pb-[calc(90px+env(safe-area-inset-bottom))] min-[900px]:items-center min-[900px]:pb-16">
       <Image
-        src="/images/cutouts/cutout-scissors.webp"
+        src={photo("cutouts/cutout-scissors")}
         alt=""
         width={1333}
         height={2000}

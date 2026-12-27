@@ -4,5 +4,5 @@
  */
 const photoVersion = "?v=14";
 
-/** The address of a model or lookbook photo. */
+/** The address of a photo in public/images/. */
 export const photo = (path: string) => `/images/${path}.webp${photoVersion}`;

@@ -7,7 +7,6 @@ import { salon, siteUrl } from "@/config/salon";
 import { seo } from "@/content/seo";
 import "./globals.css";
 
-// Devanagari is only used in the footer, so its file is left out of the preload.
 const rozha = Rozha_One({ weight: "400", subsets: ["latin"], display: "swap", variable: "--font-rozha" });
 const anek = Anek_Latin({ subsets: ["latin"], display: "swap", variable: "--font-anek" });
 
