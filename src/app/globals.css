@@ -559,6 +559,27 @@
     max-width: 33ch;
     font-size: 18px;
   }
+  .chapter .address {
+    display: contents;
+  }
+  /* Small tablets held upright: the address and the two buttons share a row. */
+  @media (min-width: 600px) and (max-aspect-ratio: 1/1) {
+    .chapter .address {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      width: 100%;
+    }
+    /* Small enough for two lines beside the buttons. */
+    .chapter .address p {
+      font-size: 15px;
+      text-wrap: balance;
+    }
+    .chapter .address .btn {
+      padding-inline: 16px !important;
+    }
+  }
   @media (max-height: 640px) and (max-aspect-ratio: 1/1) {
     .chapter {
       gap: 10px;

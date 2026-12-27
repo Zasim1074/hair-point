@@ -15,18 +15,23 @@ export function Story() {
         <article key={`${key} ${c.title}`} data-chapter={i} className="relative" style={{ height: `${c.length}svh` }}>
           <div className="chapter">
             {i === 0 ? <h1>{c.title}</h1> : <h2>{c.title}</h2>}
-            <p>{c.text}</p>
             {c.ask ? (
-              <BookLink service={c.ask.service} look={c.ask.look} className="text-link">
-                {c.ask.label}
-              </BookLink>
+              <>
+                <p>{c.text}</p>
+                <BookLink service={c.ask.service} look={c.ask.look} className="text-link">
+                  {c.ask.label}
+                </BookLink>
+              </>
             ) : (
               <>
-                <div className="flex w-full gap-3 pt-1.5 landscape-stage:w-auto">
-                  <BookLink className="btn flex-1 px-3! whitespace-nowrap min-[480px]:flex-none min-[480px]:px-6.5!">Book a chair</BookLink>
-                  <a href="#services" className="btn btn-line flex-1 px-3! whitespace-nowrap min-[480px]:flex-none min-[480px]:px-6.5!">
-                    See services
-                  </a>
+                <div className="address">
+                  <p>{c.text}</p>
+                  <div className="flex w-full gap-3 pt-1.5 min-[600px]:w-auto landscape-stage:w-auto">
+                    <BookLink className="btn flex-1 px-3! whitespace-nowrap min-[480px]:flex-none min-[480px]:px-6.5!">Book a chair</BookLink>
+                    <a href="#services" className="btn btn-line flex-1 px-3! whitespace-nowrap min-[480px]:flex-none min-[480px]:px-6.5!">
+                      See services
+                    </a>
+                  </div>
                 </div>
                 <span className="text-[14px] opacity-85">Scroll and watch the hair change</span>
               </>
