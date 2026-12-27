@@ -5,7 +5,7 @@ import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { photo } from "@/config/photos";
 import { isMenStyle, shades, studioLookId, styleNames, type ShadeId, type StudioLook, type StyleId, type ToneId } from "@/content/studio";
 
-const fit = { fill: true, quality: 80, sizes: "(min-aspect-ratio: 1/1) 50vw, 100vw", className: "object-cover object-[50%_22%]" } as const;
+const fit = { fill: true, quality: 80, sizes: "(min-aspect-ratio: 1/1) 50vw, (min-width: 600px) and (min-aspect-ratio: 19/25) 76vh, 100vw", className: "object-cover object-[50%_22%]" } as const;
 
 /** How long the tools work on a new cut before the light brings it in. */
 const WORK = 1900;

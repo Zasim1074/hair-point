@@ -73,16 +73,16 @@ export function Studio() {
       id="studio"
       aria-label="Try a look"
       data-bar="hide"
-      className="ribs relative z-2 grid h-svh min-h-172.5 grid-rows-[auto_minmax(0,1fr)_auto] bg-panel pt-19.5 landscape-stage:min-h-fit landscape-stage:grid-cols-2 landscape-stage:grid-rows-[1fr_auto] landscape-stage:pt-0"
+      className="ribs relative z-2 grid h-svh min-h-172.5 grid-rows-[auto_minmax(0,1fr)_auto] bg-panel pt-19.5 beside:min-h-fit beside:grid-cols-2 beside:grid-rows-[1fr_auto] beside:pt-0"
     >
-      <header className="px-gutter pb-4 landscape-stage:self-end landscape-stage:pt-21">
-        <h2 className="text-[clamp(26px,8.9vw,76px)] landscape-stage:text-[clamp(28px,min(5.6vw,10vh),88px)]">Try it before you sit.</h2>
+      <header className="px-gutter pb-4 beside:self-end beside:pt-21">
+        <h2 className="text-[clamp(26px,8.9vw,76px)] beside:text-[clamp(28px,min(5.6vw,10vh),88px)]">Try it before you sit.</h2>
         <p className="mt-1.5">Pick a look, then drag the photo to compare.</p>
       </header>
 
       {/* A new audience starts fresh, instead of sweeping from a woman to a man. */}
       <TryOn key={audience ?? "all"} look={look} tone={tone}>
-        <p className="pointer-events-none absolute inset-x-0 bottom-0 bg-linear-to-t from-ink/90 to-transparent px-gutter pt-16 pb-3 landscape-stage:px-8 landscape-stage:pb-6">
+        <p className="pointer-events-none absolute inset-x-0 bottom-0 bg-linear-to-t from-ink/90 to-transparent px-gutter pt-16 pb-3 beside:px-8 beside:pb-6">
           <span className="block font-display text-[clamp(24px,3vw,40px)] leading-tight">{shades[look.shade].name}</span>
           <span className="text-[14px]">
             {occasions[look.style]}.{" "}
@@ -92,12 +92,12 @@ export function Studio() {
         </p>
       </TryOn>
 
-      <div className="grid grid-cols-[minmax(0,1fr)] gap-3 px-gutter pt-3 pb-[max(18px,env(safe-area-inset-bottom))] landscape-stage:max-w-160 landscape-stage:gap-[clamp(8px,2.2vh,20px)] landscape-stage:pr-6 landscape-stage:pb-[clamp(16px,9vh,90px)]">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-3 px-gutter pt-3 pb-[max(18px,env(safe-area-inset-bottom))] beside:max-w-160 beside:gap-[clamp(8px,2.2vh,20px)] beside:pr-6 beside:pb-[clamp(16px,9vh,90px)]">
         <div
           ref={styleRow}
           role="group"
           aria-label="Style"
-          className="no-scrollbar relative -mx-gutter flex gap-2 overflow-x-auto px-gutter py-1 landscape-stage:mx-0 landscape-stage:px-1 min-[900px]:landscape-stage:flex-wrap min-[900px]:landscape-stage:gap-1.5"
+          className="no-scrollbar relative -mx-gutter flex gap-2 overflow-x-auto px-gutter py-1 beside:mx-0 beside:px-1 min-[900px]:beside:flex-wrap min-[900px]:beside:gap-1.5"
         >
           {styles.map((style) => (
             <button key={style} type="button" className="chip" aria-pressed={look.style === style} onClick={() => choose({ ...look, style })}>
@@ -145,7 +145,7 @@ export function Studio() {
           </BookLink>
           <button type="button" onClick={share} className="btn btn-line flex-none px-4!" aria-label="Share this look">
             <CopyIcon width={20} height={20} />
-            <span className="max-[359px]:hidden">Share</span>
+            <span className="max-[359px]:hidden max-[699px]:beside:hidden">Share</span>
           </button>
         </div>
         <p role="status" className="text-[15px] break-all empty:hidden">

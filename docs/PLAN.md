@@ -123,3 +123,7 @@ Under 900 px: services in one swipe row (they wrap from 640 px), name and mobile
 ## Change: the story text leaves to the left on phones and tablets (27 December 2026)
 
 Up to 1188 px wide, a chapter stays pinned while the next one comes in, and its text slides out to the left with the scroll. Wider screens keep the upward move. With reduced motion the text only fades.
+
+## Change: studio photo on squarish tablets (27 December 2026)
+
+From 600 px wide, screens that are too short to stack the photo and its controls (wider than 19:25) put them side by side, like a laptop (`beside` in `globals.css`). Stacked, the photo cut off half of the face.

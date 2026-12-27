@@ -171,6 +171,16 @@ test("a shared men's look opens as that look for a visitor who skips the popup",
   await expect(studio.getByRole("link", { name: "Ask for this look" })).toHaveAttribute("href", /look=side-burgundy/);
 });
 
+test("studio: the photo is never too short for the face", async ({ page, isMobile }) => {
+  test.skip(isMobile, "sets its own sizes");
+  await open(page);
+  for (const [width, height] of [[390, 844], [622, 714], [768, 1024], [820, 1180], [1024, 768]] as const) {
+    await page.setViewportSize({ width, height });
+    const box = (await photo(page).boundingBox())!;
+    expect(box.height / box.width, `${width}x${height}`).toBeGreaterThan(0.7);
+  }
+});
+
 test("studio: a shared link restores the look", async ({ page, context }) => {
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
   await open(page, "/?look=lob-honey");
