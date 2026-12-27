@@ -35,19 +35,14 @@ test("story: every chapter shows its own text and photo", async ({ page }) => {
   expect(errors).toEqual([]);
 });
 
-test("story: the text leaves to the left below desktop size, and upwards on desktop", async ({ page, isMobile }) => {
+test("story: the text leaves to the left", async ({ page }) => {
   await open(page);
   const text = page.locator('[data-chapter="0"] > div'), place = () => text.evaluate((el) => (({ left, top }) => ({ left: Math.round(left), top: Math.round(top) }))(el.getBoundingClientRect()));
   await expect(page.locator('[data-chapter="1"] > div')).toHaveCSS("opacity", "0");
   // A fifth of the way into the second chapter.
   await page.evaluate(() => scrollTo({ top: document.querySelector('[data-chapter="1"]')!.getBoundingClientRect().top + scrollY - innerHeight * 0.8, behavior: "instant" }));
-  if (isMobile) {
-    await expect.poll(async () => (await place()).left).toBeLessThan(-100);
-    expect((await place()).top).toBe(0);
-  } else {
-    await expect.poll(async () => (await place()).top).toBeLessThan(-100);
-    expect((await place()).left).toBe(0);
-  }
+  await expect.poll(async () => (await place()).left).toBeLessThan(-100);
+  expect((await place()).top).toBe(0);
   // Tabbing back to a button that has left brings its chapter back.
   await toChapter(page, 2);
   await page.locator("#story").getByRole("link", { name: "See services" }).focus();
