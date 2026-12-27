@@ -7,7 +7,7 @@ const sheet = (page: Page) => page.getByTestId("booking-sheet");
 
 test.beforeEach(({ page }) => page.clock.setFixedTime(NOW));
 
-test("validation, message and demo mode", async ({ page, context }) => {
+test("validation, message and demo mode", async ({ page, context, isMobile }) => {
   const errors = watchErrors(page), outside: string[] = [];
   page.on("request", (r) => !r.url().startsWith("http://localhost") && outside.push(r.url()));
   await open(page);
@@ -39,6 +39,10 @@ test("validation, message and demo mode", async ({ page, context }) => {
 
   await form.getByRole("button", { name: "Send on WhatsApp" }).click();
   await expect(form.getByRole("status")).toContainText("nothing was sent");
+  // Laptops draw the message on an iPhone. Phones and tablets get plain text once it is written.
+  await expect(form.getByRole("region", { name: "Message preview" })).toBeVisible({ visible: !isMobile });
+  await expect(form.getByTestId("written-message")).toBeVisible({ visible: isMobile });
+  await expect(form.getByTestId("written-message")).toContainText("Name: Asha");
   expect(context.pages()).toHaveLength(1);
   expect(page.url()).toMatch(/localhost:\d+\/$/);
   expect(outside).toEqual([]);

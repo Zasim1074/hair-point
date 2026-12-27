@@ -24,6 +24,8 @@
 
 /* Screens at least as wide as they are tall: text beside the head instead of over it. */
 @custom-variant landscape-stage (@media (min-aspect-ratio: 1/1));
+/* Laptops and desktops. A tablet on its side is as wide as a small laptop, but it is touched. */
+@custom-variant laptop (@media (min-width: 900px) and (pointer: fine));
 
 @layer base {
   html {

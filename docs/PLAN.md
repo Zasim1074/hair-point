@@ -111,3 +111,7 @@ Laptops: the photos stand side by side like the light tubes on the wall; the one
 - New in the studio: Quiff (velvet blazer, party), Wavy flow (corduroy shirt, evening out), Classic (waistcoat and tie, office) and Slick undercut (tuxedo, reception), in all five men's colours and three skin tones. Quiff and Wavy flow are also in the Unisex list.
 - Each cut is one image edit of `male 2.png`. Its colours are matched to the earlier men's photos, strand by strand. The clipped sides of the undercut keep their natural colour.
 - The order of the styles keeps them on two rows on a small laptop (1190 px wide). The studio grows when its controls need more height.
+
+## Change: no iPhone preview on phones and tablets (27 December 2026)
+
+The booking form draws the message on an iPhone only on laptops (`laptop` in `globals.css`: 900 px or wider, with a mouse). Phones and tablets show the finished message as plain text after Send or Copy.

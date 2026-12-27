@@ -23,7 +23,7 @@ function Problem({ id, children }: { id: string; children?: string }) {
   );
 }
 
-/** `stacked` keeps one column, for the sheet. Otherwise the message sits beside the form on wide screens. */
+/** `stacked` keeps one column, for the sheet. Otherwise the message sits beside the form on laptops. Phones and tablets show no preview. */
 export function BookingForm({ stacked = false }: { stacked?: boolean }) {
   const id = useId(), form = useRef<HTMLFormElement>(null);
   const draft = useDraft(), now = useNow();
@@ -88,7 +88,7 @@ export function BookingForm({ stacked = false }: { stacked?: boolean }) {
   const row = "no-scrollbar -mx-5 flex gap-2 overflow-x-auto overflow-y-hidden px-5 py-1";
 
   return (
-    <form ref={form} onSubmit={submit} noValidate className={stacked ? "grid gap-9" : "grid gap-11 min-[900px]:grid-cols-[7fr_5fr] min-[900px]:grid-rows-[auto_1fr] min-[900px]:gap-x-[6vw] min-[900px]:gap-y-9"}>
+    <form ref={form} onSubmit={submit} noValidate className={stacked ? "grid gap-9" : "grid gap-11 laptop:grid-cols-[7fr_5fr] laptop:grid-rows-[auto_1fr] laptop:gap-x-[6vw] laptop:gap-y-9"}>
       <div className="grid min-w-0 content-start gap-7">
         <fieldset className="min-w-0">
           <legend className={legend}>What are you coming in for?</legend>
@@ -264,7 +264,7 @@ export function BookingForm({ stacked = false }: { stacked?: boolean }) {
         </div>
       </div>
 
-      <div className={stacked ? "" : "min-[900px]:sticky min-[900px]:top-23 min-[900px]:col-start-2 min-[900px]:row-span-2 min-[900px]:row-start-1 min-[900px]:self-start"}>
+      <div className={`hidden laptop:block ${stacked ? "" : "laptop:sticky laptop:top-23 laptop:col-start-2 laptop:row-span-2 laptop:row-start-1 laptop:self-start"}`}>
         <PhonePreview message={message} now={now} />
       </div>
 
@@ -275,6 +275,12 @@ export function BookingForm({ stacked = false }: { stacked?: boolean }) {
         <button type="button" onClick={copy} className="text-link justify-self-center">
           Copy message
         </button>
+        {/* Without the preview, this is where a phone or tablet shows what was written. */}
+        {notice && !Object.keys(errors).length && (
+          <p data-testid="written-message" className="my-2 rounded-sm bg-well px-4 py-3 text-[16px] break-words whitespace-pre-line laptop:hidden">
+            {message}
+          </p>
+        )}
         <p role="status" data-result={result ?? undefined} className="font-medium empty:hidden">
           {notice}
         </p>
