@@ -114,4 +114,8 @@ Laptops: the photos stand side by side like the light tubes on the wall; the one
 
 ## Change: no iPhone preview on phones and tablets (27 December 2026)
 
-The booking form draws the message on an iPhone only on laptops (`laptop` in `globals.css`: 900 px or wider, with a mouse). Phones and tablets show the finished message as plain text after Send or Copy.
+The booking form draws the message on an iPhone only on laptops (`laptop` in `globals.css`: 900 px or wider, with a mouse). Phones and tablets show the finished message as plain text after Send.
+
+## Change: shorter booking form on phones and tablets (27 December 2026)
+
+Under 900 px: services in one swipe row (they wrap from 640 px), name and mobile side by side, stylist and note behind "Add a stylist or a note", smaller fields and gaps. The Copy message link is gone on every screen.

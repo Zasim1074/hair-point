@@ -32,6 +32,9 @@ test("validation, message and demo mode", async ({ page, context, isMobile }) =>
   await form.getByRole("button", { name: "Send on WhatsApp" }).click();
   await expect(form.getByLabel("Mobile number")).toBeFocused();
   await form.getByLabel("Mobile number").fill("98765 43210");
+  // Phones keep the two optional boxes behind a tap.
+  if (isMobile) await form.getByRole("button", { name: "Add a stylist or a note (optional)" }).click();
+  await expect(form.getByLabel("Preferred stylist (optional)")).toBeVisible();
   await form.getByLabel("Preferred stylist (optional)").fill("Ravi");
   await form.getByLabel(/Anything we should know/).fill("Bringing a photo");
   for (const line of ["Service: Haircut and styling", "Look: Copper lob", "Day: Sunday, 27 December", "Time: 2 PM", "Name: Asha", "Phone: 98765 43210", "Stylist: Ravi", "Note: Bringing a photo"])

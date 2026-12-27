@@ -110,7 +110,7 @@ export function Booking() {
     <section id="book" data-bar="hide" className="relative z-2 bg-panel px-gutter pt-section pb-16 min-[900px]:pb-22">
       <div className={wrap}>
         <h2 className="headline">Your chair, your time.</h2>
-        <p className="mt-4 mb-11 max-w-[46ch] text-[18px]">
+        <p className="mt-3 mb-6 max-w-[46ch] text-[17px] min-[900px]:mt-4 min-[900px]:mb-11 min-[900px]:text-[18px]">
           Pick a service and a slot. Your request goes to the salon on WhatsApp and they reply to confirm.
         </p>
         <BookingForm />

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import { ChevronDownIcon, ChevronLeftIcon, ChevronRightIcon } from "@/components/ui/icons";
 import { salon } from "@/config/salon";
 import { looks } from "@/content/looks";
@@ -12,8 +13,8 @@ import { updateDraft, useDraft, useNow } from "@/lib/booking/store";
 import { bookableDates, dayLabel, hourLabel, mostlyFree, openHours, shortDate } from "@/lib/booking/time";
 import { PhonePreview } from "./phone-preview";
 
-const field = "w-full min-h-13.5 rounded-sm border-[1.5px] border-jasmine/45 bg-well px-4 pt-3.5 pb-2.75 text-[17px] placeholder:text-jasmine/70 aria-invalid:border-gold";
-const legend = "mb-2.5 block font-semibold";
+const field = "w-full min-h-12 rounded-sm border-[1.5px] border-jasmine/45 bg-well px-3.5 pt-2.75 pb-2 text-[16px] min-[900px]:min-h-13.5 min-[900px]:px-4 min-[900px]:pt-3.5 min-[900px]:pb-2.75 min-[900px]:text-[17px] placeholder:text-jasmine/70 aria-invalid:border-gold";
+const legend = "mb-1.5 block font-semibold min-[900px]:mb-2.5";
 
 function Problem({ id, children }: { id: string; children?: string }) {
   return (
@@ -37,6 +38,21 @@ export function BookingForm({ stacked = false }: { stacked?: boolean }) {
   const effective: BookingDraft = { ...draft, date, hour: kept ? draft.hour : null };
   const errors: BookingErrors = checked && now ? validate(effective, now) : {};
   const message = bookingMessage(effective);
+
+  // Phones and tablets keep the two boxes most people skip behind a tap, unless there is something in them.
+  const [more, setMore] = useState(false), folded = !more && !draft.stylist && !draft.note ? "max-[899px]:hidden" : "";
+
+  const openMore = () => {
+    flushSync(() => setMore(true));
+    form.current!.querySelector<HTMLElement>(`[id="${id}-stylist"]`)!.focus();
+  };
+
+  const picks = useRef<HTMLDivElement>(null);
+  // Phones swipe the services in one row. A service chosen elsewhere on the page may be out of view.
+  useEffect(() => {
+    const row = picks.current!, chip = row.querySelector<HTMLElement>("label:has(:checked)");
+    if (chip) row.scrollLeft = chip.offsetLeft - (row.clientWidth - chip.offsetWidth) / 2;
+  }, [draft.service]);
 
   const days = useRef<HTMLDivElement>(null), ready = dates.length > 0;
   const [later, setLater] = useState(false);
@@ -75,24 +91,15 @@ export function BookingForm({ stacked = false }: { stacked?: boolean }) {
     );
   }
 
-  async function copy() {
-    try {
-      await navigator.clipboard.writeText(message);
-      setNotice("Message copied.");
-    } catch {
-      setNotice("Copying is blocked here. Select the message and copy it.");
-    }
-  }
-
   const customLook = draft.look && !looks.some((l) => l.id === draft.look) ? draft.look : null;
   const row = "no-scrollbar -mx-5 flex gap-2 overflow-x-auto overflow-y-hidden px-5 py-1";
 
   return (
-    <form ref={form} onSubmit={submit} noValidate className={stacked ? "grid gap-9" : "grid gap-11 laptop:grid-cols-[7fr_5fr] laptop:grid-rows-[auto_1fr] laptop:gap-x-[6vw] laptop:gap-y-9"}>
-      <div className="grid min-w-0 content-start gap-7">
+    <form ref={form} onSubmit={submit} noValidate className={stacked ? "grid gap-5 min-[900px]:gap-9" : "grid gap-6 min-[900px]:gap-11 laptop:grid-cols-[7fr_5fr] laptop:grid-rows-[auto_1fr] laptop:gap-x-[6vw] laptop:gap-y-9"}>
+      <div className="grid min-w-0 content-start gap-4 min-[900px]:gap-7">
         <fieldset className="min-w-0">
           <legend className={legend}>What are you coming in for?</legend>
-          <div className="flex flex-wrap gap-2">
+          <div ref={picks} className={`${row} relative motion-safe:scroll-smooth min-[640px]:mx-0 min-[640px]:flex-wrap min-[640px]:px-0 min-[900px]:py-0`}>
             {services.map((s) => (
               <label key={s.id} className="chip relative">
                 <input
@@ -196,7 +203,7 @@ export function BookingForm({ stacked = false }: { stacked?: boolean }) {
           <Problem id={`${id}-hour-problem`}>{errors.hour}</Problem>
         </fieldset>
 
-        <div className={stacked ? "grid gap-6" : "grid gap-6 min-[900px]:grid-cols-2"}>
+        <div className={`grid grid-cols-2 gap-3 min-[900px]:gap-6 ${stacked ? "min-[900px]:grid-cols-1" : ""}`}>
           <div>
             <label htmlFor={`${id}-name`} className={legend}>
               Your name
@@ -225,7 +232,7 @@ export function BookingForm({ stacked = false }: { stacked?: boolean }) {
               inputMode="tel"
               autoComplete="tel"
               maxLength={20}
-              placeholder="10-digit mobile"
+              placeholder="10 digits"
               value={draft.phone}
               onChange={(e) => change({ phone: e.target.value })}
               aria-invalid={!!errors.phone}
@@ -236,7 +243,12 @@ export function BookingForm({ stacked = false }: { stacked?: boolean }) {
           </div>
         </div>
 
-        <div>
+        {folded && (
+          <button type="button" onClick={openMore} className="text-link justify-self-start min-[900px]:hidden">
+            Add a stylist or a note (optional)
+          </button>
+        )}
+        <div className={folded}>
           <label htmlFor={`${id}-stylist`} className={legend}>
             Preferred stylist (optional)
           </label>
@@ -244,11 +256,12 @@ export function BookingForm({ stacked = false }: { stacked?: boolean }) {
             id={`${id}-stylist`}
             maxLength={LIMITS.stylist}
             value={draft.stylist}
+            onFocus={() => setMore(true)}
             onChange={(e) => change({ stylist: e.target.value })}
             className={field}
           />
         </div>
-        <div>
+        <div className={folded}>
           <label htmlFor={`${id}-note`} className={legend}>
             Anything we should know? (optional)
           </label>
@@ -258,6 +271,7 @@ export function BookingForm({ stacked = false }: { stacked?: boolean }) {
             maxLength={LIMITS.note}
             placeholder="Hair length, old colour, a photo you will bring"
             value={draft.note}
+            onFocus={() => setMore(true)}
             onChange={(e) => change({ note: e.target.value })}
             className={`${field} resize-y`}
           />
@@ -271,9 +285,6 @@ export function BookingForm({ stacked = false }: { stacked?: boolean }) {
       <div className="grid content-start gap-2">
         <button type="submit" className="btn btn-green">
           Send on WhatsApp
-        </button>
-        <button type="button" onClick={copy} className="text-link justify-self-center">
-          Copy message
         </button>
         {/* Without the preview, this is where a phone or tablet shows what was written. */}
         {notice && !Object.keys(errors).length && (
