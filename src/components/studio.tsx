@@ -77,7 +77,7 @@ export function Studio() {
     >
       <header className="px-gutter pb-4 landscape-stage:self-end landscape-stage:pt-21">
         <h2 className="text-[clamp(26px,8.9vw,76px)] landscape-stage:text-[clamp(28px,min(5.6vw,10vh),88px)]">Try it before you sit.</h2>
-        <p className="mt-1.5">Pick a look, then drag the light to compare.</p>
+        <p className="mt-1.5">Pick a look, then drag the photo to compare.</p>
       </header>
 
       {/* A new audience starts fresh, instead of sweeping from a woman to a man. */}
@@ -92,7 +92,7 @@ export function Studio() {
         </p>
       </TryOn>
 
-      <div className="grid grid-cols-[minmax(0,1fr)] gap-3 px-gutter pt-3 pb-[max(18px,env(safe-area-inset-bottom))] landscape-stage:max-w-150 landscape-stage:gap-[clamp(8px,2.2vh,20px)] landscape-stage:pr-6 landscape-stage:pb-[clamp(16px,9vh,90px)]">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-3 px-gutter pt-3 pb-[max(18px,env(safe-area-inset-bottom))] landscape-stage:max-w-160 landscape-stage:gap-[clamp(8px,2.2vh,20px)] landscape-stage:pr-6 landscape-stage:pb-[clamp(16px,9vh,90px)]">
         <div
           ref={styleRow}
           role="group"

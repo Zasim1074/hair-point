@@ -125,19 +125,24 @@ test("studio: the tools work on a new cut, not on a new colour, and then leave",
   await expect(tools).not.toHaveAttribute("data-came");
 });
 
-test("studio: the light compares with the hair before, by drag and by keyboard", async ({ page }) => {
+test("studio: a drag or the arrow keys compare with the hair before, and the line shows only then", async ({ page }) => {
   await open(page);
   await toSection(page, "studio");
   const light = page.getByRole("slider", { name: "Compare with the hair before" }), box = (await light.boundingBox())!, y = box.y + box.height / 2;
+  const line = photo(page).locator(".sweep");
+  await expect(line).toHaveCount(0);
   await page.mouse.move(box.x + box.width * 0.2, y);
   await page.mouse.down();
   await page.mouse.move(box.x + box.width * 0.6, y, { steps: 6 });
-  await page.mouse.up();
+  await expect(line).toHaveCount(1);
   const value = Number(await light.inputValue());
   expect(value).toBeGreaterThan(50);
   expect(value).toBeLessThan(70);
+  await page.mouse.up();
+  await expect(light).toHaveValue("0");
+  await expect(line).toHaveCount(0);
   await light.press("ArrowRight");
-  await expect(light).toHaveValue(String(value + 1));
+  await expect(light).toHaveValue("1");
 });
 
 test("a shared men's look opens as that look for a visitor who skips the popup", async ({ page }) => {

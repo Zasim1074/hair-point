@@ -13,7 +13,7 @@
 - [ ] Share picture `public/brand/og-image.jpg` checked in a WhatsApp chat
 
 ## Test on real devices
-- [ ] A mid-range Android (4 GB RAM) in Chrome: story scrolls smoothly, the hair changes with the light, the studio light drags
+- [ ] A mid-range Android (4 GB RAM) in Chrome: story scrolls smoothly, the hair changes with the light, dragging across the studio photo compares
 - [ ] An iPhone in Safari, including Low Power Mode
 - [ ] Send one real booking on each and confirm it reaches the salon's WhatsApp
 - [ ] Both phone links dial the right number, directions open the right place

@@ -58,11 +58,11 @@ function Tools({ state, man, style, colour }: { state: "idle" | "work" | "done";
   );
 }
 
-/** The model with the chosen hair. Dragging the light across shows the hair before. */
+/** The model with the chosen hair. Dragging across the photo shows the hair before, behind a line of light that leaves with the finger. */
 export function TryOn({ look, tone, children }: { look: StudioLook; tone: ToneId | null; children?: React.ReactNode }) {
   // The photos were taken with wheatish skin. The other two tones have their own files.
   const skin = tone && tone !== "wheatish" ? `-${tone}` : "", id = studioLookId(look) + skin, man = isMenStyle(look.style);
-  const [at, setAt] = useState(6), [shown, setShown] = useState([id, id] as const);
+  const [at, setAt] = useState(0), [shown, setShown] = useState([id, id] as const);
   const [loaded, setLoaded] = useState(id), started = useRef(0);
   const [last, current] = shown, name = `${styleNames[look.style]}, ${shades[look.shade].name.toLowerCase()}`;
   // Going from the woman to the man, or back, is another person and not a haircut: no tools.
@@ -83,7 +83,7 @@ export function TryOn({ look, tone, children }: { look: StudioLook; tone: ToneId
   return (
     <div className="try-on" style={{ "--at": at / 100 } as CSSProperties} data-look={current.split("-", 2).join("-")} data-photo={current} data-testid="try-on">
       <Image {...fit} src={src((man ? "man" : "woman") + skin)} alt="" />
-      <div className="after">
+      <div className="after" style={at ? undefined : { clipPath: "none" }}>
         {before !== id && <Image {...fit} key={before} src={src(before)} alt="" />}
         {/* Stays hidden until it has loaded, then the light brings it in over the last look. */}
         <div key={id} className="absolute inset-0" data-arrive={current !== id ? "waiting" : last !== id ? "sweep" : undefined}>
@@ -96,9 +96,11 @@ export function TryOn({ look, tone, children }: { look: StudioLook; tone: ToneId
           <i className="tube" />
         </div>
       )}
-      <div className="sweep">
-        <i className="tube" />
-      </div>
+      {at > 0 && (
+        <div className="sweep">
+          <i className="tube" />
+        </div>
+      )}
       <Tools state={!newCut ? "idle" : current === id ? "done" : "work"} man={man} style={beforeStyle} colour={shades[beforeShade].swatch} />
       {children}
       <input
@@ -107,6 +109,9 @@ export function TryOn({ look, tone, children }: { look: StudioLook; tone: ToneId
         max={100}
         value={at}
         onChange={(e) => setAt(Number(e.target.value))}
+        onPointerUp={() => setAt(0)}
+        onPointerCancel={() => setAt(0)}
+        onBlur={() => setAt(0)}
         aria-label="Compare with the hair before"
         aria-valuetext={`${at}% before, ${100 - at}% ${name}`}
       />
