@@ -535,6 +535,28 @@
   }
 
   /* ---------- the story ---------- */
+  [data-chapter] {
+    height: var(--length);
+  }
+  /* Below desktop size the text stays in place while the next chapter comes in, and leaves to the left (--leave: 0 to 1).
+     The script marks the chapters (data-leaves): without it nothing would clear the old text away. */
+  @media (max-width: 1188px) {
+    [data-chapter][data-leaves] {
+      height: calc(var(--length) + 100svh);
+      margin-bottom: -100svh;
+      /* It overlaps the next chapter, so only the text itself takes taps. */
+      pointer-events: none;
+    }
+    .chapter {
+      pointer-events: auto;
+      translate: calc(var(--leave, 0) * -100%);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .chapter {
+      translate: none !important;
+    }
+  }
   .chapter {
     position: sticky;
     top: 0;

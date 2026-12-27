@@ -50,6 +50,10 @@ export function Stage({ chapters }: { chapters: readonly Chapter[] }) {
       gsap.registerPlugin(ScrollTrigger);
       const calm = matchMedia("(prefers-reduced-motion: reduce)");
       const articles = gsap.utils.toArray<HTMLElement>("#story [data-chapter]"), enter: number[] = articles.map((_, i) => (i ? 0 : 1));
+      /** How far the section after the story has come over the last chapter. */
+      let after = 0;
+      /** How far a chapter's text has gone, 0 to 1. */
+      const left = (i: number) => smooth(0, 0.4, enter[i + 1] ?? after);
       const lights = root.current!.querySelectorAll<HTMLElement>(".sweep"), layers = root.current!.querySelectorAll<HTMLElement>(".layer");
       const crossed = (i: number) => (i >= articles.length ? 0 : !i ? 1 : calm.matches ? Math.round(enter[i]!) : sweep(enter[i]!));
       /** Values go on the one element that uses them, so the browser never has to look at the rest of the stage. */
@@ -60,9 +64,15 @@ export function Stage({ chapters }: { chapters: readonly Chapter[] }) {
         layers[i]!.dataset.show = enter[i] === 0 || enter[i + 1]! >= 1 ? "no" : x ? "moving" : "still";
       };
       const paintText = (i: number) => {
-        const opacity = textOpacity(enter, i);
-        gsap.set(articles[i]!.firstElementChild, { opacity, pointerEvents: opacity < 0.4 ? "none" : "auto", willChange: opacity > 0 && opacity < 1 ? "opacity" : "auto" });
+        const opacity = textOpacity(enter, i), leave = left(i);
+        gsap.set(articles[i]!.firstElementChild, {
+          opacity,
+          "--leave": leave,
+          pointerEvents: opacity < 0.4 ? "none" : "auto",
+          willChange: (opacity > 0 && opacity < 1) || (leave > 0 && leave < 1) ? "opacity, translate" : "auto",
+        });
       };
+      articles.forEach((a) => (a.dataset.leaves = ""));
       const context = gsap.context(() => {
         articles.forEach((trigger, i) => {
           if (!i) return;
@@ -80,12 +90,17 @@ export function Stage({ chapters }: { chapters: readonly Chapter[] }) {
           };
           ScrollTrigger.create({ trigger, start: "top bottom", end: "top top", onUpdate: update, onRefresh: update });
         });
+        const last = ({ progress }: { progress: number }) => {
+          after = progress;
+          paintText(articles.length - 1);
+        };
+        ScrollTrigger.create({ trigger: "#story", start: "bottom bottom", end: "bottom top", onUpdate: last, onRefresh: last });
       });
       // A keyboard user can tab to a chapter that is not on screen yet: bring it fully into view.
       const story = document.getElementById("story");
       const onFocus = (e: FocusEvent) => {
         const i = articles.findIndex((a) => a.contains(e.target as Node));
-        if (i > 0 && textOpacity(enter, i) < 0.9) articles[i]!.scrollIntoView({ block: "start" });
+        if (i >= 0 && (textOpacity(enter, i) < 0.9 || left(i) > 0.5)) articles[i]!.scrollIntoView({ block: "start" });
       };
       story?.addEventListener("focusin", onFocus);
       undo = () => {

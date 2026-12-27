@@ -1,5 +1,6 @@
 "use client";
 
+import type { CSSProperties } from "react";
 import { chaptersFor } from "@/content/story";
 import { useAudience } from "@/lib/audience";
 import { BookLink } from "./booking/book-link";
@@ -8,11 +9,11 @@ import { Stage } from "./stage";
 export function Story() {
   const { audience } = useAudience(), chapters = chaptersFor(audience), key = audience ?? "all";
   return (
-    <section id="story" aria-label="What Hair Point does" data-nav="clear" data-bar="hide" className="relative z-1">
+    <section id="story" aria-label="What Hair Point does" data-nav="clear" data-bar="hide" className="relative z-1 flow-root">
       {/* The section itself stays: the nav and the phone bar watch it. */}
       <Stage key={key} chapters={chapters} />
       {chapters.map((c, i) => (
-        <article key={`${key} ${c.title}`} data-chapter={i} className="relative" style={{ height: `${c.length}svh` }}>
+        <article key={`${key} ${c.title}`} data-chapter={i} className="relative" style={{ "--length": `${c.length}svh` } as CSSProperties}>
           <div className="chapter">
             {i === 0 ? <h1>{c.title}</h1> : <h2>{c.title}</h2>}
             {c.ask ? (

@@ -119,3 +119,7 @@ The booking form draws the message on an iPhone only on laptops (`laptop` in `gl
 ## Change: shorter booking form on phones and tablets (27 December 2026)
 
 Under 900 px: services in one swipe row (they wrap from 640 px), name and mobile side by side, stylist and note behind "Add a stylist or a note", smaller fields and gaps. The Copy message link is gone on every screen.
+
+## Change: the story text leaves to the left on phones and tablets (27 December 2026)
+
+Up to 1188 px wide, a chapter stays pinned while the next one comes in, and its text slides out to the left with the scroll. Wider screens keep the upward move. With reduced motion the text only fades.
